@@ -1,10 +1,10 @@
 /* EVANOESIS — Desktop Home V2.
-   All visible changes are limited to the existing desktop layout + Home.
+   Home only. Desktop input capability keeps the new Home active at narrow widths.
    Artwork is expected to be the full, text-free landscape composition. */
 .desktop-home-v2 { display: none !important; }
 
-@media (min-width: 700px) {
-    html.layout-desktop body.is-home {
+@media (min-width: 521px), (any-pointer: fine), (any-hover: hover) {
+    html body.is-home {
         --dh-u: min(1vw, 1.775862vh);
         --dh-w: calc(100 * var(--dh-u));
         --dh-h: calc(56.31068 * var(--dh-u));
@@ -17,19 +17,19 @@
         overflow: hidden !important;
     }
 
-    html.layout-desktop body.is-home > .page-bg,
-    html.layout-desktop body.is-home > .persistent-branding,
-    html.layout-desktop body.is-home > .home-projects-cta,
-    html.layout-desktop body.is-home > .home-quote,
-    html.layout-desktop body.is-home .site-shell > .text-zone {
+    html body.is-home > .page-bg,
+    html body.is-home > .persistent-branding,
+    html body.is-home > .home-projects-cta,
+    html body.is-home > .home-quote,
+    html body.is-home .site-shell > .text-zone {
         display: none !important;
     }
 
-    html.layout-desktop body.is-home > .page-bg {
+    html body.is-home > .page-bg {
         background-image: none !important;
     }
 
-    html.layout-desktop body.is-home > .site-shell {
+    html body.is-home > .site-shell {
         position: relative !important;
         inset: auto !important;
         width: 100% !important;
@@ -39,7 +39,7 @@
         padding: 0 !important;
     }
 
-    html.layout-desktop body.is-home .desktop-home-v2 {
+    html body.is-home .desktop-home-v2 {
         display: block !important;
         position: absolute;
         left: var(--dh-x);
@@ -52,7 +52,7 @@
         isolation: isolate;
     }
 
-    html.layout-desktop body.is-home .dh-brand {
+    html body.is-home .dh-brand {
         position: absolute;
         left: 4.2%;
         top: 2.7%;
@@ -64,14 +64,14 @@
         white-space: nowrap;
     }
 
-    html.layout-desktop body.is-home .dh-brand sup {
+    html body.is-home .dh-brand sup {
         font: 600 .24em/1 "Exo 2", sans-serif;
         letter-spacing: .04em;
         vertical-align: top;
         margin-left: .3em;
     }
 
-    html.layout-desktop body.is-home > .top-menu {
+    html body.is-home > .top-menu {
         position: fixed !important;
         top: calc(var(--dh-y) + 1.8 * var(--dh-u)) !important;
         right: calc(var(--dh-x) + 3.35 * var(--dh-u)) !important;
@@ -84,7 +84,7 @@
         z-index: 60;
     }
 
-    html.layout-desktop body.is-home > .top-menu button {
+    html body.is-home > .top-menu button {
         position: relative;
         font-size: max(10px, calc(1.02 * var(--dh-u))) !important;
         font-weight: 500 !important;
@@ -94,7 +94,7 @@
         transform: none !important;
     }
 
-    html.layout-desktop body.is-home > .top-menu button.is-active::after {
+    html body.is-home > .top-menu button.is-active::after {
         content: "";
         position: absolute;
         left: 0;
@@ -104,14 +104,14 @@
         background: var(--dh-gold) !important;
     }
 
-    html.layout-desktop body.is-home .dh-copy {
+    html body.is-home .dh-copy {
         position: absolute;
         left: 4.2%;
         top: 20.7%;
         width: 36%;
     }
 
-    html.layout-desktop body.is-home .dh-disciplines {
+    html body.is-home .dh-disciplines {
         margin: 0 0 calc(2.95 * var(--dh-u));
         font-size: calc(.91 * var(--dh-u));
         font-weight: 600;
@@ -121,11 +121,11 @@
         white-space: nowrap;
     }
 
-    html.layout-desktop body.is-home .dh-disciplines span {
+    html body.is-home .dh-disciplines span {
         margin: 0 .48em;
     }
 
-    html.layout-desktop body.is-home #desktop-home-title {
+    html body.is-home #desktop-home-title {
         margin: 0;
         padding: 0;
         font-family: "Times New Roman", Georgia, serif;
@@ -137,12 +137,12 @@
         white-space: nowrap;
     }
 
-    html.layout-desktop body.is-home #desktop-home-title span {
+    html body.is-home #desktop-home-title span {
         display: block;
         color: var(--dh-gold);
     }
 
-    html.layout-desktop body.is-home .dh-intro {
+    html body.is-home .dh-intro {
         width: 91%;
         margin: calc(2.6 * var(--dh-u)) 0 0;
         font-size: calc(1.48 * var(--dh-u));
@@ -151,7 +151,7 @@
         color: var(--dh-ink);
     }
 
-    html.layout-desktop body.is-home .dh-explore {
+    html body.is-home .dh-explore {
         display: inline-flex;
         align-items: center;
         gap: .62em;
@@ -167,24 +167,24 @@
         cursor: pointer;
     }
 
-    html.layout-desktop body.is-home .dh-explore span {
+    html body.is-home .dh-explore span {
         font-family: Arial, sans-serif;
         font-size: 1.3em;
         line-height: .8;
     }
 
-    html.layout-desktop body.is-home .dh-explore:hover {
+    html body.is-home .dh-explore:hover {
         opacity: .7;
         transform: none;
     }
 
-    html.layout-desktop body.is-home .dh-explore:focus-visible,
-    html.layout-desktop body.is-home > .top-menu button:focus-visible {
+    html body.is-home .dh-explore:focus-visible,
+    html body.is-home > .top-menu button:focus-visible {
         outline: 2px solid var(--dh-gold) !important;
         outline-offset: 5px;
     }
 
-    html.layout-desktop body.is-home .dh-quote {
+    html body.is-home .dh-quote {
         position: absolute;
         left: 38%;
         right: 3.35%;
@@ -199,25 +199,25 @@
         background: var(--dh-paper);
     }
 
-    html.layout-desktop body.is-home .dh-quote blockquote {
+    html body.is-home .dh-quote blockquote {
         margin: 0;
         padding: 0 0 .1em calc(1.6 * var(--dh-u));
         border-left: 2px solid var(--dh-gold);
     }
 
-    html.layout-desktop body.is-home .dh-quote-greek {
+    html body.is-home .dh-quote-greek {
         margin: 0 0 .35em;
         font: italic 400 calc(1.77 * var(--dh-u))/1.15 "Times New Roman", Georgia, serif;
         white-space: nowrap;
     }
 
-    html.layout-desktop body.is-home .dh-quote-english {
+    html body.is-home .dh-quote-english {
         margin: 0;
         font: 400 calc(1.17 * var(--dh-u))/1.3 "Exo 2", sans-serif;
         white-space: nowrap;
     }
 
-    html.layout-desktop body.is-home .dh-quote figcaption {
+    html body.is-home .dh-quote figcaption {
         display: flex;
         align-items: center;
         gap: .9em;
@@ -230,14 +230,14 @@
         white-space: nowrap;
     }
 
-    html.layout-desktop body.is-home .dh-quote figcaption::before {
+    html body.is-home .dh-quote figcaption::before {
         content: "";
         width: 2em;
         height: 1px;
         background: var(--dh-gold);
     }
 
-    html.layout-desktop body.is-home .dh-process {
+    html body.is-home .dh-process {
         position: absolute;
         top: 84.95%;
         left: 3.45%;
@@ -253,7 +253,7 @@
         background: var(--dh-paper);
     }
 
-    html.layout-desktop body.is-home .dh-process li {
+    html body.is-home .dh-process li {
         position: relative;
         display: flex;
         align-items: center;
@@ -267,7 +267,7 @@
         white-space: nowrap;
     }
 
-    html.layout-desktop body.is-home .dh-process svg {
+    html body.is-home .dh-process svg {
         flex: 0 0 auto;
         width: calc(2.85 * var(--dh-u));
         height: calc(2.85 * var(--dh-u));
@@ -277,7 +277,7 @@
         stroke-linejoin: round;
     }
 
-    html.layout-desktop body.is-home .dh-process li:not(:last-child)::after {
+    html body.is-home .dh-process li:not(:last-child)::after {
         content: "→";
         position: absolute;
         right: 0;
@@ -287,7 +287,7 @@
         color: var(--dh-gold);
     }
 
-    html.layout-desktop body.is-home > .site-footer {
+    html body.is-home > .site-footer {
         position: fixed !important;
         right: calc(var(--dh-x) + 3.35 * var(--dh-u)) !important;
         bottom: calc(var(--dh-y) + .55 * var(--dh-u)) !important;
@@ -295,10 +295,189 @@
         margin: 0 !important;
     }
 
-    html.layout-desktop body.is-home > .site-footer p {
+    html body.is-home > .site-footer p {
         font-size: max(8px, calc(.64 * var(--dh-u)));
         line-height: 1.2;
         color: #625d55;
     }
-}
 
+    /* Compact desktop Home: no legacy Home and no phone composition
+       on a mouse-capable desktop, regardless of the window width. */
+    @media (max-width: 699px), (max-height: 399px) {
+        html:has(body.is-home) {
+            height: auto !important;
+            min-height: 100% !important;
+            overflow: auto !important;
+            background: #f5f1ee !important;
+        }
+
+        html body.is-home {
+            position: relative !important;
+            inset: auto !important;
+            width: 100% !important;
+            height: auto !important;
+            min-height: 100vh !important;
+            overflow: visible !important;
+        }
+
+        html body.is-home > .site-shell {
+            height: auto !important;
+            min-height: 0 !important;
+            overflow: visible !important;
+        }
+
+        html body.is-home .desktop-home-v2 {
+            position: relative;
+            inset: auto;
+            display: flex !important;
+            flex-direction: column;
+            width: 100%;
+            max-width: 850px;
+            height: auto;
+            margin: 0 auto;
+            padding: 22px clamp(16px, 5vw, 36px) 0;
+            background: var(--dh-paper);
+        }
+
+        html body.is-home .dh-brand {
+            position: static;
+            font-size: clamp(17px, 4.8vw, 29px);
+        }
+
+        html body.is-home > .top-menu {
+            position: absolute !important;
+            top: 69px !important;
+            left: 5% !important;
+            right: 5% !important;
+            width: auto !important;
+            display: flex !important;
+            flex-wrap: wrap;
+            justify-content: center !important;
+            align-items: center;
+            gap: 14px clamp(9px, 3vw, 22px) !important;
+        }
+
+        html body.is-home > .top-menu button {
+            display: inline-block !important;
+            font-size: clamp(10px, 2.2vw, 13px) !important;
+            letter-spacing: .08em !important;
+        }
+
+        html body.is-home > .top-menu button.is-active::after {
+            bottom: -5px;
+        }
+
+        html body.is-home .dh-copy {
+            position: static;
+            order: 1;
+            width: 100%;
+            margin: 90px 0 0;
+        }
+
+        html body.is-home .dh-disciplines {
+            margin: 0 0 20px;
+            font-size: clamp(10px, 2vw, 13px);
+            letter-spacing: .15em;
+            white-space: normal;
+        }
+
+        html body.is-home .dh-disciplines span { margin: 0 .2em; }
+
+        html body.is-home #desktop-home-title {
+            font-size: clamp(30px, 7.7vw, 60px);
+            line-height: 1.02;
+            white-space: normal;
+        }
+
+        html body.is-home .dh-intro {
+            width: 100%;
+            margin: 19px 0 0;
+            font-size: clamp(15px, 2.75vw, 19px);
+            line-height: 1.45;
+        }
+
+        html body.is-home .dh-explore {
+            margin: 20px 0 0;
+            font-size: 17px;
+        }
+
+        html body.is-home .desktop-home-v2::before {
+            content: "";
+            display: block;
+            order: 2;
+            width: 100%;
+            aspect-ratio: 1.35;
+            margin-top: 14px;
+            background: var(--dh-paper) url("../images/evanoesis-home-desktop-v2.png?v=20261127-home-v2") right center / auto 100% no-repeat;
+            pointer-events: none;
+        }
+
+        html body.is-home .dh-quote {
+            position: static;
+            order: 3;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 0 18px;
+        }
+
+        html body.is-home .dh-quote blockquote {
+            padding-left: 13px;
+        }
+
+        html body.is-home .dh-quote-greek {
+            font-size: clamp(17px, 3.5vw, 23px);
+            white-space: normal;
+        }
+
+        html body.is-home .dh-quote-english {
+            font-size: clamp(13px, 2.5vw, 16px);
+            white-space: normal;
+        }
+
+        html body.is-home .dh-quote figcaption {
+            font-size: 10px;
+            white-space: normal;
+        }
+
+        html body.is-home .dh-process {
+            position: static;
+            order: 4;
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 4px;
+            padding: 16px 0;
+        }
+
+        html body.is-home .dh-process li {
+            flex-direction: column;
+            gap: 8px;
+            font-size: clamp(8px, 1.7vw, 12px);
+            letter-spacing: .06em;
+        }
+
+        html body.is-home .dh-process svg {
+            width: clamp(22px, 5.5vw, 36px);
+            height: clamp(22px, 5.5vw, 36px);
+        }
+
+        html body.is-home .dh-process li:not(:last-child)::after {
+            font-size: 15px;
+            top: 7px;
+        }
+
+        html body.is-home > .site-footer {
+            display: block !important;
+            position: static !important;
+            width: auto !important;
+            max-width: none !important;
+            padding: 0 5% 18px;
+        }
+
+        html body.is-home > .site-footer p {
+            font-size: 10px;
+        }
+    }
+}
