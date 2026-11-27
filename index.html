@@ -17,6 +17,7 @@
 
     <link rel="stylesheet" href="static/css/style.css?v=20260818-responsive-layout-v1">
     <link rel="stylesheet" href="static/css/mobile-desktop-test.css?v=20260821-mobile-v55">
+    <link rel="stylesheet" href="static/css/desktop-home-v2.css?v=20261127-v1">
 
     <style id="evanoesis-project-legal-links-v1">
         .project-legal-links {
@@ -79,6 +80,52 @@
     </nav>
 
     <main class="site-shell">
+
+        <!-- Desktop Home V2: static composition, existing tab navigation. -->
+        <section class="desktop-home-v2" hidden aria-labelledby="desktop-home-title">
+            <div class="dh-brand">EVANØESIS<sup>TM</sup></div>
+
+            <div class="dh-copy">
+                <p class="dh-disciplines">Software <span>/</span> AI <span>/</span> Robotics <span>/</span> Bioengineering</p>
+                <h1 id="desktop-home-title">From vision to<span>working reality.</span></h1>
+                <p class="dh-intro">EVANØESIS transforms meaningful ideas into practical projects — built with purpose, care, and a belief in technology that serves people.</p>
+                <button type="button" class="dh-explore" data-content="projects">
+                    Explore our work <span aria-hidden="true">→</span>
+                </button>
+            </div>
+
+            <figure class="dh-quote">
+                <blockquote>
+                    <p class="dh-quote-greek" lang="grc">Ἐὰν μὴ ἔλπηται, ἀνέλπιστον οὐκ ἐξευρήσει</p>
+                    <p class="dh-quote-english">To discover the unseen, one must first hope for the unexpected.</p>
+                </blockquote>
+                <figcaption>Heraclitus of Ephesus</figcaption>
+            </figure>
+
+            <ol class="dh-process" aria-label="Our process">
+                <li>
+                    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="8"/><path d="M24 2v10m0 24v10M2 24h10m24 0h10M8.5 8.5l7 7m17 17 7 7m0-31-7 7m-17 17-7 7"/></svg>
+                    <span>Idea</span>
+                </li>
+                <li>
+                    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="m24 3 22 12-22 13L2 15 24 3ZM2 24l22 13 22-13M2 33l22 13 22-13"/></svg>
+                    <span>Strategy</span>
+                </li>
+                <li>
+                    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="7" r="3"/><path d="M22 10 9 46m17-36 13 36M13 33h22M24 2V0M24 28v9"/></svg>
+                    <span>Design</span>
+                </li>
+                <li>
+                    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 2 44 14v22L24 47 4 36V14L24 2ZM4 14l20 12 20-12M24 26v21"/></svg>
+                    <span>Build</span>
+                </li>
+                <li>
+                    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M5 46V35m9 11V27m9 19V18m9 28V10m9 36V2"/></svg>
+                    <span>Launch</span>
+                </li>
+            </ol>
+        </section>
+
 
         <section class="text-zone" aria-live="polite">
             <!-- ======================================================

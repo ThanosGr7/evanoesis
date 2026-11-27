@@ -1,0 +1,304 @@
+/* EVANOESIS — Desktop Home V2.
+   All visible changes are limited to the existing desktop layout + Home.
+   Artwork is expected to be the full, text-free landscape composition. */
+.desktop-home-v2 { display: none !important; }
+
+@media (min-width: 700px) {
+    html.layout-desktop body.is-home {
+        --dh-u: min(1vw, 1.775862vh);
+        --dh-w: calc(100 * var(--dh-u));
+        --dh-h: calc(56.31068 * var(--dh-u));
+        --dh-x: calc((100vw - var(--dh-w)) / 2);
+        --dh-y: calc((100vh - var(--dh-h)) / 2);
+        --dh-paper: #f5f1ee;
+        --dh-ink: #151310;
+        --dh-gold: #806b2a;
+        background: var(--dh-paper) !important;
+        overflow: hidden !important;
+    }
+
+    html.layout-desktop body.is-home > .page-bg,
+    html.layout-desktop body.is-home > .persistent-branding,
+    html.layout-desktop body.is-home > .home-projects-cta,
+    html.layout-desktop body.is-home > .home-quote,
+    html.layout-desktop body.is-home .site-shell > .text-zone {
+        display: none !important;
+    }
+
+    html.layout-desktop body.is-home > .page-bg {
+        background-image: none !important;
+    }
+
+    html.layout-desktop body.is-home > .site-shell {
+        position: relative !important;
+        inset: auto !important;
+        width: 100% !important;
+        height: 100vh !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    html.layout-desktop body.is-home .desktop-home-v2 {
+        display: block !important;
+        position: absolute;
+        left: var(--dh-x);
+        top: var(--dh-y);
+        width: var(--dh-w);
+        height: var(--dh-h);
+        margin: 0;
+        color: var(--dh-ink);
+        background: var(--dh-paper) url("../images/evanoesis-home-desktop-v2.png?v=20261127-home-v2") center center / contain no-repeat;
+        isolation: isolate;
+    }
+
+    html.layout-desktop body.is-home .dh-brand {
+        position: absolute;
+        left: 4.2%;
+        top: 2.7%;
+        font-family: "Michroma", sans-serif;
+        font-weight: 400;
+        font-size: calc(2.62 * var(--dh-u));
+        line-height: 1;
+        letter-spacing: .105em;
+        white-space: nowrap;
+    }
+
+    html.layout-desktop body.is-home .dh-brand sup {
+        font: 600 .24em/1 "Exo 2", sans-serif;
+        letter-spacing: .04em;
+        vertical-align: top;
+        margin-left: .3em;
+    }
+
+    html.layout-desktop body.is-home > .top-menu {
+        position: fixed !important;
+        top: calc(var(--dh-y) + 1.8 * var(--dh-u)) !important;
+        right: calc(var(--dh-x) + 3.35 * var(--dh-u)) !important;
+        left: auto !important;
+        width: auto !important;
+        transform: none !important;
+        display: flex !important;
+        justify-content: flex-end !important;
+        gap: calc(3.05 * var(--dh-u)) !important;
+        z-index: 60;
+    }
+
+    html.layout-desktop body.is-home > .top-menu button {
+        position: relative;
+        font-size: max(10px, calc(1.02 * var(--dh-u))) !important;
+        font-weight: 500 !important;
+        letter-spacing: .12em !important;
+        color: var(--dh-ink) !important;
+        white-space: nowrap;
+        transform: none !important;
+    }
+
+    html.layout-desktop body.is-home > .top-menu button.is-active::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: calc(-.85 * var(--dh-u));
+        height: 1px;
+        background: var(--dh-gold) !important;
+    }
+
+    html.layout-desktop body.is-home .dh-copy {
+        position: absolute;
+        left: 4.2%;
+        top: 20.7%;
+        width: 36%;
+    }
+
+    html.layout-desktop body.is-home .dh-disciplines {
+        margin: 0 0 calc(2.95 * var(--dh-u));
+        font-size: calc(.91 * var(--dh-u));
+        font-weight: 600;
+        line-height: 1.4;
+        letter-spacing: .25em;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    html.layout-desktop body.is-home .dh-disciplines span {
+        margin: 0 .48em;
+    }
+
+    html.layout-desktop body.is-home #desktop-home-title {
+        margin: 0;
+        padding: 0;
+        font-family: "Times New Roman", Georgia, serif;
+        font-size: calc(5.68 * var(--dh-u));
+        font-weight: 400;
+        line-height: .97;
+        letter-spacing: -.045em;
+        color: var(--dh-ink);
+        white-space: nowrap;
+    }
+
+    html.layout-desktop body.is-home #desktop-home-title span {
+        display: block;
+        color: var(--dh-gold);
+    }
+
+    html.layout-desktop body.is-home .dh-intro {
+        width: 91%;
+        margin: calc(2.6 * var(--dh-u)) 0 0;
+        font-size: calc(1.48 * var(--dh-u));
+        font-weight: 400;
+        line-height: 1.3;
+        color: var(--dh-ink);
+    }
+
+    html.layout-desktop body.is-home .dh-explore {
+        display: inline-flex;
+        align-items: center;
+        gap: .62em;
+        margin: calc(2.2 * var(--dh-u)) 0 0;
+        padding: 0 0 .25em;
+        border-bottom: 1px solid var(--dh-gold) !important;
+        color: var(--dh-gold) !important;
+        font-size: calc(1.5 * var(--dh-u));
+        line-height: 1.15;
+        font-weight: 400;
+        letter-spacing: .035em;
+        text-transform: none;
+        cursor: pointer;
+    }
+
+    html.layout-desktop body.is-home .dh-explore span {
+        font-family: Arial, sans-serif;
+        font-size: 1.3em;
+        line-height: .8;
+    }
+
+    html.layout-desktop body.is-home .dh-explore:hover {
+        opacity: .7;
+        transform: none;
+    }
+
+    html.layout-desktop body.is-home .dh-explore:focus-visible,
+    html.layout-desktop body.is-home > .top-menu button:focus-visible {
+        outline: 2px solid var(--dh-gold) !important;
+        outline-offset: 5px;
+    }
+
+    html.layout-desktop body.is-home .dh-quote {
+        position: absolute;
+        left: 38%;
+        right: 3.35%;
+        top: 71.35%;
+        min-height: 10.8%;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: calc(1.5 * var(--dh-u));
+        padding: calc(1.3 * var(--dh-u)) 0 calc(1.1 * var(--dh-u)) calc(1.05 * var(--dh-u));
+        margin: 0;
+        background: var(--dh-paper);
+    }
+
+    html.layout-desktop body.is-home .dh-quote blockquote {
+        margin: 0;
+        padding: 0 0 .1em calc(1.6 * var(--dh-u));
+        border-left: 2px solid var(--dh-gold);
+    }
+
+    html.layout-desktop body.is-home .dh-quote-greek {
+        margin: 0 0 .35em;
+        font: italic 400 calc(1.77 * var(--dh-u))/1.15 "Times New Roman", Georgia, serif;
+        white-space: nowrap;
+    }
+
+    html.layout-desktop body.is-home .dh-quote-english {
+        margin: 0;
+        font: 400 calc(1.17 * var(--dh-u))/1.3 "Exo 2", sans-serif;
+        white-space: nowrap;
+    }
+
+    html.layout-desktop body.is-home .dh-quote figcaption {
+        display: flex;
+        align-items: center;
+        gap: .9em;
+        padding-bottom: .25em;
+        font-size: calc(.78 * var(--dh-u));
+        font-weight: 600;
+        line-height: 1.25;
+        letter-spacing: .2em;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    html.layout-desktop body.is-home .dh-quote figcaption::before {
+        content: "";
+        width: 2em;
+        height: 1px;
+        background: var(--dh-gold);
+    }
+
+    html.layout-desktop body.is-home .dh-process {
+        position: absolute;
+        top: 84.95%;
+        left: 3.45%;
+        right: 3.35%;
+        bottom: 3.1%;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        align-items: center;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        border-top: 1px solid #b9b3a8;
+        background: var(--dh-paper);
+    }
+
+    html.layout-desktop body.is-home .dh-process li {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: calc(2.15 * var(--dh-u));
+        font-size: calc(1.03 * var(--dh-u));
+        font-weight: 500;
+        letter-spacing: .22em;
+        line-height: 1;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    html.layout-desktop body.is-home .dh-process svg {
+        flex: 0 0 auto;
+        width: calc(2.85 * var(--dh-u));
+        height: calc(2.85 * var(--dh-u));
+        stroke: currentColor;
+        stroke-width: 1.35;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    html.layout-desktop body.is-home .dh-process li:not(:last-child)::after {
+        content: "→";
+        position: absolute;
+        right: 0;
+        transform: translateX(50%);
+        font: 400 calc(1.9 * var(--dh-u))/1 "Times New Roman", serif;
+        letter-spacing: 0;
+        color: var(--dh-gold);
+    }
+
+    html.layout-desktop body.is-home > .site-footer {
+        position: fixed !important;
+        right: calc(var(--dh-x) + 3.35 * var(--dh-u)) !important;
+        bottom: calc(var(--dh-y) + .55 * var(--dh-u)) !important;
+        left: auto !important;
+        margin: 0 !important;
+    }
+
+    html.layout-desktop body.is-home > .site-footer p {
+        font-size: max(8px, calc(.64 * var(--dh-u)));
+        line-height: 1.2;
+        color: #625d55;
+    }
+}
+
