@@ -1,0 +1,275 @@
+/* EVANOESIS desktop Projects — reference geometry, local preview v10 — fixed card geometry, colour-only hover.
+   Isolated to the desktop portfolio state; existing renderer stays intact. */
+.desktop-projects-v2, #dp-return { display: none !important; }
+
+@media (min-width: 521px), (any-pointer: fine), (any-hover: hover) {
+    html:has(body.is-projects.dp-preview) {
+        width: 100% !important; height: auto !important; min-height: 100% !important;
+        overflow-x: hidden !important; overflow-y: auto !important;
+        background: #f5f1eb !important;
+    }
+    html body.is-projects.dp-preview {
+        --dp-ink: #171514;
+        --dp-gold: #897125;
+        --dp-paper: #f5f1eb;
+        /* 16:9 reference; keep the canvas legible in short desktop windows. */
+        --dp-u: max(9px, min(1vw, 1.77586vh));
+        --dp-w: calc(100 * var(--dp-u));
+        --dp-h: calc(56.31068 * var(--dp-u));
+        --dp-x: max(0px, calc((100vw - var(--dp-w)) / 2));
+        --dp-y: max(0px, calc((100vh - var(--dp-h)) / 2));
+        position: relative !important; inset: auto !important;
+        width: 100% !important; height: auto !important; min-height: 100vh !important;
+        overflow: visible !important;
+        color: var(--dp-ink); background: var(--dp-paper) !important;
+    }
+    html body.is-projects.dp-preview > .page-bg,
+    html body.is-projects.dp-preview > .persistent-branding,
+    html body.is-projects.dp-preview > .home-quote,
+    html body.is-projects.dp-preview > .home-projects-cta,
+    html body.is-projects.dp-preview > .site-footer,
+    html body.is-projects.dp-preview .site-shell > .text-zone,
+    html body.is-projects.dp-preview .mobile-home-header {
+        display: none !important;
+    }
+    html body.is-projects.dp-preview > .site-shell {
+        position: relative !important; inset: auto !important;
+        width: 100% !important; height: auto !important;
+        min-height: 100vh !important; max-height: none !important;
+        margin: 0 !important; padding: var(--dp-y) 0 0 !important;
+        overflow: visible !important;
+    }
+    html body.is-projects.dp-preview .desktop-projects-v2 {
+        display: block !important; position: relative; isolation: isolate;
+        box-sizing: border-box; width: var(--dp-w); max-width: 100%;
+        min-height: var(--dp-h); margin: 0 auto; padding: 0;
+        font-family: "Exo 2", Arial, sans-serif; color: var(--dp-ink);
+        background: var(--dp-paper) url("../images/evanoesis-projects-desktop-v2.png?v=20261127-preview4") center top / 100% auto no-repeat;
+    }
+    html body.is-projects.dp-preview .dp-header {
+        position: absolute; left: 4.1%; top: calc(1.45 * var(--dp-u));
+        margin: 0; padding: 0;
+    }
+    html body.is-projects.dp-preview .dp-brand {
+        font: 400 calc(2.18 * var(--dp-u))/1.05 "Michroma", Arial, sans-serif;
+        letter-spacing: .105em; white-space: nowrap;
+    }
+    html body.is-projects.dp-preview .dp-brand sup,
+    html body.is-projects.dp-preview .dp-card h3 sup {
+        font: 600 .28em/1 "Exo 2",Arial,sans-serif;
+        vertical-align: super; margin-left: .25em;
+    }
+    html body.is-projects.dp-preview .dp-disciplines {
+        margin: calc(.70 * var(--dp-u)) 0 0; padding: 0;
+        font: 500 calc(.81 * var(--dp-u))/1.2 "Exo 2",Arial,sans-serif;
+        letter-spacing: .27em; text-transform: uppercase; white-space: nowrap;
+    }
+    html body.is-projects.dp-preview > .top-menu {
+        position: absolute !important;
+        top: calc(var(--dp-y) + 1.72 * var(--dp-u)) !important;
+        right: calc(var(--dp-x) + 3.35 * var(--dp-u)) !important;
+        left: auto !important; width: auto !important;
+        display: flex !important; justify-content: flex-end !important;
+        align-items: center; gap: calc(3.35 * var(--dp-u)) !important;
+        transform: none !important; z-index: 60;
+        padding: 0 !important; margin: 0 !important;
+        background: transparent !important; border: 0 !important;
+    }
+    html body.is-projects.dp-preview > .top-menu button[data-content] {
+        display: inline-block !important; position: relative !important;
+        font: 600 max(9px,calc(.99 * var(--dp-u)))/1.25 "Exo 2",Arial,sans-serif !important;
+        letter-spacing: .125em !important; color: var(--dp-ink) !important;
+        -webkit-text-fill-color: var(--dp-ink) !important;
+        transform: none !important; white-space: nowrap;
+        padding: 0 !important; margin: 0 !important;
+    }
+    html body.is-projects.dp-preview > .top-menu button[data-content].is-active::after {
+        display: block !important; content: "" !important; position: absolute !important;
+        left: 0 !important; right: 0 !important; top: auto !important;
+        bottom: calc(-.72 * var(--dp-u)) !important;
+        width: auto !important; height: 1px !important;
+        border-radius: 0 !important; transform: none !important;
+        background: var(--dp-gold) !important;
+    }
+    html body.is-projects.dp-preview .dp-grid {
+        display: grid; grid-template-columns: 23.55% minmax(0,1fr);
+        gap: 0; align-items: start; padding: calc(7.34 * var(--dp-u)) 3.18% 0 4.23%;
+    }
+    html body.is-projects.dp-preview .dp-intro {
+        padding: calc(2.72 * var(--dp-u)) 0 0 0; min-width: 0;
+    }
+    html body.is-projects.dp-preview .dp-eyebrow {
+        /* Keep the approved title position after removing the redundant label. */
+        display: block; height: calc(1.25 * var(--dp-u));
+        margin: 0 0 calc(1.22 * var(--dp-u)); padding: 0;
+    }
+    html body.is-projects.dp-preview #dp-title {
+        margin: 0; padding: 0;
+        font: 300 calc(3.52 * var(--dp-u))/1.07 "Exo 2",Arial,sans-serif;
+        letter-spacing: -.025em; color: var(--dp-ink);
+    }
+    html body.is-projects.dp-preview .dp-intro-text {
+        width: 88%; margin: calc(2.03 * var(--dp-u)) 0 0; padding: 0;
+        font: 400 calc(1.23 * var(--dp-u))/1.29 "Exo 2",Arial,sans-serif;
+        color: var(--dp-ink);
+    }
+    html body.is-projects.dp-preview .dp-cards {
+        min-width: 0; display: grid; gap: calc(1.02 * var(--dp-u));
+    }
+    html body.is-projects.dp-preview .dp-card {
+        position: relative; display: block; isolation: isolate;
+        box-sizing: border-box; min-width: 0;
+        height: calc(14.42 * var(--dp-u)); min-height: 0; margin: 0; padding: 0;
+        border: 0; background: transparent;
+    }
+    html body.is-projects.dp-preview .dp-card::before {
+        content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+        clip-path: polygon(6.5% 0,100% 0,100% 100%,0 100%);
+        border-radius: 7px; background: rgba(247,243,236,.96);
+    }
+    /* Actual reference silhouette: 75px left lean per 1165px wide, 237px high.
+       Rounded corner stroke is drawn separately, not embedded into photographs. */
+    html body.is-projects.dp-preview .dp-card::after {
+        content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1165 238' preserveAspectRatio='none'%3E%3Cpath d='M80 .65 H1157 Q1164.35 .65 1164.35 8 V230 Q1164.35 237.35 1157 237.35 H4 Q.65 237.35 1.9 233 L75 6 Q77 .65 80 .65Z' fill='none' stroke='%23b6a583' stroke-width='1.3' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    }
+    html body.is-projects.dp-preview .dp-card-art {
+        position: absolute; z-index: 0; right: 0; top: 0; bottom: 0;
+        width: 60.8%; border-radius: 0 7px 7px 0; overflow: hidden;
+        clip-path: polygon(14.4% 0,100% 0,100% 100%,0 100%);
+    }
+    html body.is-projects.dp-preview .dp-card-art img {
+        display: block; width: 100%; height: 100%; object-fit: cover; object-position: center;
+    }
+    html body.is-projects.dp-preview .dp-card-copy {
+        position: absolute; z-index: 1; width: 36%; left: 9%; top: 9.4%; bottom: 10.5%;
+        padding: 0; margin: 0;
+    }
+    html body.is-projects.dp-preview .dp-number {
+        display: flex; align-items: center; gap: calc(.85 * var(--dp-u));
+        margin: 0 0 calc(.25 * var(--dp-u)); padding: 0;
+        font: 500 calc(1.20 * var(--dp-u))/1 Arial,sans-serif; color: var(--dp-gold);
+    }
+    html body.is-projects.dp-preview .dp-card h3 {
+        margin: 0 0 calc(.85 * var(--dp-u)); padding: 0;
+        font: 600 calc(1.25 * var(--dp-u))/1.15 Arial,sans-serif;
+        letter-spacing: .015em; text-transform: uppercase; color: var(--dp-ink);
+        white-space: nowrap;
+    }
+    html body.is-projects.dp-preview .dp-description {
+        margin: 0 0 calc(.26 * var(--dp-u)); padding: 0;
+        width: 90%; font: 400 calc(1.00 * var(--dp-u))/1.25 Arial,sans-serif;
+        letter-spacing: .012em;
+        color: var(--dp-ink);
+    }
+    html body.is-projects.dp-preview .dp-status {
+        margin: 0; padding: 0; width: 85%;
+        font: 500 calc(.80 * var(--dp-u))/1.2 Arial,sans-serif;
+        color: var(--dp-gold);
+    }
+    html body.is-projects.dp-preview .dp-explore {
+        position: absolute; left: 0; bottom: 0;
+        display: inline-flex; align-items: center; justify-content: space-between;
+        width: calc(14.4 * var(--dp-u)); height: calc(2.45 * var(--dp-u));
+        padding: 0 calc(1.05 * var(--dp-u)); margin: 0;
+        border: 1px solid var(--dp-gold) !important; border-radius: 2px;
+        background: transparent !important;
+        font: 600 calc(.83 * var(--dp-u))/1 "Exo 2",Arial,sans-serif;
+        letter-spacing: .18em; color: var(--dp-ink); text-transform: uppercase;
+        white-space: nowrap; opacity: 1; cursor: pointer !important; transform: none !important;
+    }
+    html body.is-projects.dp-preview .dp-explore span { font-size: 1.55em; line-height: .8; font-weight: 400; }
+    html body.is-projects.dp-preview .dp-preview-footer {
+        display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+        gap: 12px; margin: calc(.60 * var(--dp-u)) 3.18% 0 4.23%; padding-bottom: 8px;
+        font-size: max(9px,calc(.62 * var(--dp-u))); color: #625c51;
+    }
+    html body.is-projects.dp-preview #dp-current,
+    html body.is-projects.dp-legacy #dp-return {
+        color: #67551f !important; font-size: 12px; text-transform: none; letter-spacing: .025em;
+        padding: 6px 0; border-bottom: 1px solid #887128 !important; cursor: pointer;
+    }
+    html body.is-projects.dp-legacy #dp-return {
+        display: block !important; position: fixed; bottom: 15px; left: 20px; z-index: 70;
+        padding: 8px 10px; background: #f5f1eb !important;
+    }
+    html body.is-projects #dp-current:focus-visible,
+    html body.is-projects #dp-return:focus-visible,
+    html body.is-projects.dp-preview > .top-menu button:focus-visible {
+        outline: 2px solid #887128 !important; outline-offset: 4px;
+    }
+    /* The original shape is kept on medium desktop windows. Only below
+       900 CSS px does the left column move above the three banner frames. */
+    @media (max-width: 899px) {
+        html body.is-projects.dp-preview {
+            --dp-u: 10px; --dp-w: 100%; --dp-x: 0px; --dp-y: 0px;
+        }
+        html body.is-projects.dp-preview .desktop-projects-v2 {
+            min-height: 100vh; padding: 20px 4.2% 16px;
+        }
+        html body.is-projects.dp-preview .dp-header { position: static; margin: 0 0 72px; }
+        html body.is-projects.dp-preview .dp-brand { font-size: clamp(17px,3.7vw,30px); }
+        html body.is-projects.dp-preview .dp-disciplines {
+            font-size: clamp(8px,1.35vw,12px); letter-spacing: .18em; white-space: normal;
+        }
+        html body.is-projects.dp-preview > .top-menu {
+            top: 83px !important; right: 4.2% !important; left: 4.2% !important;
+            justify-content: flex-start !important; flex-wrap: wrap; gap: 12px 22px !important;
+        }
+        html body.is-projects.dp-preview > .top-menu button[data-content] {
+            font-size: 11px !important; letter-spacing: .1em !important;
+        }
+        html body.is-projects.dp-preview .dp-grid { grid-template-columns: 1fr; gap: 24px; padding: 0; }
+        html body.is-projects.dp-preview .dp-intro { padding: 0; }
+        html body.is-projects.dp-preview #dp-title { font-size: 39px; }
+        html body.is-projects.dp-preview #dp-title br { display: none; }
+        html body.is-projects.dp-preview .dp-intro-text { width: 100%; max-width: 460px; font-size: 15px; margin-top: 13px; }
+        html body.is-projects.dp-preview .dp-cards { gap: 13px; }
+        html body.is-projects.dp-preview .dp-card { height: max(168px,22vw); }
+        html body.is-projects.dp-preview .dp-card-copy { top: 8%; bottom: 8%; width: 37%; }
+        html body.is-projects.dp-preview .dp-card h3 { font-size: clamp(15px,1.9vw,19px); margin-bottom: 8px; }
+        html body.is-projects.dp-preview .dp-description { font-size: clamp(11px,1.5vw,13px); width: 88%; }
+        html body.is-projects.dp-preview .dp-status { font-size: 10px; width: 88%; }
+        html body.is-projects.dp-preview .dp-explore { width: 151px; height: 30px; font-size: 9px; }
+        html body.is-projects.dp-preview .dp-preview-footer { margin: 14px 0 0; }
+    }
+    @media (min-width: 560px) and (max-width: 740px) {
+        html body.is-projects.dp-preview .dp-card h3 { margin-bottom: 5px; }
+        html body.is-projects.dp-preview .dp-description { letter-spacing: .005em; line-height: 1.18; margin-bottom: 2px; }
+        html body.is-projects.dp-preview .dp-number { margin-bottom: 2px; }
+    }
+    @media (max-width: 559px) {
+        html body.is-projects.dp-preview .dp-header { margin-bottom: 90px; }
+        html body.is-projects.dp-preview > .top-menu { gap: 12px 15px !important; }
+        html body.is-projects.dp-preview > .top-menu button[data-content] { font-size: 10px !important; letter-spacing: .06em !important; }
+        html body.is-projects.dp-preview #dp-title { font-size: 32px; }
+        html body.is-projects.dp-preview .dp-card { height: auto; display: flex; flex-direction: column; padding: 0 0 12px; }
+        html body.is-projects.dp-preview .dp-card::before { clip-path: none; border: 1px solid #b6a583; border-radius: 6px; }
+        html body.is-projects.dp-preview .dp-card::after { display: none; }
+        html body.is-projects.dp-preview .dp-card-art {
+            position: relative; inset: auto; width: 100%; aspect-ratio: 3 / 1;
+            clip-path: polygon(9% 0,100% 0,100% 100%,0 100%); border-radius: 0 6px 0 0;
+        }
+        html body.is-projects.dp-preview .dp-card-copy { position: relative; inset: auto; width: auto; margin: 12px 15px 0; }
+        html body.is-projects.dp-preview .dp-card h3 { white-space: normal; }
+        html body.is-projects.dp-preview .dp-description { width: 100%; font-size: 13px; margin-bottom: 5px; }
+        html body.is-projects.dp-preview .dp-status { width: 100%; font-size: 11px; }
+        html body.is-projects.dp-preview .dp-explore { position: static; margin-top: 10px; }
+    }
+}
+
+/* V10: colour-only hover. No card resizing or layout animation. */
+@media (hover: hover) and (pointer: fine) {
+    html body.is-projects.dp-preview .dp-card-art img {
+        filter: grayscale(100%);
+        transition: filter 160ms ease-out;
+    }
+    html body.is-projects.dp-preview .dp-card:is(:hover, :focus-within) .dp-card-art img {
+        filter: grayscale(0%);
+    }
+    @media (prefers-reduced-motion: reduce) {
+        html body.is-projects.dp-preview .dp-card-art img {
+            transition: none;
+        }
+    }
+}

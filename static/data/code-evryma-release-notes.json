@@ -1,0 +1,53 @@
+{
+  "releases": [
+    {
+      "version": "1.0.0",
+      "title": "Initial Platform Release",
+      "platform": "Android · Google Play",
+      "pilot": "December 2026 – January 2027",
+      "status": "Approved for release · Public rollout pending",
+      "sections": [
+        {
+          "title": "Initial Platform Release",
+          "paragraphs": [
+            "Version 1.0.0 introduces CODE EVRYMA™, an integrated AI-powered field exploration platform independently developed by EVANØESIS™."
+          ]
+        },
+        {
+          "title": "Key Capabilities",
+          "items": [
+            "ACTION — AI-assisted target analysis, advanced mapping, exploration planning, field intelligence and specialized tools.",
+            "PEERING — Global rooms, team collaboration, shared discoveries and connected expeditions.",
+            "CONTROL — Live field monitoring, mission coordination and AI-assisted operational insights.",
+            "HOME — Personal workspace, account management, activity history and media organization.",
+            "MARKETPLACE — Credit-based access to AI-powered services through Google Play Billing."
+          ]
+        },
+        {
+          "title": "Platform Foundation",
+          "items": [
+            "Integrated HOPE AI assistance with voice and text interaction.",
+            "Geospatial analysis and advanced mapping capabilities.",
+            "Secure account authentication and user-controlled information sharing.",
+            "Centralized activity records and account history.",
+            "Initial support for Android devices."
+          ]
+        }
+      ],
+      "roadmap": [
+        {
+          "title": "Controlled Pilot Programme",
+          "schedule": "December 2026 – January 2027",
+          "description": "Gradual access for selected participants to support real-world platform evaluation, operational stability and continued refinement."
+        },
+        {
+          "title": "Public Release",
+          "schedule": "Following pilot evaluation",
+          "description": "Broader availability through Google Play, subject to the successful completion of the pilot programme and operational readiness."
+        }
+      ],
+      "closing": "Additional improvements, refinements and capabilities will be documented in subsequent releases."
+    }
+  ],
+  "footer": "EVANØESIS™ — From vision to working reality."
+}

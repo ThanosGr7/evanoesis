@@ -1,0 +1,117 @@
+/* EVANOESIS: desktop What We Do V1 only. */
+.desktop-what-we-do-v1 { display: none !important; }
+@media (min-width: 700px) and (hover: hover) and (pointer: fine) {
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) {
+    --wd-u: min(1vw, 1.777vh);
+    --wd-w: calc(100 * var(--wd-u));
+    --wd-h: calc(56.25 * var(--wd-u));
+    --wd-x: calc((100vw - var(--wd-w)) / 2);
+    --wd-y: calc((100vh - var(--wd-h)) / 2);
+    --wd-ink: #c7cbcc;
+    --wd-font: "Century Gothic", "Avenir Next", "Exo 2", Arial, sans-serif;
+    position: relative !important; inset: auto !important;
+    width: 100% !important; height: 100vh !important; min-height: 0 !important;
+    margin: 0 !important; padding: 0 !important; overflow: hidden !important;
+    background: #0c151a !important;
+}
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) > .page-bg,
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) > .persistent-branding,
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) > .home-projects-cta,
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) > .home-quote,
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) .site-shell > .text-zone { display: none !important; }
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) > .site-shell {
+    position: relative !important; inset: auto !important; width: 100% !important;
+    height: 100vh !important; min-height: 0 !important; max-height: none !important;
+    margin: 0 !important; padding: 0 !important; overflow: visible !important;
+}
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) .desktop-what-we-do-v1 {
+    display: block !important; position: absolute !important; isolation: isolate;
+    left: var(--wd-x); top: var(--wd-y); width: var(--wd-w); height: var(--wd-h);
+    box-sizing: border-box; margin: 0; padding: 0; overflow: hidden; max-width: none; max-height: none; visibility: visible; opacity: 1; transform: none;
+    color: var(--wd-ink);
+    font-family: var(--wd-font);
+    background: transparent !important;
+
+}
+/* EVANOESIS full viewport artwork V1 */
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) > .site-shell {
+    background-color: #0c151a !important;
+    background-image: linear-gradient(to bottom, rgba(0,0,0,.40) 0%, transparent 22%, transparent 70%, rgba(6,15,19,.76) 88%, rgba(6,15,19,.94) 100%), url("../images/evanoesis-what-we-do-desktop-v1.png?v=20261201164051") !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+}
+
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) .desktop-what-we-do-v1 :is(h1,h2,p) {
+    color: var(--wd-ink); margin: 0; padding: 0; font-family: var(--wd-font);
+    font-weight: 400; text-transform: none; letter-spacing: normal;
+    text-align: left; text-shadow: none;
+}
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) .wd-header { position: absolute; left: 5.55%; top: 4.75%; width: 41.5%; display: flex; align-items: center; gap: calc(1.55 * var(--wd-u)); }
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) .wd-brand {
+    flex: none; font: 400 calc(1.61 * var(--wd-u))/1 "Michroma", Arial, sans-serif;
+    color: #d8dadd; letter-spacing: .145em; white-space: nowrap;
+}
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) .wd-brand sup { font: 400 .26em/1 Arial,sans-serif; vertical-align: top; letter-spacing: 0; }
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) .wd-brand-rule { flex: 1; height: 1px; background: linear-gradient(90deg,#9ca3a5a8,#a3aaad0d); }
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) > .top-menu {
+    position: fixed !important; inset: auto !important; top: calc(var(--wd-y) + 3.12 * var(--wd-u)) !important;
+    right: calc(var(--wd-x) + 4.1 * var(--wd-u)) !important; left: auto !important;
+    width: auto !important; height: auto !important; min-height: 0 !important;
+    display: flex !important; align-items: center; justify-content: flex-end;
+    gap: calc(2.85 * var(--wd-u)) !important; transform: none !important;
+    margin: 0 !important; padding: 0 !important; background: transparent !important; border: 0 !important; z-index: 60;
+}
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) > .top-menu button[data-content] {
+    display: inline-block !important; position: relative !important;
+    font: 500 calc(.72 * var(--wd-u))/1.2 var(--wd-font) !important;
+    letter-spacing: .31em !important; color: #d9dadd !important; -webkit-text-fill-color: #d9dadd !important;
+    text-transform: uppercase !important; white-space: nowrap; transform: none !important;
+    padding: 0 !important; margin: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important;
+    cursor: pointer;
+}
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) > .top-menu button[data-content]::after { display: none !important; }
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) > .top-menu button[data-content="about"]::after {
+    display: block !important; content: "" !important; position: absolute !important;
+    left: 0 !important; right: 0 !important; top: auto !important;
+    bottom: calc(-.72 * var(--wd-u)) !important; width: auto !important; height: 1px !important;
+    border-radius: 0 !important; transform: none !important; background: #897125 !important;
+}
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) > .top-menu button[data-content="contact"] { font-size: 0 !important; }
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) > .top-menu button[data-content="contact"]::before { content: "CONTACT"; font: 500 calc(.72 * var(--wd-u))/1.2 var(--wd-font); letter-spacing: .31em; }
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) > .top-menu button[data-content]:hover { opacity: .72; }
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) > .top-menu button[data-content]:focus-visible { outline: 1px solid #e1e4e5 !important; outline-offset: 5px; }
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) #wd-title {
+    position: absolute; left: 5.65%; top: 14.65%; width: 52%;
+    font: 400 calc(3.63 * var(--wd-u))/1.00 var(--wd-font);
+    letter-spacing: -.025em; color: #c5c8ca;
+}
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) .desktop-what-we-do-v1 .wd-intro {
+    position: absolute; left: 5.68%; top: 30.85%; width: 42%;
+    font-size: calc(1.23 * var(--wd-u)); line-height: 1.31; white-space: nowrap;
+}
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) .wd-short-rule { display: none !important; }
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) .wd-disciplines { position: absolute; inset: 47.6% 0 23.7% 0; }
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) .wd-discipline { position: absolute; top: 0; bottom: 0; margin: 0; padding: 0; border: 0; background: none; }
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) .wd-software { left: 5.68%; width: 15.55%; }
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) .wd-robotics { left: 25.12%; width: 13.7%; }
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) .wd-research { left: 42.72%; width: 15.1%; }
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) .wd-software::after,
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) .wd-robotics::after { content: ""; position: absolute; top: 8%; bottom: 0; left: calc(16.9 * var(--wd-u)); width: 1px; background: #a2aaad66; }
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) .wd-robotics::after { left: calc(15.0 * var(--wd-u)); }
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) .wd-icon { position: absolute; top: 0; left: 0; height: calc(5.35 * var(--wd-u)); width: calc(10.6 * var(--wd-u)); color: #a5b0b7; }
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) .wd-icon svg { width: 100%; height: 100%; display: block; }
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) .wd-robotics .wd-icon { width: calc(6.2 * var(--wd-u)); margin-left: calc(.4 * var(--wd-u)); }
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) .wd-research .wd-icon { width: calc(7.1 * var(--wd-u)); }
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) .desktop-what-we-do-v1 .wd-discipline h2 { position: absolute; top: 37%; font-size: calc(1.26 * var(--wd-u)); line-height: 1.30; white-space: nowrap; }
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) .desktop-what-we-do-v1 .wd-discipline p { position: absolute; top: 61%; font-size: calc(.96 * var(--wd-u)); line-height: 1.36; }
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) .wd-bottom-rule { position: absolute; left: 5.68%; top: 81.6%; width: 49%; height: 1px; background: #9ba5aa66; }
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) .wd-bottom-rule::before { content: none !important; display: none !important; }
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) .wd-independent { position: absolute; top: 85.45%; left: 5.68%; width: 52.4%; display: grid; grid-template-columns: 47.4% 1fr; gap: 0; align-items: center; }
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) .desktop-what-we-do-v1 .wd-independent h2 { font-size: calc(1.99 * var(--wd-u)); line-height: 1.15; letter-spacing: -.018em; white-space: nowrap; }
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) .desktop-what-we-do-v1 .wd-independent p { font-size: calc(.90 * var(--wd-u)); line-height: 1.45; border-left: 1px solid #a2aaad66; padding-left: calc(2.12 * var(--wd-u)); }
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) .desktop-what-we-do-v1 .wd-motto { position: absolute; top: 88.8%; right: 4.15%; font-size: calc(.78 * var(--wd-u)); line-height: 1; letter-spacing: .30em; white-space: nowrap; color: #d6dadd; }
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) > .site-footer { position: fixed !important; inset: auto !important; right: calc(var(--wd-x) + 4.15 * var(--wd-u)) !important; bottom: calc(var(--wd-y) + .55 * var(--wd-u)) !important; margin: 0 !important; padding: 0 !important; }
+html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) > .site-footer p { color: #929c9e !important; font-size: max(8px, calc(.58 * var(--wd-u))) !important; line-height: 1.1; }
+}
+/* EVANOESIS WHAT WE DO VISUAL V1.2 */

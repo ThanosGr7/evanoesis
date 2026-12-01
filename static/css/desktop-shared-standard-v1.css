@@ -1,0 +1,160 @@
+/* EVANOESIS shared desktop visual standard V1.
+   Only the four main index sections, normal landscape desktop.
+   Original narrow-window and touch layouts remain in their own stylesheets. */
+@media (min-width: 900px) and (min-height: 510px) and (hover: hover) and (pointer: fine) {
+html:not(.layout-mobile) body.is-home:has(.desktop-home-v2),
+html:not(.layout-mobile) body.is-projects.dp-preview:has(.desktop-projects-v2),
+html:not(.layout-mobile) body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)):has(.desktop-what-we-do-v1),
+html:not(.layout-mobile) body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)):has(.desktop-contact-v1) {
+    --ev-u: min(1vw, 1.777777777777vh);
+    --ev-w: calc(100 * var(--ev-u));
+    --ev-h: calc(56.25 * var(--ev-u));
+    --ev-x: calc((100vw - var(--ev-w)) / 2);
+    --ev-y: calc((100vh - var(--ev-h)) / 2);
+    --ev-menu-size: max(10px, calc(.85 * var(--ev-u)));
+}
+html:not(.layout-mobile) body.is-home:has(.desktop-home-v2) {
+    --dh-u: var(--ev-u) !important;
+    --dh-w: var(--ev-w) !important;
+    --dh-h: var(--ev-h) !important;
+    --dh-x: var(--ev-x) !important;
+    --dh-y: var(--ev-y) !important;
+    --ev-menu-ink: #171514;
+    --ev-menu-gold: #806b2a;
+}
+html:not(.layout-mobile) body.is-projects.dp-preview:has(.desktop-projects-v2) {
+    --dp-u: var(--ev-u) !important;
+    --dp-w: var(--ev-w) !important;
+    --dp-h: var(--ev-h) !important;
+    --dp-x: var(--ev-x) !important;
+    --dp-y: var(--ev-y) !important;
+    --ev-menu-ink: #171514;
+    --ev-menu-gold: #806b2a;
+}
+html:not(.layout-mobile) body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)):has(.desktop-what-we-do-v1) {
+    --wd-u: var(--ev-u) !important;
+    --wd-w: var(--ev-w) !important;
+    --wd-h: var(--ev-h) !important;
+    --wd-x: var(--ev-x) !important;
+    --wd-y: var(--ev-y) !important;
+    --ev-menu-ink: #d9dadd;
+    --ev-menu-gold: #b79a5a;
+}
+html:not(.layout-mobile) body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)):has(.desktop-contact-v1) {
+    --ct-u: var(--ev-u) !important;
+    --ct-w: var(--ev-w) !important;
+    --ct-h: var(--ev-h) !important;
+    --ct-x: var(--ev-x) !important;
+    --ct-y: var(--ev-y) !important;
+    --ev-menu-ink: #d9dadd;
+    --ev-menu-gold: #b79a5a;
+}
+html:not(.layout-mobile) body.is-home:has(.desktop-home-v2) .desktop-home-v2,
+html:not(.layout-mobile) body.is-projects.dp-preview:has(.desktop-projects-v2) .desktop-projects-v2,
+html:not(.layout-mobile) body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)):has(.desktop-what-we-do-v1) .desktop-what-we-do-v1,
+html:not(.layout-mobile) body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)):has(.desktop-contact-v1) .desktop-contact-v1 {
+    box-sizing: border-box !important;
+    width: var(--ev-w) !important;
+    height: var(--ev-h) !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+}
+html:not(.layout-mobile) body.is-projects.dp-preview:has(.desktop-projects-v2) > .site-shell { box-sizing: border-box !important; }
+html:not(.layout-mobile) body.is-projects.dp-preview:has(.desktop-projects-v2) .desktop-projects-v2 { min-height: var(--ev-h) !important; }
+html:not(.layout-mobile) body.is-projects.dp-preview:has(.desktop-projects-v2) .dp-header,
+html:not(.layout-mobile) body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)):has(.desktop-what-we-do-v1) .wd-header {
+    left: 4.2% !important;
+    top: 2.7% !important;
+}
+html:not(.layout-mobile) body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)):has(.desktop-contact-v1) .ct-brand {
+    left: 4.2% !important;
+    top: calc(1.51875 * var(--ev-u)) !important;
+}
+html:not(.layout-mobile) body.is-home:has(.desktop-home-v2) .dh-brand,
+html:not(.layout-mobile) body.is-projects.dp-preview:has(.desktop-projects-v2) .dp-brand,
+html:not(.layout-mobile) body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)):has(.desktop-what-we-do-v1) .wd-brand,
+html:not(.layout-mobile) body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)):has(.desktop-contact-v1) .ct-brand {
+    font: 400 calc(2.62 * var(--ev-u))/1 "Michroma", sans-serif !important;
+    letter-spacing: .105em !important;
+    white-space: nowrap !important;
+    text-transform: none !important;
+}
+html:not(.layout-mobile) body.is-home:has(.desktop-home-v2) .dh-brand sup,
+html:not(.layout-mobile) body.is-projects.dp-preview:has(.desktop-projects-v2) .dp-brand sup,
+html:not(.layout-mobile) body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)):has(.desktop-what-we-do-v1) .wd-brand sup,
+html:not(.layout-mobile) body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)):has(.desktop-contact-v1) .ct-brand sup {
+    font: 600 .24em/1 "Exo 2", sans-serif !important;
+    letter-spacing: .04em !important;
+    vertical-align: top !important;
+    margin-left: .3em !important;
+}
+html:not(.layout-mobile) body.is-home:has(.desktop-home-v2) > .top-menu,
+html:not(.layout-mobile) body.is-projects.dp-preview:has(.desktop-projects-v2) > .top-menu,
+html:not(.layout-mobile) body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)):has(.desktop-what-we-do-v1) > .top-menu,
+html:not(.layout-mobile) body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)):has(.desktop-contact-v1) > .top-menu {
+    position: fixed !important;
+    inset: auto !important;
+    top: calc(var(--ev-y) + 1.8 * var(--ev-u)) !important;
+    right: calc(var(--ev-x) + 3.35 * var(--ev-u)) !important;
+    left: auto !important;
+    width: auto !important;
+    height: auto !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: calc(3.05 * var(--ev-u)) !important;
+    transform: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    z-index: 60;
+}
+html:not(.layout-mobile) body.is-home:has(.desktop-home-v2) > .top-menu button[data-content],
+html:not(.layout-mobile) body.is-projects.dp-preview:has(.desktop-projects-v2) > .top-menu button[data-content],
+html:not(.layout-mobile) body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)):has(.desktop-what-we-do-v1) > .top-menu button[data-content],
+html:not(.layout-mobile) body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)):has(.desktop-contact-v1) > .top-menu button[data-content] {
+    display: inline-block !important;
+    position: relative !important;
+    font: 500 var(--ev-menu-size)/1.25 "Exo 2", Arial, sans-serif !important;
+    letter-spacing: .12em !important;
+    color: var(--ev-menu-ink) !important;
+    -webkit-text-fill-color: var(--ev-menu-ink) !important;
+    text-transform: uppercase !important;
+    white-space: nowrap !important;
+    transform: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+html:not(.layout-mobile) body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)):has(.desktop-what-we-do-v1) > .top-menu button[data-content="contact"]::before {
+    content: none !important;
+    display: none !important;
+}
+html:not(.layout-mobile) body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)):has(.desktop-what-we-do-v1) > .top-menu button[data-content="contact"] { font-size: var(--ev-menu-size) !important; }
+html:not(.layout-mobile) body.is-home:has(.desktop-home-v2) > .top-menu button[data-content]::after,
+html:not(.layout-mobile) body.is-projects.dp-preview:has(.desktop-projects-v2) > .top-menu button[data-content]::after,
+html:not(.layout-mobile) body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)):has(.desktop-what-we-do-v1) > .top-menu button[data-content]::after,
+html:not(.layout-mobile) body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)):has(.desktop-contact-v1) > .top-menu button[data-content]::after { display: none !important; }
+html:not(.layout-mobile) body.is-home:has(.desktop-home-v2) > .top-menu button[data-content="home"]::after,
+html:not(.layout-mobile) body.is-projects.dp-preview:has(.desktop-projects-v2) > .top-menu button[data-content="projects"]::after,
+html:not(.layout-mobile) body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)):has(.desktop-what-we-do-v1) > .top-menu button[data-content="about"]::after,
+html:not(.layout-mobile) body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)):has(.desktop-contact-v1) > .top-menu button[data-content="contact"]::after {
+    display: block !important;
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: auto !important;
+    bottom: calc(-.72 * var(--ev-u)) !important;
+    width: auto !important;
+    height: 1px !important;
+    border-radius: 0 !important;
+    transform: none !important;
+    background: var(--ev-menu-gold) !important;
+}
+}

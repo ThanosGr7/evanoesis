@@ -1,0 +1,197 @@
+
+/* Scoped product-information controls, separate from the existing video/access styles. */
+.project-actions .ev-info-links {
+    grid-column: 1 / -1; display: flex; justify-content: center; align-items: center;
+    gap: calc(13 * var(--u)); color: #d1b784; font-size: calc(15 * var(--u));
+    line-height: 1.3; margin-top: calc(-3 * var(--u)); white-space: nowrap;
+}
+.ev-info-links:has(button[hidden]) { visibility: hidden; }
+.ev-info-links button { color: inherit; background: none; border: 0; padding: 0; cursor: pointer; font: inherit; }
+.ev-info-links button:hover, .ev-info-links button:focus-visible { text-decoration: underline; text-underline-offset: .23em; }
+.ev-info-links > span { color: #718078; }
+@media (min-width:1200px) {
+    .project-panel { height: calc(610 * var(--u)); }
+    .project-stage { min-height: max(100vh, calc(690 * var(--u))); }
+}
+@media (max-width:1199px) { .project-actions .ev-info-links { font-size: 13px; gap: 12px; margin-top: 0; flex-wrap: wrap; } }
+html.ev-info-open { overflow: hidden; }
+.ev-info-dialog {
+    color: #eef2ef; background: #0b1916; border: 1px solid #66786e;
+    padding: 0; border-radius: 14px; max-height: 90vh; max-height: 90dvh;
+    max-width: calc(100vw - 24px); width: min(1200px, 94vw);
+    font: 400 15px/1.55 "Exo 2", Arial, sans-serif; overflow: auto;
+    box-shadow: 0 20px 90px rgba(0,0,0,.55);
+}
+.ev-info-dialog:not([open]), .ev-info-dialog [hidden] { display: none !important; }
+.ev-info-dialog::backdrop { background: rgba(0,0,0,.76); }
+.ev-notes-dialog { width: min(620px, 94vw); }
+.ev-info-header { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding: 20px 26px; background: #0b1916; border-bottom: 1px solid #43554e; }
+.ev-info-header h2 { font-size: clamp(18px,2vw,25px); font-weight: 400; line-height: 1.25; margin: 5px 0 0; }
+.ev-eyebrow { color: #d1b784; letter-spacing: .14em; font-size: 11px; font-weight: 600; margin: 0; }
+.ev-info-close { cursor: pointer; background: transparent; color: #eef2ef; border: 0; font-size: 28px; line-height: 1; min-width: 36px; min-height: 36px; border-radius: 6px; }
+.ev-info-close:hover { background: #24332c; }
+.ev-info-body { padding: 20px 26px 26px; }
+.ev-info-details { border-top: 1px solid #394b43; padding: 10px 0; }
+.ev-info-details summary { color: #d1b784; cursor: pointer; font-size: 13px; }
+.ev-info-details p, .ev-feature-copy p { margin: 0 0 12px; }
+.ev-info-details > div { padding-top: 12px; }
+.ev-showcase { display: grid; grid-template-columns: minmax(140px, .75fr) minmax(210px, 1.2fr) minmax(260px, 1.7fr); gap: 24px; align-items: start; margin: 18px 0; }
+#ev-feature-nav { display: grid; gap: 8px; }
+#ev-feature-nav button { font: inherit; text-align: left; display: block; width: 100%; padding: 11px 12px; border: 1px solid #34463e; border-radius: 7px; background: #0d1b17; color: #b9c5be; cursor: pointer; font-size: 13px; letter-spacing: .07em; }
+#ev-feature-nav button[aria-pressed="true"] { background: #26332a; border-color: #c9a858; color: #e7cf9d; }
+#ev-feature-nav button:hover { border-color: #c9a858; }
+.ev-gallery { min-width: 0; text-align: center; }
+.ev-gallery-stage { background: #050a08; border: 1px solid #3d5046; border-radius: 10px; min-height: 220px; height: clamp(220px, 52vh, 570px); display: grid; place-items: center; overflow: hidden; padding: 8px; }
+.ev-gallery-stage img { max-width: 100%; max-height: 100%; width: 100%; height: 100%; object-fit: contain; display: block; min-height: 0; }
+.ev-gallery-stage p { color: #a8b7ad; padding: 12px; margin: 0; font-size: 13px; }
+.ev-gallery-controls { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 10px 0; }
+.ev-gallery-controls button { color: #d1b784; background: #101e19; border: 1px solid #52635e; border-radius: 7px; min-width: 36px; min-height: 36px; cursor: pointer; font-size: 24px; line-height: 1; }
+.ev-gallery-controls button:disabled { opacity: .35; cursor: default; }
+#ev-image-count { min-width: 50px; font-variant-numeric: tabular-nums; font-size: 13px; }
+#ev-image-zoom { color: #d1b784; cursor: pointer; border: 0; background: transparent; font-size: 13px; }
+#ev-image-zoom:hover { text-decoration: underline; }
+.ev-overview-dialog.ev-image-large .ev-showcase { grid-template-columns: minmax(0,1fr); }
+.ev-overview-dialog.ev-image-large .ev-gallery-stage { height: 70vh; }
+.ev-overview-dialog.ev-image-large #ev-feature-nav, .ev-overview-dialog.ev-image-large .ev-feature-copy { display: none; }
+.ev-feature-copy { min-width: 0; }
+.ev-feature-copy h3 { font-size: clamp(20px,2vw,28px); line-height: 1.2; font-weight: 500; margin: 8px 0 10px; }
+#ev-feature-subtitle { color: #d1b784; font-size: 15px; }
+.ev-feature-copy h4 { font-size: 16px; font-weight: 600; margin: 18px 0 8px; }
+.ev-feature-copy ul { margin: 12px 0 4px; padding-left: 20px; }
+.ev-feature-copy li { margin: 5px 0; }
+.ev-feature-note { font-size: 12px; color: #bdc9c2; border-left: 2px solid #b59a62; padding-left: 10px; margin-top: 12px !important; }
+.ev-release { border-bottom: 1px solid #394b43; padding: 12px 0; }
+.ev-release h3 { margin: 0 0 5px; font-size: 18px; }
+.ev-release time { color: #d1b784; font-size: 13px; }
+@media(max-width: 900px) {
+    .ev-showcase { grid-template-columns: minmax(170px,1fr) minmax(220px,1.4fr); gap: 16px; }
+    #ev-feature-nav { grid-column: 1 / -1; display: flex; flex-wrap: wrap; }
+    #ev-feature-nav button { width: auto; flex: 1 0 auto; }
+}
+@media(max-width: 580px) {
+    .ev-showcase { grid-template-columns: 1fr; }
+    .ev-info-header { padding: 14px; }
+    .ev-info-body { padding: 14px; }
+    .ev-gallery-stage { height: 46vh; }
+}
+
+/* Release Notes V2 — scoped to the notes modal only. */
+.ev-notes-dialog .ev-release { padding: 5px 0 18px; }
+.ev-notes-dialog .ev-release h3 { font-size: 22px; font-weight: 500; margin: 0 0 4px; }
+.ev-notes-dialog .ev-release p { margin: 0 0 8px; overflow-wrap: break-word; }
+.ev-notes-dialog .ev-release-title { color: #d1b784; font-size: 17px; }
+.ev-notes-dialog .ev-release-platform, .ev-notes-dialog .ev-release-pilot { color: #b5c1ba; font-size: 13px; }
+.ev-notes-dialog .ev-release-status { color: #d1b784; font-size: 13px; }
+.ev-notes-dialog .ev-release-roadmap { margin: 20px 0 18px; padding-top: 15px; border-top: 1px solid #43554e; }
+.ev-notes-dialog .ev-release-roadmap h4 { font-weight: 500; font-size: 12px; color: #d1b784; text-transform: uppercase; letter-spacing: .12em; margin: 0 0 16px; }
+.ev-notes-dialog .ev-release-phase { border-left: 1px solid #9c8658; padding: 0 0 10px 16px; margin-left: 4px; position: relative; }
+.ev-notes-dialog .ev-release-phase::before { content: ""; position: absolute; width: 7px; height: 7px; border: 1px solid #d1b784; border-radius: 50%; background: #0b1916; left: -5px; top: 6px; }
+.ev-notes-dialog .ev-release-phase h5 { font-size: 15px; font-weight: 500; margin: 0 0 4px; }
+.ev-notes-dialog .ev-release-phase p { font-size: 14px; }
+.ev-notes-dialog .ev-release-phase .ev-release-schedule { color: #d1b784; font-size: 13px; }
+.ev-notes-dialog .ev-release-detail summary { font-size: 14px; }
+.ev-notes-dialog .ev-release-detail ul { margin: 0 0 6px; padding-left: 20px; }
+.ev-notes-dialog .ev-release-detail li { margin: 0 0 8px; }
+.ev-notes-dialog .ev-release-closing { margin-top: 16px !important; color: #b5c1ba; font-size: 13px; }
+.ev-notes-dialog .ev-release-footer { text-align: center; color: #a5afaa; font-style: italic; font-size: 12px; margin: 18px 0 0; }
+/* Approval highlight: Release Notes only. */
+.ev-notes-dialog .ev-release-status .ev-release-approved {
+    color: #8ed6a5;
+    font-weight: 600;
+}
+
+/* EVRYMA combined modal scale +20% V3 */
+/* Absolute target values: never compound a previously installed font patch. */
+.ev-info-dialog { font-size: 18px; }
+.ev-info-dialog .ev-info-header h2 { font-size: clamp(21.6px, 2.4vw, 30px); }
+.ev-info-dialog .ev-eyebrow { font-size: 13.2px; }
+.ev-info-dialog .ev-info-details summary { font-size: 15.6px; }
+.ev-overview-dialog #ev-feature-nav button { font-size: 15.6px; }
+.ev-overview-dialog .ev-gallery-stage p { font-size: 15.6px; }
+.ev-overview-dialog #ev-image-count,
+.ev-overview-dialog #ev-image-zoom { font-size: 15.6px; }
+.ev-overview-dialog .ev-feature-copy h3 { font-size: clamp(24px, 2.4vw, 33.6px); }
+.ev-overview-dialog #ev-feature-subtitle { font-size: 18px; }
+.ev-overview-dialog .ev-feature-copy h4 { font-size: 19.2px; }
+.ev-overview-dialog .ev-feature-note { font-size: 14.4px; }
+.ev-notes-dialog .ev-release h3 { font-size: 26.4px; }
+.ev-notes-dialog .ev-release time { font-size: 15.6px; }
+.ev-notes-dialog .ev-release-title { font-size: 20.4px; }
+.ev-notes-dialog .ev-release-platform,
+.ev-notes-dialog .ev-release-pilot,
+.ev-notes-dialog .ev-release-status { font-size: 15.6px; }
+.ev-notes-dialog .ev-release-roadmap h4 { font-size: 14.4px; }
+.ev-notes-dialog .ev-release-phase h5 { font-size: 18px; }
+.ev-notes-dialog .ev-release-phase p { font-size: 16.8px; }
+.ev-notes-dialog .ev-release-phase .ev-release-schedule { font-size: 15.6px; }
+.ev-info-dialog.ev-notes-dialog .ev-release-detail summary { font-size: 16.8px; }
+.ev-notes-dialog .ev-release-closing { font-size: 15.6px; }
+.ev-notes-dialog .ev-release-footer { font-size: 14.4px; }
+/* Expand the two modal windows, gallery and internal spacing by 20% where space permits. */
+.ev-info-dialog.ev-overview-dialog { width: min(1440px, 94vw); }
+.ev-info-dialog.ev-notes-dialog { width: min(744px, 94vw); }
+.ev-info-dialog { border-radius: 16.8px; max-height: 96vh; max-height: 96dvh; }
+.ev-info-dialog .ev-info-header { gap: 24px; padding: 24px 31.2px; }
+.ev-info-dialog .ev-info-header h2 { margin-top: 6px; }
+.ev-info-dialog .ev-info-close { font-size: 33.6px; min-width: 43.2px; min-height: 43.2px; border-radius: 7.2px; flex-shrink: 0; }
+.ev-info-dialog .ev-info-body { padding: 24px 31.2px 31.2px; }
+.ev-info-dialog .ev-info-details { padding: 12px 0; }
+.ev-info-dialog .ev-info-details p,
+.ev-overview-dialog .ev-feature-copy p { margin-bottom: 14.4px; }
+.ev-info-dialog .ev-info-details > div { padding-top: 14.4px; }
+.ev-overview-dialog .ev-showcase {
+    grid-template-columns: minmax(168px,.75fr) minmax(252px,1.2fr) minmax(312px,1.7fr);
+    gap: 28.8px; margin: 21.6px 0;
+}
+.ev-overview-dialog #ev-feature-nav { gap: 9.6px; }
+.ev-overview-dialog #ev-feature-nav button { padding: 13.2px 14.4px; border-radius: 8.4px; }
+.ev-overview-dialog .ev-gallery-stage {
+    min-height: 264px; height: clamp(264px,62.4vh,684px);
+    border-radius: 12px; padding: 9.6px;
+    grid-template: minmax(0,1fr) / minmax(0,1fr);
+}
+.ev-overview-dialog .ev-gallery-stage img { min-width: 0; object-fit: contain; }
+.ev-overview-dialog .ev-gallery-stage p { padding: 14.4px; }
+.ev-overview-dialog .ev-gallery-controls { gap: 19.2px; margin: 12px 0; }
+.ev-overview-dialog .ev-gallery-controls button { font-size: 28.8px; min-width: 43.2px; min-height: 43.2px; border-radius: 8.4px; }
+.ev-overview-dialog #ev-image-count { min-width: 60px; }
+.ev-overview-dialog .ev-feature-copy h3 { margin: 9.6px 0 12px; }
+.ev-overview-dialog .ev-feature-copy h4 { margin: 21.6px 0 9.6px; }
+.ev-overview-dialog .ev-feature-copy ul { margin: 14.4px 0 4.8px; padding-left: 24px; }
+.ev-overview-dialog .ev-feature-copy li { margin: 6px 0; }
+.ev-overview-dialog .ev-feature-note { padding-left: 12px; margin-top: 14.4px !important; }
+.ev-notes-dialog .ev-release { padding: 6px 0 21.6px; }
+.ev-notes-dialog .ev-release h3 { margin-bottom: 4.8px; }
+.ev-notes-dialog .ev-release p { margin-bottom: 9.6px; }
+.ev-notes-dialog .ev-release-roadmap { margin: 24px 0 21.6px; padding-top: 18px; }
+.ev-notes-dialog .ev-release-roadmap h4 { margin-bottom: 19.2px; }
+.ev-notes-dialog .ev-release-phase { padding: 0 0 12px 19.2px; margin-left: 4.8px; }
+.ev-notes-dialog .ev-release-phase::before { width: 8.4px; height: 8.4px; left: -5.7px; top: 7.2px; }
+.ev-notes-dialog .ev-release-phase h5 { margin-bottom: 4.8px; }
+.ev-notes-dialog .ev-release-detail ul { margin-bottom: 7.2px; padding-left: 24px; }
+.ev-notes-dialog .ev-release-detail li { margin-bottom: 9.6px; }
+.ev-notes-dialog .ev-release-closing { margin-top: 19.2px !important; }
+.ev-notes-dialog .ev-release-footer { margin-top: 21.6px; }
+
+/* Continuous Development: discreet, separate from the version entries. */
+.ev-notes-dialog .ev-continuous-development { margin: 24px 0 0; padding: 18px 0 0; }
+.ev-notes-dialog .ev-continuous-development h3 {
+    color: #d1b784; font-size: 13.2px; font-weight: 600;
+    letter-spacing: .12em; margin: 0 0 8px; line-height: 1.4;
+}
+.ev-notes-dialog .ev-continuous-development p {
+    color: #b5c1ba; font-size: 14.4px; font-style: italic; margin: 0;
+}
+@media (max-width: 1080px) {
+    .ev-overview-dialog .ev-showcase { grid-template-columns: minmax(0,1fr) minmax(0,1.4fr); gap: 19.2px; }
+    .ev-overview-dialog #ev-feature-nav { grid-column: 1 / -1; display: flex; flex-wrap: wrap; }
+    .ev-overview-dialog #ev-feature-nav button { width: auto; flex: 1 1 auto; }
+}
+@media (max-width: 696px) {
+    .ev-overview-dialog .ev-showcase { grid-template-columns: minmax(0,1fr); }
+    .ev-info-dialog .ev-info-header, .ev-info-dialog .ev-info-body { padding: 16.8px; }
+    .ev-overview-dialog .ev-gallery-stage { height: 55.2vh; min-height: 0; }
+}
+/* Full-size screenshot mode always overrides responsive gallery columns. */
+.ev-overview-dialog.ev-image-large .ev-showcase { grid-template-columns: minmax(0,1fr); }
+.ev-overview-dialog.ev-image-large .ev-gallery-stage { height: 84vh; height: 84dvh; }

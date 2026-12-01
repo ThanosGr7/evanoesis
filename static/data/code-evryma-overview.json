@@ -1,0 +1,402 @@
+{
+    "title":  "CODE EVRYMA™",
+    "subtitle":  "Intelligent Exploration. Connected Field Operations.",
+    "intro":  [
+                  "CODE EVRYMA™ is an AI-powered field exploration platform designed for metal-detecting enthusiasts, independent explorers, organized teams and coordinated field operations.",
+                  "Developed by EVANØESIS™, the platform brings together AI-assisted location analysis, advanced mapping, exploration planning, specialized detector intelligence, augmented-reality tools, personal records, global collaboration and real-time expedition management.",
+                  "Rather than relying on disconnected applications, users can discover, analyze, plan, document, collaborate and coordinate their activities within one integrated digital environment.",
+                  "The platform is organized into five interconnected areas: HOME, ACTION, MARKETPLACE, PEERING and CONTROL."
+              ],
+    "sections":  [
+                     {
+                         "id":  "1",
+                         "name":  "HOME",
+                         "title":  "Personal Command Center",
+                         "subtitle":  "Your exploration environment. Organized, accessible and connected.",
+                         "blocks":  [
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "HOME serves as the personal entry point to CODE EVRYMA, providing access to the user\u0027s exploration environment, account, activities and connected platform services."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "Users can manage their personal profiles, review their information, access saved records and navigate between the platform\u0027s main functional areas."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "The personal workspace supports the organization of photographs, videos, notes and other information associated with exploration activities. Users can retain records of their searches, revisit previous activities and maintain a structured collection of relevant field information."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "Account settings provide control over preferences, notifications and selected information-sharing options. Personal content and location information can remain private unless users choose to share it through supported collaboration features."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "The account environment also connects with the platform\u0027s credit-based services, providing access to credit balances and transaction history where applicable."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "HOME brings together the personal elements of CODE EVRYMA, creating a consistent starting point for individual exploration and connected operations."
+                                        }
+                                    ],
+                         "capabilities":  [
+                                              "Personal dashboard and platform navigation.",
+                                              "User profiles and account management.",
+                                              "Personal workspace and saved information.",
+                                              "Photographs, videos, notes and media organization.",
+                                              "Search and activity records.",
+                                              "Activity history and personal timeline.",
+                                              "Account preferences and settings.",
+                                              "Notification and visibility preferences.",
+                                              "Privacy and selected content-sharing controls.",
+                                              "Access to credits and account transaction history.",
+                                              "Localized interface and language support."
+                                          ],
+                         "note":  "",
+                         "images":  [
+                                        "static/images/code-evryma-overview/1/Screenshot_2026-12-01-22-09-56-581_com.evanoesis.codeevryma.jpg?v=20261201152122",
+                                        "static/images/code-evryma-overview/1/Screenshot_2026-12-01-22-10-00-587_com.evanoesis.codeevryma.jpg?v=20261201152122",
+                                        "static/images/code-evryma-overview/1/Screenshot_2026-12-01-22-10-04-813_com.evanoesis.codeevryma.jpg?v=20261201152122",
+                                        "static/images/code-evryma-overview/1/Screenshot_2026-12-01-22-10-14-214_com.evanoesis.codeevryma.jpg?v=20261201152122",
+                                        "static/images/code-evryma-overview/1/Screenshot_2026-12-01-22-10-33-345_com.evanoesis.codeevryma.jpg?v=20261201152122"
+                                    ]
+                     },
+                     {
+                         "id":  "2",
+                         "name":  "ACTION",
+                         "title":  "AI-Powered Field Intelligence",
+                         "subtitle":  "Discover locations, analyze terrain, plan searches and make informed decisions.",
+                         "blocks":  [
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "ACTION is the central exploration environment of CODE EVRYMA, combining geospatial intelligence, AI-assisted analysis, advanced mapping and practical tools for metal-detecting fieldwork."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "At its core, Search Target uses satellite-assisted and contextual analysis to evaluate more than 30 parameters associated with a selected location or surrounding area. The system processes available environmental and geographic information to identify potentially promising exploration zones and generate AI-assisted target suggestions."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "Users can begin an analysis using their current GPS position, geographic coordinates or a searched place. Results can then be examined through an interactive map, allowing users to explore relevant locations and organize further fieldwork."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "The platform supports advanced map visualization, including satellite and 3D terrain views, multiple map layers, location markers, custom exploration areas and configurable map filters. Users can identify and save points of interest, organize notes, associate photographs with map locations and filter displayed information according to their needs."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "Search planning enables users to prepare routes, define exploration zones, organize tasks and structure individual search sessions. Saved information can be revisited through the Activity Timeline, allowing previously explored areas, activities and discoveries to remain accessible."
+                                        },
+                                        {
+                                            "type":  "heading",
+                                            "text":  "AI Field Expert — HOPE Intelligence"
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "ACTION incorporates the specialized AI Field Expert, supported by the HOPE AI architecture."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "The assistant provides contextual guidance through written conversation and voice interaction, helping users interpret field conditions, understand detector-related questions and evaluate potential next steps."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "Its knowledge architecture is designed around specialized metal-detecting information, detector characteristics, contextual memory and adaptable interaction modes. Users can interact through different communication styles, including Normal, Warm, Strict and Plus modes where available."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "The system is designed to support evolving specialist knowledge and more context-aware guidance as the platform develops."
+                                        },
+                                        {
+                                            "type":  "heading",
+                                            "text":  "AR Vision \u0026 Terrain Intelligence"
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "AR Vision introduces camera- and image-assisted field intelligence."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "Users can capture or provide images of their surroundings for AI interpretation, allowing the system to consider visible terrain characteristics, field conditions and the user\u0027s objectives when suggesting potential actions or detector-related adjustments."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "This provides an additional visual layer of assistance alongside maps, location context and conventional field observations."
+                                        },
+                                        {
+                                            "type":  "heading",
+                                            "text":  "Environmental \u0026 Specialized Tools"
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "ACTION also includes practical supporting tools such as weather intelligence, compass and orientation functions, altitude information and magnetic-field-related utilities."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "Dedicated tools and widgets provide access to specialized field information, including magnetic terrain and gradiometer interfaces where supported."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "Together, these capabilities create an integrated workspace that connects exploration analysis, preparation, real-world observation and field documentation."
+                                        }
+                                    ],
+                         "capabilities":  [
+                                              "Search Target — analysis of 30+ contextual parameters.",
+                                              "Satellite-assisted and geographic analysis.",
+                                              "AI-assisted target suggestions.",
+                                              "Search by place name, GPS and geographic coordinates.",
+                                              "Current-location exploration.",
+                                              "Advanced Mapbox mapping.",
+                                              "Satellite and 3D terrain visualization.",
+                                              "Interactive map layers and overlays.",
+                                              "Location markers and points of interest.",
+                                              "Custom exploration and search zones.",
+                                              "Smart map filters.",
+                                              "Filtering locations according to saved attributes, photographs and notes.",
+                                              "Route creation and search planning.",
+                                              "Tasks and field activity planning.",
+                                              "Field notes and discovery records.",
+                                              "Photographs and videos associated with exploration.",
+                                              "Activity Timeline and historical search records.",
+                                              "AI Field Expert — voice and text guidance.",
+                                              "Specialized metal-detector knowledge and assistance.",
+                                              "Detector configuration and operating recommendations.",
+                                              "Contextual AI memory and adaptive interaction.",
+                                              "Normal, Warm, Strict and Plus AI modes.",
+                                              "HOPE AI knowledge architecture.",
+                                              "AR Vision and image-assisted terrain interpretation.",
+                                              "AI-assisted recommendations based on submitted field images.",
+                                              "Weather intelligence and environmental awareness.",
+                                              "Compass, altitude and orientation utilities.",
+                                              "Magnetic-field-related field tools.",
+                                              "Magnetic Terrain and Gradiometer interfaces where supported.",
+                                              "Finds Log and field documentation tools."
+                                          ],
+                         "note":  "Important technical distinction: Search Target identifies potentially promising areas through available data and assisted analysis. It does not directly detect buried metal or guarantee physical discoveries.",
+                         "images":  [
+                                        "static/images/code-evryma-overview/2/Screenshot_2026-10-20-15-40-50-470_com.evanoesis.codeevryma.jpg?v=20261201152122",
+                                        "static/images/code-evryma-overview/2/Screenshot_2026-10-20-15-42-37-933_com.evanoesis.codeevryma.jpg?v=20261201152122",
+                                        "static/images/code-evryma-overview/2/Screenshot_2026-10-22-21-10-04-772_com.evanoesis.codeevryma.jpg?v=20261201152122",
+                                        "static/images/code-evryma-overview/2/Screenshot_2026-10-22-21-10-49-849_com.evanoesis.codeevryma.jpg?v=20261201152122",
+                                        "static/images/code-evryma-overview/2/Screenshot_2026-10-22-21-11-23-396_com.evanoesis.codeevryma.jpg?v=20261201152122",
+                                        "static/images/code-evryma-overview/2/Screenshot_2026-10-22-21-11-59-383_com.evanoesis.codeevryma.jpg?v=20261201152122"
+                                    ]
+                     },
+                     {
+                         "id":  "3",
+                         "name":  "MARKETPLACE",
+                         "title":  "AI Services \u0026 Digital Credits",
+                         "subtitle":  "Flexible access to intelligent tools and advanced platform services.",
+                         "blocks":  [
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "MARKETPLACE provides a dedicated environment for accessing CODE EVRYMA\u0027s credit-based digital services."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "Rather than requiring a conventional recurring subscription for its current credit packages, the platform supports one-time purchases of digital credits that can be used with eligible AI-powered functions and selected advanced services."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "New accounts may receive an introductory Free Demo allocation, enabling users to explore supported functionality before purchasing additional credits."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "Available credit packages and purchase options are displayed within the app and may vary by market."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "On Android, purchases are handled through Google Play Billing. The platform verifies purchase entitlements through its backend before assigning credits to the relevant user account."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "Users can access their available balance and review recorded transactions through the account environment, providing visibility into purchased credits and related activity."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "MARKETPLACE also provides a structured area for future AI enhancements and digital add-ons. Features under development, such as an additional AI model upgrade, can be identified as upcoming rather than presented as currently available."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "This modular approach allows CODE EVRYMA to expand its digital service offerings while maintaining a consistent user experience."
+                                        }
+                                    ],
+                         "capabilities":  [
+                                              "In-app digital services Marketplace.",
+                                              "Credit-based access to eligible AI functions.",
+                                              "Free Demo introductory credit allocation.",
+                                              "Available credit packages and market-specific availability.",
+                                              "One-time consumable digital purchases.",
+                                              "Google Play Billing integration for Android.",
+                                              "Backend-verified credit allocation.",
+                                              "Credit balance and wallet information.",
+                                              "Purchase and transaction history.",
+                                              "Product and entitlement information.",
+                                              "AI add-ons and future service expansion.",
+                                              "AI Model 2 upgrade — Coming Soon, not currently purchasable."
+                                          ],
+                         "note":  "Scope: MARKETPLACE refers to digital credits and platform services, not an equipment-trading marketplace.",
+                         "images":  [
+                                        "static/images/code-evryma-overview/3/Screenshot_2026-12-01-22-09-42-895_com.evanoesis.codeevryma.jpg?v=20261201152122",
+                                        "static/images/code-evryma-overview/3/Screenshot_2026-12-01-22-09-49-043_com.evanoesis.codeevryma.jpg?v=20261201152122"
+                                    ]
+                     },
+                     {
+                         "id":  "4",
+                         "name":  "PEERING",
+                         "title":  "Global Exploration Network",
+                         "subtitle":  "Connect explorers, create teams and share discoveries across a collaborative ecosystem.",
+                         "blocks":  [
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "PEERING extends CODE EVRYMA beyond individual exploration by connecting users through a collaborative environment designed around shared interests, field activities and organized teamwork."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "Users can discover and participate in global rooms, connect with other members of the platform and interact within dedicated exploration communities."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "The environment supports the creation and participation of teams, allowing individual users to become part of organized groups and collaborate on exploration activities."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "Through shared activities and team-based workflows, participants can exchange relevant information, discuss search conditions, coordinate their intentions and contribute to collective exploration efforts."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "Users may share selected discoveries, locations, photographs, media and field observations through supported collaboration features, creating a connection between individual records and group knowledge."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "Group expeditions provide a structured foundation for collective participation, allowing users to work within the same activity rather than relying exclusively on external communication tools."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "PEERING also incorporates community interaction and account-level safety features, including mechanisms for reporting inappropriate user behavior and blocking other users."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "The resulting environment is designed to connect individual explorers with a wider community while supporting controlled information sharing and collaborative fieldwork."
+                                        }
+                                    ],
+                         "capabilities":  [
+                                              "Global Rooms.",
+                                              "Discovering and joining rooms.",
+                                              "Creating exploration rooms.",
+                                              "Worldwide user connections.",
+                                              "User profiles and community interaction.",
+                                              "Team creation and team participation.",
+                                              "Organized group expeditions.",
+                                              "Shared exploration activities.",
+                                              "Collaboration around field objectives.",
+                                              "Selected location and discovery sharing.",
+                                              "Sharing photographs, media and relevant field information.",
+                                              "Collective field observations.",
+                                              "Group communication and coordination.",
+                                              "Connections between individual exploration and team activity.",
+                                              "User reporting and blocking.",
+                                              "Privacy-aware information sharing."
+                                          ],
+                         "note":  "",
+                         "images":  [
+                                        "static/images/code-evryma-overview/4/5c788606-94fb-4d74-b143-7b4960e75ac9.png?v=20261201152122"
+                                    ]
+                     },
+                     {
+                         "id":  "5",
+                         "name":  "CONTROL",
+                         "title":  "Intelligent Mission Control",
+                         "subtitle":  "Monitor field operations, coordinate teams and manage multiple expeditions through a connected command environment.",
+                         "blocks":  [
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "CONTROL introduces the operational management layer of CODE EVRYMA, extending the platform from individual field intelligence and collaboration into coordinated expedition management."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "The environment enables authorized participants and organizers to oversee group activities through a connected interface that combines location awareness, shared operational information and mission coordination."
+                                        },
+                                        {
+                                            "type":  "heading",
+                                            "text":  "Live Field Monitoring"
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "Within supported live activities, authorized users can observe the location, movement and progress of participating members when the relevant sharing permissions are enabled."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "This provides a common operational picture for distributed teams and helps users understand how an expedition is progressing across different areas."
+                                        },
+                                        {
+                                            "type":  "heading",
+                                            "text":  "Mission Command \u0026 Coordination"
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "CONTROL supports the organization of field missions, including activity coordination, route assignments, operational instructions and scheduled objectives."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "Teams can work around shared plans and mission information, helping participants maintain a coordinated approach during collaborative exploration."
+                                        },
+                                        {
+                                            "type":  "heading",
+                                            "text":  "AI Multi-Mission Control"
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "The platform is designed to support the oversight of multiple activities, allowing organizers to move between separate operational contexts rather than treating every expedition as an isolated event."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "AI-assisted mission intelligence can review available activity information and provide contextual summaries, observations and recommendations to support operational decision-making."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "This extends the role of AI from individual field guidance to a broader coordination environment involving multiple users and activities."
+                                        },
+                                        {
+                                            "type":  "paragraph",
+                                            "text":  "By bringing together live information, shared plans, team coordination and AI-supported insights, CONTROL provides an organized framework for connected field operations."
+                                        }
+                                    ],
+                         "capabilities":  [
+                                              "Live Field Monitoring.",
+                                              "Authorized participant location visibility.",
+                                              "Real-time movement and activity awareness.",
+                                              "Team progress tracking.",
+                                              "Shared operational information.",
+                                              "Mission and expedition management.",
+                                              "Coordinated team activities.",
+                                              "Mission Command functionality.",
+                                              "Route assignments and operational instructions.",
+                                              "Activity scheduling and timelines.",
+                                              "Multiple concurrent activities.",
+                                              "Switching between missions and operational contexts.",
+                                              "AI-assisted mission analysis.",
+                                              "AI-generated operational summaries and insights.",
+                                              "Contextual recommendations based on available mission information.",
+                                              "Multi-Mission Control.",
+                                              "Integration with PEERING teams and shared activities.",
+                                              "Permission-based location and information sharing."
+                                          ],
+                         "note":  "",
+                         "images":  [
+                                        "static/images/code-evryma-overview/5/ebbf88d9-66d7-44e1-94fc-9c96391d830e.png?v=20261201152122"
+                                    ]
+                     }
+                 ],
+    "closing":  {
+                    "title":  "ONE CONNECTED EXPLORATION ECOSYSTEM",
+                    "subtitle":  "From individual discovery to coordinated field intelligence.",
+                    "paragraphs":  [
+                                       "CODE EVRYMA brings together personal exploration, geospatial analysis, specialized artificial intelligence, field documentation, community collaboration and mission coordination within a single connected platform.",
+                                       "Its architecture is designed to support continued development, new specialist tools, evolving AI capabilities and expanded field workflows.",
+                                       "Developed independently by EVANØESIS™, CODE EVRYMA represents an approach to field technology built around practical usefulness, intelligent assistance and connected experiences.",
+                                       "From discovery to connection. From individual exploration to coordinated operations.",
+                                       "CODE EVRYMA™ — SPOT WHAT OTHERS MISS."
+                                   ]
+                }
+}

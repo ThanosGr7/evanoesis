@@ -1,0 +1,185 @@
+
+/* EVANOESIS: Desktop Contact V1 only. */
+.desktop-contact-v1 { display: none !important; }
+@media (min-width: 700px) and (hover: hover) and (pointer: fine) {
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) {
+    --ct-u: min(1vw, 1.777777vh);
+    --ct-w: calc(100 * var(--ct-u));
+    --ct-h: calc(56.25 * var(--ct-u));
+    --ct-x: calc((100vw - var(--ct-w)) / 2);
+    --ct-y: calc((100vh - var(--ct-h)) / 2);
+    --ct-font: Arial, "Exo 2", sans-serif;
+    --ct-ink: #dcdcd3;
+    --ct-gold: #c7b799;
+    position: relative !important; inset: auto !important;
+    width: 100% !important; height: 100vh !important; min-height: 0 !important;
+    margin: 0 !important; padding: 0 !important; overflow: hidden !important;
+    background: #0c151a !important;
+}
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) > .page-bg,
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) > .persistent-branding,
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) > .home-projects-cta,
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) > .home-quote,
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) .site-shell > .text-zone { display: none !important; }
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) > .site-shell {
+    position: relative !important; inset: auto !important; width: 100% !important;
+    height: 100vh !important; min-height: 0 !important; max-height: none !important;
+    margin: 0 !important; padding: 0 !important; overflow: visible !important;
+}
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) .desktop-contact-v1 {
+    display: block !important; position: absolute !important; isolation: isolate;
+    left: var(--ct-x); top: var(--ct-y); width: var(--ct-w); height: var(--ct-h);
+    box-sizing: border-box; margin: 0; padding: 0; overflow: hidden;
+    max-width: none; max-height: none; visibility: visible; opacity: 1; transform: none;
+    color: var(--ct-ink); font-family: var(--ct-font);
+    background: transparent !important;
+
+}
+/* EVANOESIS full viewport artwork V1 */
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) > .site-shell {
+    background-color: #0c151a !important;
+    background-image: linear-gradient(to bottom,rgba(5,11,15,.22),transparent 20%,transparent 77%,rgba(5,11,15,.28)), url("../images/evanoesis-contact-desktop-v1.png?v=20261201170211436") !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+}
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) .desktop-contact-v1 :is(.ct-email,.ct-linkedin)::before,
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) .desktop-contact-v1 :is(.ct-email,.ct-linkedin)::after {
+    content: none !important; display: none !important;
+}
+
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) .desktop-contact-v1 :is(h1,h2,p,a) {
+    color: var(--ct-ink); margin: 0; padding: 0; font-family: var(--ct-font);
+    font-weight: 400; text-transform: none; letter-spacing: normal;
+    text-align: left; text-shadow: none; box-sizing: border-box;
+}
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) .ct-header {
+    position: absolute; top: 0; left: 0; width: 100%; height: 10.13%;
+    border-bottom: 1px solid rgba(188,177,151,.27);
+}
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) .ct-brand {
+    position: absolute; left: 20%; top: 35%;
+    font: 400 calc(1.68 * var(--ct-u))/1.1 var(--ct-font);
+    letter-spacing: .105em; color: #d8dadd; -webkit-text-fill-color: #d8dadd; white-space: nowrap;
+}
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) .ct-content { position: absolute; inset: 0 20% 0 20%; }
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) .desktop-contact-v1 #ct-title {
+    position: absolute; top: 24.4%; left: 0;
+    font: 400 calc(3.15 * var(--ct-u))/1.12 var(--ct-font); letter-spacing: -.025em;
+}
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) .desktop-contact-v1 .ct-intro {
+    position: absolute; top: 35.45%; left: 0; width: 100%;
+    font-size: calc(1.2375 * var(--ct-u)); line-height: 1.34;
+}
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) .ct-general, html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) .ct-network {
+    position: absolute; left: 0; width: 100%; border-top: 1px solid rgba(177,166,135,.39);
+    padding-top: calc(2.4 * var(--ct-u)); box-sizing: border-box;
+}
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) .ct-general { top: 49.7%; }
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) .ct-network { top: 67.25%; }
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) .desktop-contact-v1 .ct-content h2 {
+    font-size: calc(1.0875 * var(--ct-u)); line-height: 1.3; font-weight: 600;
+}
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) .desktop-contact-v1 .ct-content a {
+    display: inline-block; width: fit-content; color: var(--ct-gold);
+    text-decoration: none; border-bottom: 1px solid currentColor;
+    padding-bottom: calc(.23 * var(--ct-u)); cursor: pointer; line-height: 1.2;
+}
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) .desktop-contact-v1 .ct-email {
+    font-size: calc(1.485 * var(--ct-u)); margin-top: calc(.83 * var(--ct-u));
+}
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) .desktop-contact-v1 .ct-network p {
+    font-size: calc(1.125 * var(--ct-u)); line-height: 1.35; margin-top: calc(.68 * var(--ct-u));
+}
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) .desktop-contact-v1 .ct-linkedin {
+    font-size: calc(1.095 * var(--ct-u)); margin-top: calc(1.55 * var(--ct-u));
+}
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) .ct-linkedin span { margin-left: .42em; }
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) .desktop-contact-v1 .ct-content a:hover { color: #f1dfbf; }
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) .desktop-contact-v1 .ct-content a:focus-visible { outline: 2px solid #e4cf9f; outline-offset: 4px; }
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) > .top-menu {
+    position: fixed !important; inset: auto !important; top: calc(var(--ct-y) + 2.35 * var(--ct-u)) !important;
+    right: calc(var(--ct-x) + 4.1 * var(--ct-u)) !important; left: auto !important;
+    width: auto !important; height: auto !important; min-height: 0 !important;
+    display: flex !important; align-items: center; justify-content: flex-end;
+    gap: calc(2.85 * var(--ct-u)) !important; transform: none !important;
+    margin: 0 !important; padding: 0 !important; background: transparent !important; border: 0 !important; z-index: 60;
+}
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) > .top-menu button[data-content] {
+    display: inline-block !important; position: relative !important;
+    font: 500 max(10px, calc(.75 * var(--ct-u)))/1.2 var(--ct-font) !important;
+    letter-spacing: .25em !important; color: #d9dadd !important; -webkit-text-fill-color: #d9dadd !important;
+    text-transform: uppercase !important; white-space: nowrap; transform: none !important;
+    padding: 0 !important; margin: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important;
+    cursor: pointer;
+}
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) > .top-menu button[data-content]::after { display: none !important; }
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) > .top-menu button[data-content="contact"]::after {
+    display: block !important; content: "" !important; position: absolute !important;
+    left: 0 !important; right: 0 !important; top: auto !important; bottom: calc(-.72 * var(--ct-u)) !important;
+    width: auto !important; height: 1px !important; border-radius: 0 !important; transform: none !important;
+    background: #b79a5a !important;
+}
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) > .top-menu button[data-content]:hover { opacity: .72; }
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) > .top-menu button[data-content]:focus-visible { outline: 1px solid #e1e4e5 !important; outline-offset: 5px; }
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) > .site-footer {
+    position: fixed !important; inset: auto !important; right: calc(var(--ct-x) + 4.15 * var(--ct-u)) !important;
+    bottom: calc(var(--ct-y) + .55 * var(--ct-u)) !important; margin: 0 !important; padding: 0 !important; z-index: 61;
+}
+html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) > .site-footer p { color: #929c9e !important; font-size: max(8px, calc(.58 * var(--ct-u))) !important; line-height: 1.1; }
+}
+
+/* EVANOESIS Contact typography V2 - applied once. */
+
+/* Contact body lines removal */
+
+.desktop-contact-v1 .ct-content .ct-general,
+.desktop-contact-v1 .ct-content .ct-network {
+    border-top-color: transparent !important;
+}
+
+.desktop-contact-v1 .ct-content a {
+    border-bottom-color: transparent !important;
+    text-decoration: none !important;
+}
+
+.desktop-contact-v1 .ct-content a::before,
+.desktop-contact-v1 .ct-content a::after,
+.desktop-contact-v1 .ct-linkedin span {
+    content: none !important;
+    display: none !important;
+}
+
+/* Contact typography refinement V3 */
+
+.desktop-contact-v1 .ct-content .ct-intro::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute;
+    left: 0;
+    bottom: calc(-1.8 * var(--ct-u));
+    width: 100%;
+    height: 1px;
+    background: rgba(220, 220, 211, 0.19);
+}
+
+/* Consistent body typography */
+
+.desktop-contact-v1 .ct-content .ct-intro,
+.desktop-contact-v1 .ct-content h2,
+.desktop-contact-v1 .ct-content .ct-email,
+.desktop-contact-v1 .ct-content .ct-network p,
+.desktop-contact-v1 .ct-content .ct-linkedin {
+    font-size: calc(1.2 * var(--ct-u)) !important;
+    line-height: 1.45 !important;
+}
+
+.desktop-contact-v1 .ct-content h2 {
+    font-weight: 600 !important;
+}
+
+.desktop-contact-v1 .ct-content a {
+    font-weight: 400 !important;
+    text-decoration: none !important;
+    border-bottom-color: transparent !important;
+}
