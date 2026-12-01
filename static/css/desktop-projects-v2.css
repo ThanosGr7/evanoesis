@@ -273,3 +273,9 @@
         }
     }
 }
+
+/* Hide production preview footer */
+html body.is-projects.dp-preview .dp-preview-footer {
+    visibility: hidden !important;
+    pointer-events: none !important;
+}

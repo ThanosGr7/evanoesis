@@ -995,3 +995,51 @@ body {
   #dracon-development-dialog .dracon-dev-header,
   #dracon-development-dialog .dracon-dev-content { padding: 19.2px; }
 }
+
+/* Compact Development Overview Desktop V1 */
+
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+
+    #dracon-development-dialog {
+        width: min(840px, 86vw);
+        max-height: 82vh;
+        max-height: 82dvh;
+        font-size: 16px;
+        border-radius: 8px;
+    }
+
+    #dracon-development-dialog .dracon-dev-header {
+        padding: 20px 26px 16px;
+    }
+
+    #dracon-development-dialog .dracon-dev-content {
+        padding: 20px 26px 24px;
+    }
+
+    #dracon-development-dialog h2 {
+        font-size: 28px;
+    }
+
+    #dracon-development-dialog h3 {
+        font-size: 14px;
+    }
+
+    #dracon-development-dialog .dracon-dev-brand {
+        font-size: 12px;
+    }
+
+    #dracon-development-dialog .dracon-dev-close {
+        flex-basis: 36px;
+        width: 36px;
+        height: 36px;
+        font-size: 30px;
+    }
+
+    #dracon-development-dialog section {
+        margin-top: 18px;
+    }
+
+    #dracon-development-dialog li {
+        margin-bottom: 7px;
+    }
+}

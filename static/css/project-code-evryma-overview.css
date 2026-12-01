@@ -195,3 +195,133 @@ html.ev-info-open { overflow: hidden; }
 /* Full-size screenshot mode always overrides responsive gallery columns. */
 .ev-overview-dialog.ev-image-large .ev-showcase { grid-template-columns: minmax(0,1fr); }
 .ev-overview-dialog.ev-image-large .ev-gallery-stage { height: 84vh; height: 84dvh; }
+
+/* Compact Product Overview Desktop V1 */
+
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+
+    .ev-info-dialog.ev-overview-dialog:not(.ev-image-large) {
+        width: min(1200px, 86vw);
+        max-height: 82vh;
+        max-height: 82dvh;
+        font-size: 16px;
+        border-radius: 12px;
+        overflow: auto;
+    }
+
+    .ev-overview-dialog:not(.ev-image-large) .ev-info-header,
+    .ev-overview-dialog:not(.ev-image-large) .ev-info-body {
+        padding: 18px 24px;
+    }
+
+    .ev-overview-dialog:not(.ev-image-large) .ev-info-header h2 {
+        font-size: 24px;
+    }
+
+    .ev-overview-dialog:not(.ev-image-large) .ev-eyebrow {
+        font-size: 11px;
+    }
+
+    .ev-overview-dialog:not(.ev-image-large) .ev-showcase {
+        gap: 18px;
+        margin: 14px 0;
+    }
+
+    .ev-overview-dialog:not(.ev-image-large) #ev-feature-nav button {
+        font-size: 13px;
+        padding: 10px 12px;
+    }
+
+    .ev-overview-dialog:not(.ev-image-large) .ev-gallery-stage {
+        min-height: 180px;
+        height: clamp(180px, 48vh, 520px);
+    }
+
+    .ev-overview-dialog:not(.ev-image-large) .ev-feature-copy h3 {
+        font-size: 25px;
+    }
+
+    .ev-overview-dialog:not(.ev-image-large) #ev-feature-subtitle,
+    .ev-overview-dialog:not(.ev-image-large) .ev-feature-copy h4 {
+        font-size: 16px;
+    }
+
+    .ev-overview-dialog:not(.ev-image-large) .ev-info-details summary,
+    .ev-overview-dialog:not(.ev-image-large) #ev-image-count,
+    .ev-overview-dialog:not(.ev-image-large) #ev-image-zoom {
+        font-size: 13px;
+    }
+
+    .ev-overview-dialog:not(.ev-image-large) .ev-gallery-controls button,
+    .ev-overview-dialog:not(.ev-image-large) .ev-info-close {
+        font-size: 26px;
+        min-width: 36px;
+        min-height: 36px;
+    }
+}
+
+/* Compact Release Notes Desktop V1 */
+
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+
+    .ev-info-dialog.ev-notes-dialog {
+        width: min(620px, 86vw);
+        max-height: 82vh;
+        max-height: 82dvh;
+        font-size: 16px;
+        border-radius: 12px;
+    }
+
+    .ev-notes-dialog .ev-info-header,
+    .ev-notes-dialog .ev-info-body {
+        padding: 18px 24px;
+    }
+
+    .ev-notes-dialog .ev-info-header h2 {
+        font-size: 24px;
+    }
+
+    .ev-notes-dialog .ev-eyebrow {
+        font-size: 11px;
+    }
+
+    .ev-notes-dialog .ev-info-close {
+        font-size: 26px;
+        min-width: 36px;
+        min-height: 36px;
+    }
+
+    .ev-notes-dialog .ev-release h3 {
+        font-size: 22px;
+    }
+
+    .ev-notes-dialog .ev-release-title {
+        font-size: 17px;
+    }
+
+    .ev-notes-dialog .ev-release-platform,
+    .ev-notes-dialog .ev-release-pilot,
+    .ev-notes-dialog .ev-release-status,
+    .ev-notes-dialog .ev-release-phase p,
+    .ev-notes-dialog .ev-release-phase .ev-release-schedule,
+    .ev-notes-dialog .ev-release-closing {
+        font-size: 14px;
+    }
+
+    .ev-notes-dialog .ev-release-phase h5 {
+        font-size: 16px;
+    }
+
+    .ev-info-dialog.ev-notes-dialog
+    .ev-release-detail summary {
+        font-size: 14px;
+    }
+
+    .ev-notes-dialog .ev-release-roadmap {
+        margin: 18px 0;
+    }
+
+    .ev-notes-dialog .ev-release-footer {
+        font-size: 12px;
+    }
+}
