@@ -81,7 +81,32 @@
         if (n > 1) { shot = (shot + delta + n) % n; showShot(); }
     }
     prev.addEventListener('click',()=>move(-1)); next.addEventListener('click',()=>move(1));
-    zoom.addEventListener('click',()=>{ const large=ov.classList.toggle('ev-image-large'); zoom.textContent=large?'Return to overview':'View full size'; });
+    let overviewScroll = 0;
+
+    function setImageLarge(large) {
+        if (large) {
+            overviewScroll = ov.scrollTop;
+        }
+
+        ov.classList.toggle('ev-image-large', large);
+
+        zoom.textContent = large
+            ? 'Return to overview'
+            : 'View full size';
+
+        ov.querySelector('.ev-info-close').setAttribute(
+            'aria-label',
+            large ? 'Close enlarged screenshot' : 'Close product overview'
+        );
+
+        if (ov.open) {
+            ov.scrollTop = large ? 0 : overviewScroll;
+        }
+    }
+
+    zoom.addEventListener('click', () => {
+        setImageLarge(!ov.classList.contains('ev-image-large'));
+    });
     async function loadNotes() {
         const data = await read('static/data/code-evryma-release-notes.json?v=20261201153241473');
         if (!Array.isArray(data.releases)) throw Error('Invalid release notes.');
@@ -150,7 +175,18 @@
     function setup(dialog, opener, onOpen, onClose) {
         const close=dialog.querySelector('.ev-info-close');
         opener.addEventListener('click',()=>{ if(document.querySelector('dialog[open]')) return; dialog.showModal(); document.documentElement.classList.add('ev-info-open'); close.focus({preventScroll:true}); onOpen(); });
-        close.addEventListener('click',()=>dialog.close());
+        close.addEventListener('click', () => {
+
+            if (
+                dialog === ov &&
+                ov.classList.contains('ev-image-large')
+            ) {
+                setImageLarge(false);
+                return;
+            }
+
+            dialog.close();
+        });
         dialog.addEventListener('click',e=>{ if(e.target!==dialog) return; const r=dialog.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) dialog.close(); });
         dialog.addEventListener('close',()=>{ document.documentElement.classList.remove('ev-info-open'); if(onClose) onClose(); opener.focus({preventScroll:true}); });
         opener.hidden=false;
@@ -158,7 +194,7 @@
     setup(ov,openOv,async()=>{
         try { overviewPromise ||= loadOverview(); await overviewPromise; if(ov.open) select(current); }
         catch (_) { overviewPromise=undefined; status.hidden=false; status.textContent='Product overview could not load. Close and reopen to retry.'; }
-    },()=>{clearImage(); ov.classList.remove('ev-image-large'); zoom.textContent='View full size';});
+    },()=>{clearImage(); setImageLarge(false);});
     setup(notes,openNotes,async()=>{
         try { notesPromise ||= loadNotes(); await notesPromise; }
         catch (_) { notesPromise=undefined; get('ev-notes-status').hidden=false; get('ev-notes-status').textContent='Release notes could not load. Close and reopen to retry.'; }

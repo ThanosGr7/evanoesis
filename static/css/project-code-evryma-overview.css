@@ -325,3 +325,90 @@ html.ev-info-open { overflow: hidden; }
         font-size: 12px;
     }
 }
+
+/* EVRYMA Screenshot Gallery Refinement V1 */
+
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+
+    #ev-overview-dialog .ev-gallery {
+        min-width: 0;
+        width: 100%;
+    }
+
+    #ev-overview-dialog .ev-gallery-stage {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        width: fit-content;
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 3px;
+        margin: 0 auto;
+        border-radius: 7px;
+    }
+
+    #ev-overview-dialog .ev-gallery-stage img {
+        display: block;
+        width: auto;
+        height: auto;
+        max-width: 100%;
+        max-height: min(62vh, 640px);
+        object-fit: contain;
+    }
+
+    #ev-overview-dialog.ev-image-large .ev-gallery-stage {
+        width: fit-content;
+        height: auto;
+        min-height: 0;
+        padding: 3px;
+        margin: 0 auto;
+    }
+
+    #ev-overview-dialog.ev-image-large .ev-gallery-stage img {
+        width: auto;
+        height: auto;
+        max-width: 100%;
+        max-height: calc(96vh - 155px);
+        max-height: calc(96dvh - 155px);
+        object-fit: contain;
+    }
+
+    #ev-overview-dialog.ev-image-large .ev-info-header {
+        padding: 10px 20px;
+    }
+
+    #ev-overview-dialog.ev-image-large .ev-info-header h2 {
+        font-size: 20px;
+    }
+
+    #ev-overview-dialog.ev-image-large .ev-info-body {
+        padding: 8px 16px 12px;
+    }
+
+    #ev-overview-dialog.ev-image-large .ev-showcase {
+        margin: 0;
+        gap: 0;
+    }
+
+    #ev-overview-dialog.ev-image-large
+    #ev-overview-content > .ev-info-details {
+        display: none;
+    }
+
+    #ev-overview-dialog.ev-image-large .ev-gallery-controls {
+        margin: 6px 0;
+    }
+}
+
+@media (min-width: 1081px) and (hover: hover) and (pointer: fine) {
+
+    #ev-overview-dialog:not(.ev-image-large) .ev-showcase {
+        grid-template-columns:
+            minmax(130px, .65fr)
+            minmax(0, 1.55fr)
+            minmax(0, 1.7fr);
+        gap: 16px;
+    }
+}
