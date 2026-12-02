@@ -1,0 +1,26 @@
+
+/* Mobile portrait backgrounds */
+
+body.mp-evryma .mp-evryma-hero .project-media,
+#dracon-welcome .dracon-bg,
+#dracon-info .dracon-bg {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+body.mp-evryma .mp-evryma-hero .project-media img,
+#dracon-welcome .dracon-bg img,
+#dracon-info .dracon-bg img {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+}
+
+.dracon-page {
+    height: 100vh;
+    height: 100dvh;
+}

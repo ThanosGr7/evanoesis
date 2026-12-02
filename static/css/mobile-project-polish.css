@@ -1,0 +1,399 @@
+
+/* =====================================
+   CODE EVRYMA - SEPARATE NAVIGATION
+   ===================================== */
+
+body.mp-evryma .project-stage > .project-header {
+    position: relative !important;
+    inset: auto !important;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 20px 5vw 0;
+    margin: 0;
+    background: #101511;
+    border-bottom: 1px solid #b99b6655;
+    z-index: 20;
+}
+
+body.mp-evryma .project-header .project-brand {
+    font-size: clamp(19px, 5vw, 25px);
+    line-height: 1.3;
+}
+
+body.mp-evryma .project-header .project-nav {
+    display: grid;
+    grid-template-columns: .8fr 1fr 1.3fr 1.2fr;
+    align-items: center;
+    width: 100%;
+    gap: 4px;
+    margin: 0;
+}
+
+body.mp-evryma .project-nav a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 44px;
+    font-size: clamp(10px, 2.7vw, 12px);
+    letter-spacing: .035em;
+    text-align: center;
+}
+
+body.mp-evryma .mp-evryma-hero {
+    position: relative;
+    width: 100%;
+    height: auto !important;
+    min-height: 0;
+    aspect-ratio: 9 / 16;
+    margin: 0;
+    overflow: hidden;
+}
+
+body.mp-evryma .mp-evryma-hero .project-media img {
+    object-fit: contain !important;
+    object-position: center top !important;
+}
+
+/* Retain the existing fading scroll arrow. */
+
+body.mp-evryma .mp-scroll-arrow {
+    bottom: 20px;
+}
+
+/* =====================================
+   DRACON REI - MOBILE DETAILS
+   ===================================== */
+
+#dracon-info .dracon-overlay {
+    background: linear-gradient(
+        180deg,
+        rgba(5,10,14,.76),
+        rgba(5,10,14,.86)
+    );
+}
+
+#dracon-info .dracon-info-ui.dracon-v7-canvas {
+    position: absolute;
+    inset: 46px 0 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    width: auto;
+    height: auto;
+    padding: 20px 6vw 28px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    scrollbar-width: thin;
+    scrollbar-color: #a88b61 transparent;
+    text-align: left;
+}
+
+/* Remove fixed desktop text coordinates. */
+
+#dracon-info .dracon-v7-canvas > :is(
+    .dv7-brand,
+    .dv7-vision,
+    .dv7-core,
+    .dv7-models,
+    .dv7-enquiries,
+    .dv7-disclaimer
+) {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    min-width: 0;
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+/* PROJECT TITLE */
+
+#dracon-info .dv7-brand {
+    padding: 3px 0 3px 13px;
+    border-left: 2px solid #cda16c;
+}
+
+#dracon-info .dv7-brand h1 {
+    font-size: clamp(23px, 6.4vw, 30px);
+    line-height: 1.3;
+    letter-spacing: .045em;
+    white-space: normal;
+}
+
+#dracon-info .dv7-brand p {
+    font-size: 12px;
+    line-height: 1.5;
+    letter-spacing: .075em;
+    margin-top: 8px;
+}
+
+/* VISION */
+
+#dracon-info .dv7-vision h2 {
+    font-size: clamp(18px, 5.2vw, 23px);
+    line-height: 1.35;
+    letter-spacing: .07em;
+    font-weight: 400;
+}
+
+#dracon-info .dv7-vision h2 span {
+    white-space: normal;
+}
+
+#dracon-info .dv7-vision-rule {
+    width: 76px;
+    margin: 16px 0;
+}
+
+#dracon-info .dv7-vision p {
+    font-size: 15px;
+    line-height: 1.6;
+    letter-spacing: .01em;
+}
+
+/* CORE CAPABILITIES */
+
+#dracon-info .dv7-heading {
+    gap: 10px;
+}
+
+#dracon-info .dv7-heading h2 {
+    font-size: 13px;
+    line-height: 1.4;
+    letter-spacing: .11em;
+    white-space: normal;
+    color: #e1c394;
+}
+
+#dracon-info .dv7-core ul {
+    margin: 14px 0 0;
+    padding-left: 18px;
+    list-style: disc;
+}
+
+#dracon-info .dv7-core li {
+    font-size: 15px;
+    line-height: 1.5;
+    letter-spacing: .015em;
+    margin-bottom: 9px;
+}
+
+#dracon-info .dv7-core li::marker {
+    color: #cda16c;
+}
+
+/* AIR / SEA / AMPHI */
+
+#dracon-info .dv7-model-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    margin-top: 20px;
+}
+
+#dracon-info .dv7-model-grid article {
+    min-width: 0;
+    padding: 6px;
+    text-align: center;
+}
+
+#dracon-info .dv7-model-grid h3 {
+    font-size: 17px;
+    line-height: 1.3;
+    letter-spacing: .12em;
+}
+
+#dracon-info .dv7-model-grid p {
+    font-size: 11px;
+    line-height: 1.5;
+    letter-spacing: 0;
+    margin-top: 8px;
+}
+
+/* PROJECT ENQUIRIES */
+
+#dracon-info .dv7-enquiries {
+    border-left: 0;
+    border-top: 1px solid #cda16c55;
+    padding: 20px 0 0;
+}
+
+#dracon-info .dv7-enquiries h2 {
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+#dracon-info .dv7-enquiries p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
+#dracon-info .dv7-enquiries a {
+    min-height: 46px;
+    font-size: 13px;
+    letter-spacing: .12em;
+    margin-top: 16px;
+    padding: 10px;
+}
+
+#dracon-info .dv7-enquiries .dracon-dev-trigger {
+    font-size: 14px;
+    min-height: 44px;
+    padding: 10px;
+    margin: 6px auto 0;
+}
+
+/* DISCLAIMER */
+
+#dracon-info .dracon-v7-canvas > .dv7-disclaimer {
+    font-size: 11px;
+    line-height: 1.6;
+    color: #c8c9c5;
+    border-top: 1px solid #ffffff25;
+    padding-top: 16px;
+}
+
+#dracon-info .dv7-disclaimer span {
+    font-size: inherit !important;
+}
+
+/* =====================================
+   SMALLER BOTTOM NAVIGATION ARROWS
+   ===================================== */
+
+#dracon-info .project-back-arrow {
+    position: absolute;
+    top: auto;
+    bottom: 8px;
+    left: 8px;
+    width: 44px;
+    height: 44px;
+    border-color: transparent;
+    background: transparent;
+    backdrop-filter: none;
+}
+
+#dracon-info .project-back-arrow__line {
+    width: 13px;
+    height: 1.3px;
+    top: 21px;
+    left: 16px;
+}
+
+#dracon-info .project-back-arrow__line::before,
+#dracon-info .project-back-arrow__line::after {
+    width: 7px;
+    height: 1.3px;
+    left: -1px;
+}
+
+#dracon-info .dracon-footer {
+    bottom: 23px;
+    left: 55px;
+}
+
+#dracon-info .dracon-footer-left {
+    font-size: 10px;
+}
+
+#dracon-info .dracon-to-top {
+    left: auto;
+    right: 12px;
+    bottom: 8px;
+    transform: none;
+    min-height: 44px;
+    min-width: 64px;
+    padding: 5px;
+    justify-content: center;
+    gap: 2px;
+    opacity: .8;
+}
+
+#dracon-info .dracon-to-top__icon {
+    font-size: 16px;
+    line-height: 1;
+}
+
+#dracon-info .dracon-to-top__text {
+    font-size: 7px;
+    letter-spacing: .14em;
+}
+
+/* Mobile Refinement V6 */
+
+/* Initially show only the second-slide artwork. */
+
+#dracon-info > :is(
+    .dracon-overlay,
+    .dracon-info-ui,
+    .dracon-topnav,
+    .dracon-footer,
+    .project-back-arrow,
+    .dracon-to-top
+) {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Allow the existing 0.8s slide transition to finish.
+   Then hold the artwork alone for three seconds. */
+
+.dracon-page.is-on-info #dracon-info > :is(
+    .dracon-overlay,
+    .dracon-info-ui,
+    .dracon-topnav,
+    .dracon-footer,
+    .project-back-arrow,
+    .dracon-to-top
+) {
+    animation:
+        mpDraconDetailsReveal
+        1s ease-in-out 2.8s both;
+}
+
+@keyframes mpDraconDetailsReveal {
+    from {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    1% {
+        visibility: visible;
+    }
+
+    to {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dracon-page.is-on-info #dracon-info > :is(
+        .dracon-overlay,
+        .dracon-info-ui,
+        .dracon-topnav,
+        .dracon-footer,
+        .project-back-arrow,
+        .dracon-to-top
+    ) {
+        animation-duration: 0.01s;
+    }
+}
+
+/* Mobile Final Refinements V7 */
+
+#dracon-info .project-back-arrow {
+    display: none !important;
+}
+
+#dracon-info .dracon-footer {
+    left: 14px;
+}

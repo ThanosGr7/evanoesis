@@ -1,0 +1,718 @@
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:root {
+    --paper: #f5f1eb;
+    --ink: #171514;
+    --gold: #897125;
+    --dark: #0c151a;
+    --silver: #e0e2e3;
+}
+
+html {
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 16px/1.55 "Exo 2", Arial, sans-serif;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid #b59b60;
+    outline-offset: 4px;
+}
+
+img, video, svg {
+    max-width: 100%;
+}
+
+p {
+    margin: 0 0 16px;
+}
+
+h1, h2, h3 {
+    margin: 0 0 14px;
+    line-height: 1.15;
+    overflow-wrap: break-word;
+}
+
+.mp-header {
+    width: 100%;
+    padding: 22px 5vw 0;
+    border-bottom: 1px solid #89712535;
+    background: var(--paper);
+}
+
+.mp-brand {
+    display: block;
+    width: fit-content;
+    color: inherit;
+    text-decoration: none;
+    font: 400 clamp(19px, 5.6vw, 28px)/1.2
+        "Michroma", sans-serif;
+    letter-spacing: .09em;
+}
+
+.mp-brand sup,
+.dp-card h3 sup {
+    font: 600 .34em/1 "Exo 2", sans-serif;
+    vertical-align: super;
+    margin-left: 3px;
+}
+
+.mp-nav {
+    display: grid;
+    grid-template-columns: .8fr 1fr 1.3fr 1.2fr;
+    gap: 4px;
+    margin-top: 15px;
+}
+
+.mp-nav a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 48px;
+    padding: 8px 2px;
+    text-align: center;
+    color: inherit;
+    text-decoration: none;
+    font-size: clamp(10px, 2.9vw, 13px);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .035em;
+    border-bottom: 2px solid transparent;
+}
+
+.mp-nav a[aria-current="page"] {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+}
+
+.mp-main {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    flex: 1;
+}
+
+.mp-main > section {
+    width: 100%;
+    min-width: 0;
+    padding: 30px 5vw 38px;
+}
+
+.mp-footer {
+    padding: 20px 12px;
+    text-align: center;
+    font-size: 11px;
+    opacity: .7;
+    border-top: 1px solid #89712525;
+}
+
+/* Remove duplicate branding and development controls. */
+
+.dh-brand,
+.dp-header,
+.wd-header,
+.ct-header,
+.dp-preview-footer,
+.dp-eyebrow {
+    display: none !important;
+}
+
+/* =========================
+   HOME
+   ========================= */
+
+.desktop-home-v2 {
+    display: flex;
+    flex-direction: column;
+}
+
+.dh-copy {
+    order: 0;
+}
+
+.dh-disciplines {
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.8;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+}
+
+.dh-disciplines span {
+    color: var(--gold);
+}
+
+#desktop-home-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(35px, 10vw, 64px);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -.045em;
+    margin-bottom: 22px;
+}
+
+#desktop-home-title span {
+    display: block;
+    color: var(--gold);
+}
+
+.dh-intro {
+    max-width: 560px;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.dh-explore {
+    min-height: 46px;
+    padding: 10px 0;
+    margin: 6px 0 22px;
+    color: var(--gold);
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--gold);
+    font-weight: 500;
+    font-size: 16px;
+}
+
+/* Full approved artwork, without stretching. */
+
+.desktop-home-v2::before {
+    content: "";
+    order: 1;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background:
+        url("../images/evanoesis-home-desktop-v2.png")
+        center / contain no-repeat;
+    margin: 0 0 25px;
+}
+
+.dh-quote {
+    order: 2;
+    margin: 0;
+    padding: 20px 0;
+    border-top: 1px solid #89712550;
+    border-bottom: 1px solid #89712550;
+}
+
+.dh-quote blockquote {
+    margin: 0;
+}
+
+.dh-quote-greek {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.dh-quote-english {
+    font-size: 14px;
+    font-style: italic;
+}
+
+.dh-quote figcaption {
+    color: var(--gold);
+    font-size: 12px;
+}
+
+.dh-process {
+    order: 3;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    padding: 0;
+    margin: 30px 0 0;
+}
+
+.dh-process li {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    font-size: 11px;
+}
+
+.dh-process svg {
+    width: 30px;
+    height: 30px;
+    stroke: var(--gold);
+    stroke-width: 1.4;
+}
+
+/* =========================
+   PROJECTS
+   ========================= */
+
+.desktop-projects-v2 {
+    background:
+        linear-gradient(#f5f1eb88, #f5f1eb 460px),
+        url("../images/evanoesis-projects-desktop-v2.png")
+        center top / 100% auto no-repeat;
+}
+
+.dp-grid,
+.dp-intro,
+.dp-cards {
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+
+#dp-title {
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 10vw, 52px);
+    font-weight: 400;
+    letter-spacing: -.035em;
+}
+
+.dp-intro-text {
+    font-size: 16px;
+    margin-bottom: 28px;
+}
+
+.dp-card {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    background: #f8f5ee;
+    border: 1px solid #b2a68b;
+    border-radius: 5px;
+    margin-bottom: 24px;
+    box-shadow: 0 5px 20px #30281b0b;
+}
+
+.dp-card-art {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #111718;
+    border-radius: 4px 4px 0 0;
+    border-bottom: 2px solid #897125;
+}
+
+.dp-card-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.dp-card-copy {
+    position: relative;
+    width: 100%;
+    padding: 20px;
+}
+
+.dp-number {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: .15em;
+    margin-bottom: 7px;
+}
+
+.dp-card h3 {
+    font-size: clamp(19px, 5vw, 25px);
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.dp-description {
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0 0 14px;
+}
+
+.dp-status {
+    color: var(--gold);
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.dp-explore {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 15px;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--ink);
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: .08em;
+}
+
+/* =========================
+   DRACON MOBILE VIDEO
+   ========================= */
+
+.mp-dracon-video {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #111718;
+    pointer-events: none;
+}
+
+.mp-video-toggle {
+    position: absolute;
+    z-index: 3;
+    right: 9px;
+    bottom: 9px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 8px 13px;
+    border: 1px solid #ffffff80;
+    border-radius: 3px;
+    background: #0c151ae8;
+    color: #fff;
+    font-size: 12px;
+}
+
+/* =========================
+   DARK PAGE SYSTEM
+   ========================= */
+
+body[data-page="about"],
+body[data-page="contact"] {
+    background-color: var(--dark);
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: cover;
+    color: var(--silver);
+}
+
+body[data-page="about"] {
+    background-image:
+        linear-gradient(#0c151a99, #0c151aee),
+        url("../images/evanoesis-what-we-do-desktop-v1.png");
+}
+
+body[data-page="contact"] {
+    background-image:
+        linear-gradient(#0c151a88, #0c151aee),
+        url("../images/evanoesis-contact-desktop-v1.png");
+}
+
+body[data-page="about"] .mp-header,
+body[data-page="contact"] .mp-header {
+    background: #0c151ae6;
+}
+
+body[data-page="about"] .mp-nav a[aria-current="page"],
+body[data-page="contact"] .mp-nav a[aria-current="page"] {
+    color: #d3bf91;
+    border-bottom-color: #b59b60;
+}
+
+/* =========================
+   WHAT WE DO
+   ========================= */
+
+#wd-title {
+    font-size: clamp(30px, 8.6vw, 47px);
+    font-weight: 400;
+    margin: 12px 0 24px;
+}
+
+.wd-intro {
+    font-size: 16px;
+    line-height: 1.65;
+    color: #d5d9da;
+}
+
+.wd-disciplines {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 25px;
+}
+
+.wd-discipline {
+    min-width: 0;
+    border-top: 1px solid #a3b0b444;
+    padding: 25px 0;
+}
+
+.wd-icon {
+    width: 90px;
+    margin-bottom: 12px;
+}
+
+.wd-icon svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.wd-discipline h2,
+.wd-independent h2 {
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.wd-discipline p,
+.wd-independent p {
+    font-size: 15px;
+    line-height: 1.65;
+    color: #ccd1d3;
+    margin-bottom: 0;
+}
+
+.wd-independent {
+    border-top: 1px solid #a3b0b444;
+    padding-top: 25px;
+}
+
+.wd-motto {
+    color: #c7b799;
+    font-size: 10px;
+    letter-spacing: .13em;
+    line-height: 1.8;
+    margin: 30px 0 0;
+}
+
+/* =========================
+   CONTACT
+   ========================= */
+
+.ct-content {
+    width: 100%;
+    padding-top: 28px;
+}
+
+#ct-title {
+    font-size: clamp(36px, 10vw, 52px);
+    font-weight: 400;
+}
+
+.ct-intro {
+    font-size: 16px;
+    line-height: 1.65;
+    margin-bottom: 32px;
+}
+
+.ct-general,
+.ct-network {
+    width: 100%;
+    padding: 24px 0;
+    border-top: 1px solid #c7b79955;
+}
+
+.ct-content h2 {
+    font-size: 19px;
+    font-weight: 500;
+}
+
+.ct-network p {
+    font-size: 15px;
+    color: #cdd1d2;
+}
+
+.ct-content a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    max-width: 100%;
+    font-size: 16px;
+    color: #d7c5a0;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 350px) {
+    .mp-main > section {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .dp-card-copy {
+        padding: 15px;
+    }
+
+    .dh-process li {
+        font-size: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+/* Mobile Sculpture and DRACON Refinement V3 */
+
+/* Restore original mobile sculpture artwork.
+   Preserve existing Home text and navigation. */
+
+.desktop-home-v2::before {
+    aspect-ratio: 15 / 16;
+    background-image:
+        url("../images/evanoesis-bg-mobile-test.png");
+    background-size: 100% auto;
+    background-position: center top;
+    background-repeat: no-repeat;
+}
+
+/* Fill the DRACON artwork frame without distortion. */
+
+.dp-card[data-dracon-hover] .dp-card-art {
+    position: relative;
+    overflow: hidden;
+}
+
+.dp-card[data-dracon-hover] .mp-dracon-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center;
+    background: transparent;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease;
+}
+
+.dp-card[data-dracon-hover]
+.mp-dracon-video.mp-video-playing {
+    opacity: 1;
+}
+
+.mp-video-toggle {
+    display: none !important;
+}
+
+/* Mobile Preview Refinement V4 */
+
+.desktop-home-v2::before {
+    margin-top: -18px;
+}
+
+/* Mobile Refinement V6 */
+
+.desktop-home-v2 {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 46%) minmax(0, 54%);
+    column-gap: 0;
+    align-items: start;
+}
+
+.desktop-home-v2 > .dh-copy {
+    grid-column: 1 / -1;
+    grid-row: 1;
+}
+
+.desktop-home-v2::before {
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+    height: 100%;
+    min-height: 220px;
+    aspect-ratio: auto;
+    background-size: 100% auto;
+    background-position: center top;
+    margin: -18px 0 0;
+}
+
+.desktop-home-v2 > .dh-quote {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+    min-width: 0;
+    margin: -12px 0 0;
+    padding: 12px 0 12px 14px;
+    border: 0;
+    border-left: 1px solid #89712565;
+    text-align: left;
+}
+
+.desktop-home-v2 .dh-quote-greek {
+    font-size: clamp(13px, 3.6vw, 17px);
+    line-height: 1.55;
+    margin-bottom: 12px;
+}
+
+.desktop-home-v2 .dh-quote-english {
+    font-size: clamp(12px, 3.3vw, 15px);
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.desktop-home-v2 .dh-quote figcaption {
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.desktop-home-v2 > .dh-process {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: 24px;
+}
+
+/* Mobile Final Refinements V7 */
+
+.desktop-home-v2 {
+    grid-template-columns:
+        minmax(0, 50%) minmax(0, 50%);
+}
+
+.desktop-home-v2::before {
+    background-size: 100% auto;
+    background-position: center top;
+    min-height: 240px;
+}
+
+.desktop-home-v2 > .dh-quote {
+    padding-left: 12px;
+}
+
+.mp-legal {
+    margin-top: 12px;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.mp-legal a {
+    color: inherit;
+    text-decoration: underline;
+}

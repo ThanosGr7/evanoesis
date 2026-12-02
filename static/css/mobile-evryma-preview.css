@@ -1,0 +1,302 @@
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.mp-evryma {
+    margin: 0;
+    background: #10120f;
+    color: #f2eee5;
+}
+
+.mp-evryma main.project-stage {
+    display: block;
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    padding: 0 0 36px;
+    overflow: visible;
+    background: #10120f;
+}
+
+/* FIRST SCREEN: APPROVED CINEMATIC ARTWORK */
+
+.mp-evryma-hero {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    background: #080d0b;
+}
+
+.mp-evryma-hero .project-media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+.mp-evryma-hero .project-media > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 42% center;
+}
+
+.mp-evryma-hero .project-media::after {
+    background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,.65),
+        transparent 24%,
+        transparent 76%,
+        rgba(0,0,0,.65)
+    );
+}
+
+/* COMPACT TOP NAVIGATION */
+
+.mp-evryma .project-header {
+    position: absolute;
+    inset: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 24px 5vw 12px;
+}
+
+.mp-evryma .project-brand {
+    font-size: clamp(18px,5vw,25px);
+    letter-spacing: .09em;
+}
+
+.mp-evryma .project-tagline {
+    display: none;
+}
+
+.mp-evryma .project-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    width: 100%;
+    margin: 0;
+    gap: 5px;
+}
+
+.mp-evryma .project-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: clamp(9px,2.7vw,12px);
+    letter-spacing: .025em;
+}
+
+.mp-evryma .project-nav a.current::after {
+    bottom: 2px;
+    background: #c9a858;
+}
+
+/* THREE-SECOND FADE CYCLE */
+
+.mp-scroll-arrow {
+    position: absolute;
+    z-index: 5;
+    left: 50%;
+    bottom: calc(28px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border: 1px solid #d4b67d;
+    border-radius: 50%;
+    color: #f3d49b;
+    background: #101611bb;
+}
+
+.mp-scroll-arrow svg {
+    width: 32px;
+    height: 32px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    animation: mpArrowFade 3s ease-in-out infinite;
+}
+
+@keyframes mpArrowFade {
+    0%, 100% { opacity: .15; }
+    50% { opacity: 1; }
+}
+
+/* SECOND SCREEN: PROJECT INFORMATION FRAME */
+
+.mp-evryma .project-stage .project-panel {
+    --gold: #e2bd80;
+    --ink: #f4f0e9;
+
+    position: relative;
+    inset: auto;
+    width: calc(100% - 28px);
+    max-width: 680px;
+    height: auto;
+    min-height: 0;
+    margin: 22px auto 28px;
+    scroll-margin-top: 18px;
+
+    background: linear-gradient(
+        145deg,
+        #2b271f,
+        #121411 45%,
+        #242019
+    );
+
+    border: 1px solid #ab8a57;
+    border-radius: 12px;
+    box-shadow: 0 12px 35px #0006;
+}
+
+.mp-evryma .project-panel > .project-panel-outline,
+.mp-evryma .project-panel > .evryma-warm-panel-outline,
+.mp-evryma .project-kicker {
+    display: none;
+}
+
+.mp-evryma .project-panel-content {
+    position: relative;
+    inset: auto;
+    padding: 26px 20px;
+    min-width: 0;
+}
+
+.mp-evryma #project-title {
+    font-size: clamp(21px,6vw,32px);
+    white-space: normal;
+    line-height: 1.3;
+    letter-spacing: .035em;
+}
+
+.mp-evryma .project-status {
+    font-size: 15px;
+    line-height: 1.45;
+    margin: 14px 0 0;
+}
+
+.mp-evryma .project-subtitle {
+    font-size: 18px;
+    line-height: 1.4;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top-color: #ad946655;
+}
+
+.mp-evryma .project-description {
+    font-size: 16px;
+    line-height: 1.65;
+    margin-top: 16px;
+}
+
+.mp-evryma .project-capabilities {
+    margin-top: 26px;
+}
+
+.mp-evryma .project-capabilities h2 {
+    font-size: 13px;
+    margin-bottom: 12px;
+    letter-spacing: .1em;
+}
+
+.mp-evryma .project-capabilities ul {
+    font-size: 15px;
+    line-height: 1.5;
+    gap: 10px;
+}
+
+.mp-evryma .project-development {
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 26px 0 18px;
+    padding: 0;
+}
+
+.mp-evryma .project-actions {
+    grid-template-columns: minmax(0,1fr);
+    gap: 12px;
+    margin: 0;
+}
+
+.mp-evryma .project-actions .project-media-action {
+    height: 48px;
+    padding: 10px 12px;
+    font-size: 13px;
+    gap: 12px;
+    border-radius: 7px;
+    border-color: #998466;
+}
+
+.mp-evryma .project-actions .project-media-action svg {
+    width: 23px;
+    height: 23px;
+}
+
+.mp-evryma .project-actions .project-access-trigger {
+    width: min(220px,100%);
+    height: 60px;
+    border-radius: 8px;
+    margin: 10px auto;
+}
+
+.mp-evryma .ev-info-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    gap: 8px;
+}
+
+.mp-evryma .ev-info-links button:not([hidden]) {
+    font-size: 14px;
+    min-height: 44px;
+}
+
+/* PROJECT SELECTOR BELOW THE INFORMATION */
+
+.mp-evryma .project-stage .project-sidebar {
+    position: relative;
+    inset: auto;
+    width: calc(100% - 40px);
+    max-width: 640px;
+    margin: 30px auto 0;
+}
+
+.mp-evryma .project-sidebar > .project-tree-back {
+    display: none;
+}
+
+.mp-evryma .project-side-list {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+}
+
+.mp-evryma .project-side-item {
+    height: 46px;
+    padding: 8px;
+    font-size: 12px;
+    justify-content: center;
+    white-space: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .mp-scroll-arrow svg {
+        animation: none;
+        opacity: 1;
+    }
+}
