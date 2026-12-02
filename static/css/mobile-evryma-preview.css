@@ -330,3 +330,36 @@ body.mp-evryma {
     text-underline-offset: 3px;
     white-space: nowrap;
 }
+
+/* Mobile EVRYMA Modal Refinement */
+
+/* Hide introductory arrow while an information modal is open. */
+
+html.ev-info-open body.mp-evryma .mp-scroll-arrow {
+    visibility: hidden !important;
+}
+
+/* Compact screenshot section selectors. */
+
+body.mp-evryma #ev-overview-dialog:not(.ev-image-large)
+#ev-feature-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+body.mp-evryma #ev-overview-dialog
+#ev-feature-nav button {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+    min-height: 36px;
+    padding: 5px 9px;
+    font-size: 11px;
+    line-height: 1.3;
+    letter-spacing: .035em;
+    border-radius: 5px;
+    text-align: center;
+}
