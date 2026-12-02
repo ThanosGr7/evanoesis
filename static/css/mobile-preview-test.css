@@ -744,3 +744,9 @@ body[data-page="contact"] .mp-nav a[aria-current="page"] {
     object-fit: cover;
     object-position: center;
 }
+
+/* Hide only the second mobile Contact divider */
+
+body[data-page="contact"] .ct-network {
+    border-top-color: transparent !important;
+}
