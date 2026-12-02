@@ -300,3 +300,33 @@ body.mp-evryma {
         opacity: 1;
     }
 }
+
+/* Mobile Production Refinements V8 */
+
+.mp-evryma .mp-legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 6px;
+    width: 100%;
+    margin: 12px 0 0;
+    padding: 4px 0;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: 0;
+    color: #c7b799;
+    text-align: center;
+}
+
+.mp-evryma .mp-legal a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    color: inherit;
+    font-size: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+}
