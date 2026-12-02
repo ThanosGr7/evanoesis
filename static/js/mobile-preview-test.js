@@ -57,7 +57,8 @@
     showPage();
 
 
-// MOBILE DRACON VIDEO V3
+
+// MOBILE DRACON CONTINUOUS LOOP V4
 
     const art = document.querySelector(
         "[data-dracon-hover] .dp-card-art"
@@ -91,33 +92,14 @@
 
     let active = false;
     let restartTimer = null;
-    let lastY = window.scrollY;
-    let scrollingDown = true;
-    let lastPage = document.body.dataset.page;
-    let scrollPending = false;
-
-    function bannerVisible() {
-        const r = art.getBoundingClientRect();
-
-        if (r.height <= 0 || r.width <= 0) {
-            return false;
-        }
-
-        const visibleHeight = Math.max(
-            0,
-            Math.min(r.bottom, window.innerHeight)
-                - Math.max(r.top, 0)
-        );
-
-        return visibleHeight / r.height >= 0.35;
-    }
+    let generation = 0;
+    let pageExited = false;
+    let autoplayBlocked = false;
 
     function eligible() {
         return document.body.dataset.page === "projects"
-            && scrollingDown
-            && !document.hidden
-            && !reducedMotion.matches
-            && bannerVisible();
+            && !pageExited
+            && !reducedMotion.matches;
     }
 
     function showArtwork() {
@@ -132,6 +114,8 @@
 
     function stopVideo() {
         active = false;
+        generation++;
+        autoplayBlocked = false;
 
         clearTimeout(restartTimer);
         restartTimer = null;
@@ -150,25 +134,28 @@
         }
 
         video.muted = true;
+        autoplayBlocked = false;
 
-        const promise = video.play();
+        const attempt = generation;
 
-        if (promise) {
-            promise.catch(() => {
-                showArtwork();
-            });
+        try {
+            const result = video.play();
+
+            if (result && result.catch) {
+                result.catch(() => {
+                    if (attempt !== generation) return;
+
+                    autoplayBlocked = true;
+                    showArtwork();
+                });
+            }
+        } catch (_) {
+            autoplayBlocked = true;
+            showArtwork();
         }
     }
 
     updateVideo = function () {
-
-        const page = document.body.dataset.page;
-
-        if (page !== lastPage) {
-            lastPage = page;
-            lastY = window.scrollY;
-            scrollingDown = true;
-        }
 
         if (!eligible()) {
             stopVideo();
@@ -177,6 +164,7 @@
 
         if (!active) {
             active = true;
+            generation++;
             rewind();
             playVideo();
         }
@@ -200,7 +188,8 @@
 
         if (!active || !eligible()) return;
 
-        // Three-second interval between complete plays.
+        // Display the original artwork for three seconds.
+        // Then restart playback from the beginning.
 
         restartTimer = setTimeout(() => {
 
@@ -214,52 +203,34 @@
         }, 3000);
     });
 
-    video.addEventListener("error", stopVideo);
+    video.addEventListener("error", () => {
+        showArtwork();
+        autoplayBlocked = true;
+    });
 
-    // Stop immediately when the user scrolls upwards.
-    // Resume when scrolling down and the banner is visible.
+    // Retry if the mobile browser initially blocks autoplay.
 
-    window.addEventListener("scroll", () => {
+    document.addEventListener("click", () => {
 
-        if (scrollPending) return;
+        if (active && eligible() && autoplayBlocked
+            && restartTimer === null) {
 
-        scrollPending = true;
+            playVideo();
+        }
+    });
 
-        requestAnimationFrame(() => {
+    // No scroll handlers.
+    // No visibility or intersection-based stopping.
 
-            const currentY = window.scrollY;
+    window.addEventListener("pagehide", () => {
+        pageExited = true;
+        stopVideo();
+    });
 
-            if (currentY > lastY + 1) {
-                scrollingDown = true;
-            } else if (currentY < lastY - 1) {
-                scrollingDown = false;
-            }
-
-            lastY = currentY;
-            scrollPending = false;
-
-            updateVideo();
-        });
-
-    }, { passive: true });
-
-    if ("IntersectionObserver" in window) {
-
-        const observer = new IntersectionObserver(
-            updateVideo,
-            { threshold: [0, 0.35, 1] }
-        );
-
-        observer.observe(art);
-    }
-
-    window.addEventListener("resize", updateVideo);
-    window.addEventListener("pagehide", stopVideo);
-    window.addEventListener("pageshow", updateVideo);
-
-    document.addEventListener(
-        "visibilitychange", updateVideo
-    );
+    window.addEventListener("pageshow", () => {
+        pageExited = false;
+        updateVideo();
+    });
 
     if (reducedMotion.addEventListener) {
         reducedMotion.addEventListener(
