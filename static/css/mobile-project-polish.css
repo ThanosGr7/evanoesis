@@ -356,7 +356,7 @@ body.mp-evryma .mp-scroll-arrow {
 ) {
     animation:
         mpDraconDetailsReveal
-        1s ease-in-out 2.8s both;
+        0.7s ease-in-out 1.5s both;
 }
 
 @keyframes mpDraconDetailsReveal {
