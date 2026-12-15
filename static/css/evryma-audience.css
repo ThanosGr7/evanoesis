@@ -44,8 +44,8 @@ body.mp-evryma .mp-evryma-hero > .ev-audience-mobile::before {
     position: absolute;
     inset: -10px -9px;
     z-index: -1;
-    background: rgba(5, 8, 7, 0.78);
+    background: rgba(5, 8, 7, 0.55);
     border-radius: 22px;
-    filter: blur(12px);
+    filter: blur(16px);
     pointer-events: none;
 }
