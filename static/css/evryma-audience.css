@@ -16,17 +16,18 @@
 
 body.mp-evryma .mp-evryma-hero > .ev-audience-mobile {
     position: absolute;
-    top: 56.5%;
-    right: 8%;
+    top: 62.5%;
+    right: 5.5%;
     left: auto;
-    width: 42%;
+    width: 36%;
     z-index: 3;
     margin: 0;
     color: #c6ad85;
-    font-size: clamp(11px, 2.8vw, 14px);
+    font-size: clamp(10px, 2.55vw, 13px);
     font-weight: 400;
     font-style: italic;
-    line-height: 1.55;
+    line-height: 1.58;
+    letter-spacing: .01em;
     text-align: left;
     text-shadow: 0 1px 5px #000;
     pointer-events: none;
