@@ -32,3 +32,20 @@ body.mp-evryma .mp-evryma-hero > .ev-audience-mobile {
     text-shadow: 0 1px 5px #000;
     pointer-events: none;
 }
+
+/* Mobile audience text - soft contrast backing */
+
+body.mp-evryma .mp-evryma-hero > .ev-audience-mobile {
+    isolation: isolate;
+}
+
+body.mp-evryma .mp-evryma-hero > .ev-audience-mobile::before {
+    content: "";
+    position: absolute;
+    inset: -10px -9px;
+    z-index: -1;
+    background: rgba(5, 8, 7, 0.78);
+    border-radius: 22px;
+    filter: blur(12px);
+    pointer-events: none;
+}
