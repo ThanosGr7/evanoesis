@@ -1687,6 +1687,10 @@
                     );
                 });
 
+                // Tablet desktop sections are already fully rendered. Switch their
+                // state together with the menu to avoid overlapping old and new frames.
+                const tabletLandscape = document.documentElement.classList.contains("ev-tablet-landscape");
+                if (tabletLandscape) updatePageState(target);
                 contentInner.classList.add("is-leaving");
 
                 setTimeout(() => {
@@ -1715,6 +1719,6 @@
                         isChanging = false;
                     }, 520);
 
-                }, 360);
+                }, tabletLandscape ? 0 : 360);
             });
         });

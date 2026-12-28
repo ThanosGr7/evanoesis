@@ -11,15 +11,39 @@ html.ev-tablet-portrait body.mp-evryma .project-nav a {
 }
 html.ev-tablet-portrait body.mp-evryma .mp-evryma-hero {
     /* Preserve the approved portrait artwork proportions on a wider screen. */
-    width: min(100%, calc((100vh - 112px) * .5625));
-    width: min(100%, calc((100dvh - 112px) * .5625));
+    width: min(100%, calc((100vh - 112px) * .558139535));
+    width: min(100%, calc((100dvh - 112px) * .558139535));
     margin-inline: auto;
+    aspect-ratio: 1536 / 2752;
 }
 html.ev-tablet-portrait body.mp-evryma .mp-evryma-hero > .ev-audience-mobile {
     width: 44%;
     font-size: clamp(11px, 1.65vw, 15px);
 }
-html.ev-tablet-portrait #dracon-welcome .dracon-bg img {
+/* Portrait: show the complete artwork, without stretching or trimming. */
+html.ev-tablet-portrait .desktop-home-v2::before {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 941 / 1672;
+    background-size: contain;
+    background-position: center;
+    align-self: center;
+    margin: 0;
+}
+html.ev-tablet-portrait .desktop-projects-v2 .dp-card-art img[src*="portfolio-"] {
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+}
+html.ev-tablet-portrait .desktop-projects-v2 .dp-card[data-dracon-hover] .mp-dracon-video {
+    object-fit: contain;
+    background: #070b0e;
+}
+html.ev-tablet-portrait body:is([data-page="about"], [data-page="contact"]) {
+    background-size: 100% 100%, 100% auto;
+}
+html.ev-tablet-portrait #dracon-welcome .dracon-bg img,
+html.ev-tablet-portrait #dracon-info .dracon-bg img {
     object-fit: contain !important;
 }
 html.ev-tablet-portrait #dracon-info .dracon-info-ui.dracon-v7-canvas {
@@ -40,13 +64,16 @@ html.ev-tablet-landscape .project-nav a {
     font-size: max(12px, calc(15 * var(--u)));
 }
 
-/* The original desktop Evryma page stacks below 1200 px. Keep a readable
-   two-column composition on narrow tablets instead, using its original art. */
-@media (max-width: 1199px) {
+/* Tablet landscape Evryma: flow-based columns so content can never escape
+   the stage or overlap the header, even with browser chrome visible. */
+@media (orientation: landscape) {
     html.ev-tablet-landscape main.project-stage {
         display: grid;
-        grid-template-columns: minmax(210px, 40%) minmax(0, 1fr);
+        grid-template-columns: minmax(185px, 37%) minmax(0, 1fr);
         grid-template-rows: auto 1fr;
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow: visible;
         align-items: start;
         align-content: start;
         gap: 20px 4%;
@@ -54,7 +81,9 @@ html.ev-tablet-landscape .project-nav a {
     }
     html.ev-tablet-landscape .project-stage > .project-header {
         grid-column: 1 / -1;
-        flex-wrap: nowrap;
+        position: relative;
+        inset: auto;
+        flex-wrap: wrap;
         gap: 12px;
     }
     html.ev-tablet-landscape .project-stage .project-brand {
@@ -62,7 +91,9 @@ html.ev-tablet-landscape .project-nav a {
     }
     html.ev-tablet-landscape .project-stage .project-tagline {
         font-size: 9px;
+        margin: 0;
         padding-left: 10px;
+        line-height: 1.4;
     }
     html.ev-tablet-landscape .project-stage .project-nav {
         width: auto;
@@ -74,8 +105,27 @@ html.ev-tablet-landscape .project-nav a {
         font-size: 11px;
     }
     html.ev-tablet-landscape .project-stage > .project-sidebar {
-        margin: 80px 0 0;
+        position: relative;
+        inset: auto;
+        width: 100%;
+        margin: clamp(90px, 12vw, 120px) 0 0;
         max-width: 260px;
+    }
+    html.ev-tablet-landscape .project-sidebar .project-side-item {
+        min-height: 42px;
+        height: auto;
+        padding: 8px 15px;
+        font-size: 14px;
+    }
+    html.ev-tablet-landscape .project-stage .project-actions {
+        gap: 10px;
+    }
+    html.ev-tablet-landscape .project-stage .project-actions .project-media-action {
+        min-height: 42px;
+        height: auto;
+        padding: 8px;
+        font-size: clamp(10px, 1.2vw, 13px);
+        white-space: normal;
     }
     html.ev-tablet-landscape .project-side-list {
         grid-template-columns: 1fr;
@@ -88,8 +138,12 @@ html.ev-tablet-landscape .project-nav a {
         font-size: 15px;
     }
     html.ev-tablet-landscape .project-stage > .project-panel {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: auto;
         min-width: 0;
-        margin: 110px 0 0;
+        margin: clamp(90px, 12vw, 120px) 0 0;
         --gold: #e2bd80;
         --ink: #f4f0e9;
         background: linear-gradient(145deg, #2b271fee, #121411f5 45%, #242019ef);
@@ -102,6 +156,8 @@ html.ev-tablet-landscape .project-nav a {
         display: none;
     }
     html.ev-tablet-landscape .project-panel-content {
+        position: relative;
+        inset: auto;
         padding: 20px 5%;
     }
     html.ev-tablet-landscape .project-panel #project-title {
@@ -125,4 +181,187 @@ html.ev-tablet-landscape .project-nav a {
     html.ev-tablet-landscape .project-stage .project-development {
         margin-top: 18px;
     }
+}
+
+/* Exclusive ownership of the four main screens on tablets. The legacy
+   transition uses both the old body class and the new active menu button. */
+html.ev-tablet-landscape body:not(.is-home) .site-shell > .desktop-home-v2,
+html.ev-tablet-landscape body:not(.is-projects) .site-shell > .desktop-projects-v2,
+html.ev-tablet-landscape body:not(.is-about) .site-shell > .desktop-what-we-do-v1,
+html.ev-tablet-landscape body:not(.is-contact) .site-shell > .desktop-contact-v1 {
+    display: none !important;
+}
+
+/* Leave the original slanted portfolio artwork intact; grow the cards
+   vertically if the copy needs room instead of stacking labels over buttons. */
+html.ev-tablet-landscape:not(.layout-mobile) body.is-projects.dp-preview:has(.desktop-projects-v2) .desktop-projects-v2 {
+    height: auto !important;
+    padding-bottom: 20px;
+}
+html.ev-tablet-landscape body.is-projects.dp-preview .dp-card {
+    height: auto;
+    min-height: clamp(150px, 16vw, 205px);
+    display: flex;
+    align-items: stretch;
+}
+html.ev-tablet-landscape body.is-projects.dp-preview .dp-card-copy {
+    position: relative;
+    inset: auto;
+    width: 36%;
+    margin-left: 9%;
+    padding: 12px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+html.ev-tablet-landscape body.is-projects.dp-preview .dp-card h3 {
+    white-space: normal;
+}
+html.ev-tablet-landscape body.is-projects.dp-preview .dp-description {
+    font-size: max(11px, calc(1.00 * var(--dp-u)));
+}
+html.ev-tablet-landscape body.is-projects.dp-preview .dp-status {
+    font-size: max(10px, calc(.80 * var(--dp-u)));
+}
+html.ev-tablet-landscape body.is-projects.dp-preview .dp-explore {
+    position: static;
+    width: min(100%, max(128px, calc(14.4 * var(--dp-u))));
+    min-height: 32px;
+    height: auto;
+    margin-top: auto;
+    padding: 6px 8px;
+    font-size: max(8px, calc(.83 * var(--dp-u)));
+}
+html.ev-tablet-landscape body.is-projects.dp-preview .dp-status {
+    padding-bottom: 8px;
+}
+@media (prefers-reduced-motion: no-preference) {
+    html.ev-tablet-landscape body.is-projects.dp-preview .dp-card[data-dracon-hover] .dp-card-art > .dp-hover-video {
+        display: block;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        border: 0;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 180ms ease-out;
+    }
+    html.ev-tablet-landscape body.is-projects.dp-preview .dp-card[data-dracon-hover].dp-video-playing .dp-card-art > .dp-hover-video {
+        opacity: 1;
+    }
+}
+
+/* DRACON REI: keep both page controls inside the live visible viewport.
+   Details may scroll independently; the footer never moves off-screen. */
+html.ev-tablet-landscape .dracon-page {
+    height: 100vh;
+    height: 100dvh;
+}
+html.ev-tablet-landscape .dracon-more,
+html.ev-tablet-landscape .dracon-to-top {
+    bottom: max(8px, env(safe-area-inset-bottom));
+    min-height: 44px;
+    padding: 4px 16px 7px;
+    gap: 2px;
+    opacity: 1;
+    animation: none;
+    color: #fff;
+    background: rgba(3, 10, 15, .55);
+    border-radius: 12px;
+    text-shadow: 0 1px 3px #000;
+}
+html.ev-tablet-landscape .dracon-more__text,
+html.ev-tablet-landscape .dracon-to-top__text {
+    font-size: 11px;
+    letter-spacing: .23em;
+}
+html.ev-tablet-landscape #dracon-info .dracon-info-ui.dracon-v7-canvas {
+    inset: 46px 0 60px;
+    display: grid;
+    grid-template-columns: minmax(0, 58%) minmax(0, 1fr);
+    grid-template-areas: "brand vision" ". core" "models enquiries" "disclaimer disclaimer";
+    align-content: start;
+    align-items: start;
+    column-gap: 4%;
+    row-gap: 14px;
+    padding: 8px 4% 12px;
+    overflow: auto;
+    scrollbar-color: #9c805c #0b1013;
+    scrollbar-width: thin;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+}
+html.ev-tablet-landscape #dracon-info .dracon-v7-canvas > :is(.dv7-brand, .dv7-vision, .dv7-core, .dv7-models, .dv7-enquiries, .dv7-disclaimer) {
+    position: relative;
+    inset: auto;
+    width: auto;
+    min-width: 0;
+}
+html.ev-tablet-landscape #dracon-info .dv7-brand { grid-area: brand; }
+html.ev-tablet-landscape #dracon-info .dv7-vision { grid-area: vision; }
+html.ev-tablet-landscape #dracon-info .dv7-core { grid-area: core; }
+html.ev-tablet-landscape #dracon-info .dv7-models { grid-area: models; align-self: end; }
+html.ev-tablet-landscape #dracon-info .dv7-enquiries { grid-area: enquiries; padding-left: 14px; }
+html.ev-tablet-landscape #dracon-info .dv7-disclaimer { grid-area: disclaimer; font-size: 12px; }
+html.ev-tablet-landscape #dracon-info .dv7-disclaimer span { font-size: inherit !important; }
+html.ev-tablet-landscape #dracon-info .dv7-vision h2 {
+    font-size: clamp(14px, 1.65vw, 21px);
+    letter-spacing: .12em;
+}
+html.ev-tablet-landscape #dracon-info .dv7-vision h2 span,
+html.ev-tablet-landscape #dracon-info .dv7-heading h2 {
+    white-space: normal;
+}
+html.ev-tablet-landscape #dracon-info .dv7-vision-rule { margin: 10px 0 8px; }
+html.ev-tablet-landscape #dracon-info .dv7-heading h2 { font-size: 13px; letter-spacing: .12em; }
+html.ev-tablet-landscape #dracon-info .dv7-vision p,
+html.ev-tablet-landscape #dracon-info .dv7-core li,
+html.ev-tablet-landscape #dracon-info .dv7-model-grid p,
+html.ev-tablet-landscape #dracon-info .dv7-enquiries p {
+    font-size: clamp(12px, 1.1vw, 15px);
+}
+html.ev-tablet-landscape #dracon-info .dv7-core ul { margin-top: 8px; }
+html.ev-tablet-landscape #dracon-info .dv7-core li { margin-bottom: 5px; }
+html.ev-tablet-landscape #dracon-info .dv7-enquiries h2 { font-size: 17px; }
+html.ev-tablet-landscape #dracon-info .dv7-enquiries a { min-height: 36px; font-size: 12px; }
+html.ev-tablet-landscape #dracon-info .dv7-model-grid { margin-top: 10px; }
+html.ev-tablet-landscape #dracon-info .dv7-model-grid h3 { font-size: 17px; }
+html.ev-tablet-landscape #dracon-info .dracon-overlay {
+    background: linear-gradient(90deg, transparent 40%, rgba(3, 10, 15, .76) 67%), linear-gradient(0deg, rgba(3, 10, 15, .82), transparent 40%);
+}
+html.ev-tablet-landscape #dracon-info .dracon-topnav {
+    top: 8px;
+    gap: 16px;
+    font-size: 11px;
+}
+html.ev-tablet-landscape #dracon-info .dracon-topnav a { padding-block: 4px; }
+
+/* Fit more of the complete DRACON details on compact landscape tablets.
+   The canvas stays scrollable if font scaling or browser chrome needs space. */
+@media (max-height: 560px) {
+    html.ev-tablet-landscape #dracon-info .dracon-info-ui.dracon-v7-canvas {
+        inset: 36px 0 52px;
+        grid-template-columns: minmax(0, 55%) minmax(0, 1fr);
+        column-gap: 3%;
+        row-gap: 7px;
+        padding: 5px 4% 8px;
+    }
+    html.ev-tablet-landscape #dracon-info .dv7-vision h2 {
+        font-size: 13px;
+        line-height: 1.15;
+    }
+    html.ev-tablet-landscape #dracon-info .dv7-vision-rule { margin: 5px 0; }
+    html.ev-tablet-landscape #dracon-info .dv7-heading h2 { font-size: 12px; }
+    html.ev-tablet-landscape #dracon-info .dv7-vision p,
+    html.ev-tablet-landscape #dracon-info .dv7-core li,
+    html.ev-tablet-landscape #dracon-info .dv7-model-grid p,
+    html.ev-tablet-landscape #dracon-info .dv7-enquiries p { font-size: 11px; }
+    html.ev-tablet-landscape #dracon-info .dv7-core li { margin-bottom: 3px; }
+    html.ev-tablet-landscape #dracon-info .dv7-enquiries h2 { font-size: 15px; }
+    html.ev-tablet-landscape #dracon-info .dv7-enquiries a { min-height: 30px; margin-top: 6px; }
+    html.ev-tablet-landscape #dracon-info .dv7-models { align-self: start; }
+    html.ev-tablet-landscape #dracon-info .dv7-disclaimer { font-size: 10px; }
 }

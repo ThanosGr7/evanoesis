@@ -56,7 +56,7 @@
   function preventSlideScroll(event) {
     const target = event.target;
     if (document.documentElement.classList.contains('ev-tablet-landscape') &&
-        target && target.closest && target.closest('.dracon-dev-dialog')) return;
+        target && target.closest && target.closest('.dracon-dev-dialog, .dracon-v7-canvas')) return;
     const inScrollable = target && target.closest && target.closest('.dracon-slide-right');
     if (!inScrollable) {
       event.preventDefault();
