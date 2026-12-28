@@ -35,9 +35,10 @@ html.ev-tablet-portrait .desktop-projects-v2 .dp-card-art img[src*="portfolio-"]
     aspect-ratio: auto;
     object-fit: contain;
 }
+/* Keep the static poster uncropped, but fill the same frame during autoplay. */
 html.ev-tablet-portrait .desktop-projects-v2 .dp-card[data-dracon-hover] .mp-dracon-video {
-    object-fit: contain;
-    background: #070b0e;
+    object-fit: cover;
+    background: transparent;
 }
 html.ev-tablet-portrait body:is([data-page="about"], [data-page="contact"]) {
     background-size: 100% 100%, 100% auto;
@@ -134,7 +135,7 @@ html.ev-tablet-landscape .project-nav a {
         position: relative;
         inset: auto;
         width: auto;
-        margin-top: 24px;
+        margin-top: clamp(64px, 12vh, 105px);
         font-size: 15px;
     }
     html.ev-tablet-landscape .project-stage > .project-panel {
@@ -284,10 +285,11 @@ html.ev-tablet-landscape #dracon-info .dracon-info-ui.dracon-v7-canvas {
     grid-template-columns: minmax(0, 58%) minmax(0, 1fr);
     grid-template-areas: "brand vision" ". core" "models enquiries" "disclaimer disclaimer";
     align-content: start;
+    align-content: safe center;
     align-items: start;
     column-gap: 4%;
     row-gap: 14px;
-    padding: 8px 4% 12px;
+    padding: clamp(24px, 4.5vh, 36px) 4% 8px;
     overflow: auto;
     scrollbar-color: #9c805c #0b1013;
     scrollbar-width: thin;
@@ -346,8 +348,8 @@ html.ev-tablet-landscape #dracon-info .dracon-topnav a { padding-block: 4px; }
         inset: 36px 0 52px;
         grid-template-columns: minmax(0, 55%) minmax(0, 1fr);
         column-gap: 3%;
-        row-gap: 7px;
-        padding: 5px 4% 8px;
+        row-gap: 5px;
+        padding: 15px 4% 4px;
     }
     html.ev-tablet-landscape #dracon-info .dv7-vision h2 {
         font-size: 13px;
@@ -364,4 +366,97 @@ html.ev-tablet-landscape #dracon-info .dracon-topnav a { padding-block: 4px; }
     html.ev-tablet-landscape #dracon-info .dv7-enquiries a { min-height: 30px; margin-top: 6px; }
     html.ev-tablet-landscape #dracon-info .dv7-models { align-self: start; }
     html.ev-tablet-landscape #dracon-info .dv7-disclaimer { font-size: 10px; }
+}
+
+/* Tablet landscape: size the About and Contact artwork to the actual live
+   viewport, not to the larger viewport behind browser controls. */
+html.ev-tablet-landscape:not(.layout-mobile) body:is(.is-about, .is-contact):has(> .site-shell) {
+    --tablet-live-h: 100vh;
+    --tablet-fit-u: min(1vw, calc(var(--tablet-live-h) / 56.25));
+    --tablet-fit-y: max(0px, calc((var(--tablet-live-h) - 56.25 * var(--tablet-fit-u)) / 2));
+    --ev-u: var(--tablet-fit-u) !important;
+    --ev-y: var(--tablet-fit-y) !important;
+    --wd-u: var(--tablet-fit-u) !important;
+    --wd-y: var(--tablet-fit-y) !important;
+    --ct-u: var(--tablet-fit-u) !important;
+    --ct-y: var(--tablet-fit-y) !important;
+    height: var(--tablet-live-h) !important;
+}
+html.ev-tablet-landscape:not(.layout-mobile) body:is(.is-about, .is-contact):has(> .site-shell) > .site-shell {
+    height: var(--tablet-live-h) !important;
+}
+
+/* Contact: raise the complete text group, including Professional Network. */
+html.ev-tablet-landscape:not(.layout-mobile) body.is-contact .desktop-contact-v1 .ct-content {
+    transform: translateY(-5.5%);
+}
+
+/* What We Do: retain the three columns, original art and typography, but
+   let the closing statement follow the disciplines instead of forcing it
+   into a fixed percentage of the canvas that may clip on tablets. */
+html.ev-tablet-landscape:not(.layout-mobile) body.is-about .desktop-what-we-do-v1 {
+    box-sizing: border-box;
+    padding: calc(8.15 * var(--wd-u)) calc(.4192 * var(--wd-w)) 18px calc(.0568 * var(--wd-w)) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    scrollbar-width: thin;
+    scrollbar-color: #9c805c #0b1013;
+    touch-action: pan-y;
+}
+html.ev-tablet-landscape:not(.layout-mobile) body.is-about .desktop-what-we-do-v1 > :is(#wd-title, .wd-intro, .wd-disciplines, .wd-bottom-rule, .wd-independent) {
+    position: relative;
+    inset: auto;
+    width: 100%;
+}
+html.ev-tablet-landscape:not(.layout-mobile) body.is-about .desktop-what-we-do-v1 .wd-intro {
+    margin-top: calc(1.7 * var(--wd-u));
+    white-space: normal;
+}
+html.ev-tablet-landscape:not(.layout-mobile) body.is-about .desktop-what-we-do-v1 .wd-disciplines {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .98fr) minmax(0, 1.02fr);
+    gap: calc(2.5 * var(--wd-u));
+    margin-top: calc(2.4 * var(--wd-u));
+    align-items: start;
+}
+html.ev-tablet-landscape:not(.layout-mobile) body.is-about .desktop-what-we-do-v1 .wd-discipline {
+    position: relative;
+    inset: auto;
+    width: auto;
+    min-width: 0;
+}
+html.ev-tablet-landscape:not(.layout-mobile) body.is-about .desktop-what-we-do-v1 .wd-discipline::after {
+    left: auto;
+    right: calc(-1.25 * var(--wd-u));
+    top: 8%;
+    bottom: 0;
+}
+html.ev-tablet-landscape:not(.layout-mobile) body.is-about .desktop-what-we-do-v1 .wd-discipline :is(.wd-icon, h2, p) {
+    position: relative;
+    inset: auto;
+}
+html.ev-tablet-landscape:not(.layout-mobile) body.is-about .desktop-what-we-do-v1 .wd-discipline h2 {
+    margin-top: calc(.6 * var(--wd-u));
+    white-space: normal;
+}
+html.ev-tablet-landscape:not(.layout-mobile) body.is-about .desktop-what-we-do-v1 .wd-discipline p {
+    margin-top: calc(.5 * var(--wd-u));
+}
+html.ev-tablet-landscape:not(.layout-mobile) body.is-about .desktop-what-we-do-v1 .wd-bottom-rule {
+    margin-top: calc(2.0 * var(--wd-u));
+}
+html.ev-tablet-landscape:not(.layout-mobile) body.is-about .desktop-what-we-do-v1 .wd-independent {
+    grid-template-columns: minmax(0, 47.4%) minmax(0, 1fr);
+    margin-top: calc(1.45 * var(--wd-u));
+}
+html.ev-tablet-landscape:not(.layout-mobile) body.is-about .desktop-what-we-do-v1 .wd-independent h2 {
+    white-space: normal;
+}
+html.ev-tablet-landscape:not(.layout-mobile) body.is-about .desktop-what-we-do-v1 .wd-independent p {
+    overflow-wrap: break-word;
+}
+@supports (height: 100dvh) {
+    html.ev-tablet-landscape:not(.layout-mobile) body:is(.is-about, .is-contact):has(> .site-shell) {
+        --tablet-live-h: 100dvh;
+    }
 }
