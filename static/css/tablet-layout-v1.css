@@ -135,7 +135,7 @@ html.ev-tablet-landscape .project-nav a {
         position: relative;
         inset: auto;
         width: auto;
-        margin-top: clamp(64px, 12vh, 105px);
+        margin-top: clamp(100px, 18vh, 145px);
         font-size: 15px;
     }
     html.ev-tablet-landscape .project-stage > .project-panel {
@@ -280,16 +280,16 @@ html.ev-tablet-landscape .dracon-to-top__text {
     letter-spacing: .23em;
 }
 html.ev-tablet-landscape #dracon-info .dracon-info-ui.dracon-v7-canvas {
-    inset: 46px 0 60px;
+    inset: 46px 0 54px;
     display: grid;
-    grid-template-columns: minmax(0, 58%) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 59%) minmax(0, 1fr);
     grid-template-areas: "brand vision" ". core" "models enquiries" "disclaimer disclaimer";
     align-content: start;
-    align-content: safe center;
+    align-content: safe end;
     align-items: start;
-    column-gap: 4%;
-    row-gap: 14px;
-    padding: clamp(24px, 4.5vh, 36px) 4% 8px;
+    column-gap: 6%;
+    row-gap: 11px;
+    padding: clamp(30px, 5vh, 40px) 2% 5px 4%;
     overflow: auto;
     scrollbar-color: #9c805c #0b1013;
     scrollbar-width: thin;
@@ -317,7 +317,7 @@ html.ev-tablet-landscape #dracon-info .dv7-vision h2 span,
 html.ev-tablet-landscape #dracon-info .dv7-heading h2 {
     white-space: normal;
 }
-html.ev-tablet-landscape #dracon-info .dv7-vision-rule { margin: 10px 0 8px; }
+html.ev-tablet-landscape #dracon-info .dv7-vision-rule { margin: 8px 0 6px; }
 html.ev-tablet-landscape #dracon-info .dv7-heading h2 { font-size: 13px; letter-spacing: .12em; }
 html.ev-tablet-landscape #dracon-info .dv7-vision p,
 html.ev-tablet-landscape #dracon-info .dv7-core li,
@@ -326,7 +326,7 @@ html.ev-tablet-landscape #dracon-info .dv7-enquiries p {
     font-size: clamp(12px, 1.1vw, 15px);
 }
 html.ev-tablet-landscape #dracon-info .dv7-core ul { margin-top: 8px; }
-html.ev-tablet-landscape #dracon-info .dv7-core li { margin-bottom: 5px; }
+html.ev-tablet-landscape #dracon-info .dv7-core li { margin-bottom: 4px; }
 html.ev-tablet-landscape #dracon-info .dv7-enquiries h2 { font-size: 17px; }
 html.ev-tablet-landscape #dracon-info .dv7-enquiries a { min-height: 36px; font-size: 12px; }
 html.ev-tablet-landscape #dracon-info .dv7-model-grid { margin-top: 10px; }
@@ -341,15 +341,23 @@ html.ev-tablet-landscape #dracon-info .dracon-topnav {
 }
 html.ev-tablet-landscape #dracon-info .dracon-topnav a { padding-block: 4px; }
 
+/* Avoid pushing the left title onto the robot on taller landscape screens. */
+@media (min-height: 700px) {
+    html.ev-tablet-landscape #dracon-info .dracon-info-ui.dracon-v7-canvas {
+        align-content: safe center;
+        padding-top: clamp(60px, 9vh, 85px);
+    }
+}
+
 /* Fit more of the complete DRACON details on compact landscape tablets.
    The canvas stays scrollable if font scaling or browser chrome needs space. */
 @media (max-height: 560px) {
     html.ev-tablet-landscape #dracon-info .dracon-info-ui.dracon-v7-canvas {
         inset: 36px 0 52px;
-        grid-template-columns: minmax(0, 55%) minmax(0, 1fr);
-        column-gap: 3%;
-        row-gap: 5px;
-        padding: 15px 4% 4px;
+        grid-template-columns: minmax(0, 56%) minmax(0, 1fr);
+        column-gap: 4.5%;
+        row-gap: 4px;
+        padding: 20px 2% 3px 4%;
     }
     html.ev-tablet-landscape #dracon-info .dv7-vision h2 {
         font-size: 13px;
@@ -364,7 +372,7 @@ html.ev-tablet-landscape #dracon-info .dracon-topnav a { padding-block: 4px; }
     html.ev-tablet-landscape #dracon-info .dv7-core li { margin-bottom: 3px; }
     html.ev-tablet-landscape #dracon-info .dv7-enquiries h2 { font-size: 15px; }
     html.ev-tablet-landscape #dracon-info .dv7-enquiries a { min-height: 30px; margin-top: 6px; }
-    html.ev-tablet-landscape #dracon-info .dv7-models { align-self: start; }
+    html.ev-tablet-landscape #dracon-info .dv7-models { align-self: end; }
     html.ev-tablet-landscape #dracon-info .dv7-disclaimer { font-size: 10px; }
 }
 
