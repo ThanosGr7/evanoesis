@@ -1,7 +1,8 @@
 
 /* EVANOESIS: Desktop Contact V1 only. */
 .desktop-contact-v1 { display: none !important; }
-@media (min-width: 700px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 700px) and (hover: hover) and (pointer: fine),
+       (min-width: 700px) and (min-device-width: 600px) and (min-device-height: 600px) and (orientation: landscape) and (pointer: coarse) {
 html body:is(.is-contact, :has(> .top-menu button[data-content="contact"].is-active)) {
     --ct-u: min(1vw, 1.777777vh);
     --ct-w: calc(100 * var(--ct-u));

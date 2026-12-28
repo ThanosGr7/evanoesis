@@ -1,6 +1,7 @@
 /* EVANOESIS: desktop What We Do V1 only. */
 .desktop-what-we-do-v1 { display: none !important; }
-@media (min-width: 700px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 700px) and (hover: hover) and (pointer: fine),
+       (min-width: 700px) and (min-device-width: 600px) and (min-device-height: 600px) and (orientation: landscape) and (pointer: coarse) {
 html body:is(.is-about, :has(> .top-menu button[data-content="about"].is-active)) {
     --wd-u: min(1vw, 1.777vh);
     --wd-w: calc(100 * var(--wd-u));

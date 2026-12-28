@@ -835,6 +835,7 @@
 
 
         function usesDesktopLayout() {
+            if (document.documentElement.classList.contains("ev-tablet-landscape")) return true;
             if (window.innerWidth < 700) {
                 return false;
             }

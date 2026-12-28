@@ -1,0 +1,128 @@
+/* Tablet portrait only; never matches a phone or desktop. */
+html.ev-tablet-portrait .mp-header,
+html.ev-tablet-portrait .mp-main {
+    max-width: 850px;
+    margin-inline: auto;
+}
+html.ev-tablet-portrait .mp-nav a,
+html.ev-tablet-portrait body.mp-evryma .project-nav a {
+    font-size: 15px;
+    min-height: 48px;
+}
+html.ev-tablet-portrait body.mp-evryma .mp-evryma-hero {
+    /* Preserve the approved portrait artwork proportions on a wider screen. */
+    width: min(100%, calc((100vh - 112px) * .5625));
+    width: min(100%, calc((100dvh - 112px) * .5625));
+    margin-inline: auto;
+}
+html.ev-tablet-portrait body.mp-evryma .mp-evryma-hero > .ev-audience-mobile {
+    width: 44%;
+    font-size: clamp(11px, 1.65vw, 15px);
+}
+html.ev-tablet-portrait #dracon-welcome .dracon-bg img {
+    object-fit: contain !important;
+}
+html.ev-tablet-portrait #dracon-info .dracon-info-ui.dracon-v7-canvas {
+    max-width: 850px;
+    margin-inline: auto;
+}
+
+/* A touch-sized desktop navigation for landscape tablets. */
+html.ev-tablet-landscape body > .top-menu button[data-content] {
+    min-height: 32px !important;
+    font-size: clamp(11px, 1.15vw, 15px) !important;
+    letter-spacing: .07em !important;
+}
+html.ev-tablet-landscape .project-nav a {
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    font-size: max(12px, calc(15 * var(--u)));
+}
+
+/* The original desktop Evryma page stacks below 1200 px. Keep a readable
+   two-column composition on narrow tablets instead, using its original art. */
+@media (max-width: 1199px) {
+    html.ev-tablet-landscape main.project-stage {
+        display: grid;
+        grid-template-columns: minmax(210px, 40%) minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        align-items: start;
+        align-content: start;
+        gap: 20px 4%;
+        padding: 22px 4% 28px;
+    }
+    html.ev-tablet-landscape .project-stage > .project-header {
+        grid-column: 1 / -1;
+        flex-wrap: nowrap;
+        gap: 12px;
+    }
+    html.ev-tablet-landscape .project-stage .project-brand {
+        font-size: clamp(17px, 2.1vw, 22px);
+    }
+    html.ev-tablet-landscape .project-stage .project-tagline {
+        font-size: 9px;
+        padding-left: 10px;
+    }
+    html.ev-tablet-landscape .project-stage .project-nav {
+        width: auto;
+        margin: 0 0 0 auto;
+        flex-wrap: nowrap;
+        gap: 15px;
+    }
+    html.ev-tablet-landscape .project-stage .project-nav a {
+        font-size: 11px;
+    }
+    html.ev-tablet-landscape .project-stage > .project-sidebar {
+        margin: 80px 0 0;
+        max-width: 260px;
+    }
+    html.ev-tablet-landscape .project-side-list {
+        grid-template-columns: 1fr;
+    }
+    html.ev-tablet-landscape .project-sidebar > .ev-audience-desktop {
+        position: relative;
+        inset: auto;
+        width: auto;
+        margin-top: 24px;
+        font-size: 15px;
+    }
+    html.ev-tablet-landscape .project-stage > .project-panel {
+        min-width: 0;
+        margin: 110px 0 0;
+        --gold: #e2bd80;
+        --ink: #f4f0e9;
+        background: linear-gradient(145deg, #2b271fee, #121411f5 45%, #242019ef);
+        border: 1px solid #ab8a57;
+        border-radius: 12px;
+    }
+    html.ev-tablet-landscape .project-panel > .project-panel-outline,
+    html.ev-tablet-landscape .project-panel > .evryma-warm-panel-outline,
+    html.ev-tablet-landscape .project-panel .project-kicker {
+        display: none;
+    }
+    html.ev-tablet-landscape .project-panel-content {
+        padding: 20px 5%;
+    }
+    html.ev-tablet-landscape .project-panel #project-title {
+        font-size: clamp(24px, 3vw, 32px);
+    }
+    html.ev-tablet-landscape .project-panel .project-status {
+        font-size: 17px;
+    }
+    html.ev-tablet-landscape .project-panel .project-subtitle {
+        font-size: 17px;
+    }
+    html.ev-tablet-landscape .project-panel .project-description {
+        font-size: 15px;
+    }
+    html.ev-tablet-landscape .project-panel .project-capabilities ul {
+        font-size: 14px;
+    }
+    html.ev-tablet-landscape .project-stage .project-capabilities {
+        margin-top: 18px;
+    }
+    html.ev-tablet-landscape .project-stage .project-development {
+        margin-top: 18px;
+    }
+}
