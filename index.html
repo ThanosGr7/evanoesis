@@ -85,16 +85,7 @@
     <meta name="twitter:image" content="https://evanoesis.com/static/images/evanoesis-social-preview.jpg">
 
 <link rel="stylesheet" href="static/css/tablet-layout-v1.css?v=20261228-tablet-v3">
-    <style id="evanoesis-geoplutos-desktop-v1">
-        /* Third portfolio card: desktop only until its other layouts are approved. */
-        html:not(.layout-desktop) .dp-card--geoplutos,
-        html:is(.ev-tablet-landscape, .ev-tablet-portrait, .layout-mobile) .dp-card--geoplutos {
-            display: none !important;
-        }
-        html body.is-projects.dp-preview .dp-card--geoplutos .dp-card-art {
-            background: #e5dfd4;
-        }
-    </style>
+    <link rel="stylesheet" href="static/css/geoplutos-portfolio-v1.css?v=20261230-typography-v1">
 </head>
 
 <body class="is-home">
@@ -202,7 +193,7 @@
                             <h3 aria-label="GEOPLUTOS&#8482;">GEOPLUTOS<sup>TM</sup></h3>
                             <p class="dp-description">An intelligent agricultural platform empowering landowners to unlock the true value of their land and turn its potential into real-world prosperity.</p>
                             <p class="dp-status">In Development · Coming in 2028</p>
-                            <button type="button" class="dp-explore dp-geoplutos-explore" aria-label="Explore GEOPLUTOS">Explore <span aria-hidden="true">→</span></button>
+                            <a class="dp-explore dp-geoplutos-explore" href="project-geoplutos.html" aria-label="Explore GEOPLUTOS">Explore <span aria-hidden="true">→</span></a>
                         </div>
                     </article>
                     
@@ -487,19 +478,7 @@
     <script src="static/js/desktop-projects-v2.js?v=20261127-preview1"></script>
 
     <script src="static/js/project-detail-navigation.js?v=20261201-v2"></script>
-    <script>
-        // Keep browser Back on the originating portfolio tab, for GEOPLUTOS only.
-        (() => {
-            const button = document.querySelector(".dp-card--geoplutos .dp-geoplutos-explore");
-            if (!button) return;
-            button.addEventListener("click", () => {
-                const origin = new URL(location.href);
-                origin.searchParams.set("section", "projects");
-                try { history.replaceState(history.state, "", origin.href); } catch (_) {}
-                location.assign("project-geoplutos.html");
-            });
-        })();
-    </script>
+    <script src="static/js/geoplutos-desktop-v1.js?v=20261230-navigation-v1" data-geoplutos-page="portfolio"></script>
     <script defer src="static/js/dracon-portfolio-hover.js?v=20261228-tablet-v2"></script>
 </body>
 

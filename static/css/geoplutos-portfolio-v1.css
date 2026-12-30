@@ -1,0 +1,70 @@
+/* Third portfolio card: desktop only until its other layouts are approved. */
+html:not(.layout-desktop) .dp-card--geoplutos,
+html:is(.ev-tablet-landscape, .ev-tablet-portrait, .layout-mobile) .dp-card--geoplutos {
+    display: none !important;
+}
+html body.is-projects.dp-preview .dp-card--geoplutos .dp-card-art {
+    background: #e5dfd4;
+}
+/* The desktop portfolio uses one shared type scale for all three cards.
+   The extra status spacing is deliberately small to preserve card geometry. */
+html.layout-desktop:not(.ev-tablet-landscape):not(.ev-tablet-portrait)
+body.is-projects.dp-preview .desktop-projects-v2 .dp-description {
+    font-family: Arial, sans-serif;
+    font-weight: 400;
+    font-size: calc(1.00 * var(--dp-u));
+    line-height: 1.25;
+    letter-spacing: .012em;
+    margin-bottom: calc(.44 * var(--dp-u));
+}
+html.layout-desktop:not(.ev-tablet-landscape):not(.ev-tablet-portrait)
+body.is-projects.dp-preview .desktop-projects-v2 .dp-status {
+    font-family: Arial, sans-serif;
+    font-weight: 500;
+    font-size: calc(.80 * var(--dp-u));
+    line-height: 1.2;
+}
+html.layout-desktop body.is-projects.dp-preview .desktop-projects-v2 .dp-geoplutos-explore {
+    box-sizing: border-box;
+    text-decoration: none;
+    -webkit-text-fill-color: currentColor;
+}
+html.layout-desktop body.is-projects.dp-preview .desktop-projects-v2 .dp-geoplutos-explore:focus-visible {
+    outline: 2px solid var(--dp-gold);
+    outline-offset: 3px;
+}
+@media (max-width: 899px) {
+    html.layout-desktop:not(.ev-tablet-landscape):not(.ev-tablet-portrait)
+    body.is-projects.dp-preview .desktop-projects-v2 .dp-description {
+        font-size: clamp(11px, 1.5vw, 13px);
+        margin-bottom: 5px;
+    }
+    html.layout-desktop:not(.ev-tablet-landscape):not(.ev-tablet-portrait)
+    body.is-projects.dp-preview .desktop-projects-v2 .dp-status {
+        font-size: 10px;
+    }
+}
+@media (min-width: 560px) and (max-width: 899px) {
+    html.layout-desktop:not(.ev-tablet-landscape):not(.ev-tablet-portrait)
+    body.is-projects.dp-preview .desktop-projects-v2 .dp-card {
+        min-height: 192px;
+    }
+}
+@media (min-width: 560px) and (max-width: 740px) {
+    html.layout-desktop:not(.ev-tablet-landscape):not(.ev-tablet-portrait)
+    body.is-projects.dp-preview .desktop-projects-v2 .dp-description {
+        line-height: 1.18;
+        letter-spacing: .005em;
+    }
+}
+@media (max-width: 559px) {
+    html.layout-desktop:not(.ev-tablet-landscape):not(.ev-tablet-portrait)
+    body.is-projects.dp-preview .desktop-projects-v2 .dp-description {
+        font-size: 13px;
+        margin-bottom: 7px;
+    }
+    html.layout-desktop:not(.ev-tablet-landscape):not(.ev-tablet-portrait)
+    body.is-projects.dp-preview .desktop-projects-v2 .dp-status {
+        font-size: 11px;
+    }
+}
