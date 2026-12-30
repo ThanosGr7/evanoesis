@@ -40,6 +40,8 @@
             object-position: center;
             display: block;
         }
+        /* Fill the welcome viewport edge-to-edge; playback stays uncropped. */
+        .gpm-hero { object-fit: cover; object-position: center; }
         .gpm-video { pointer-events: none; }
         .gpm-release {
             position: absolute;
@@ -163,31 +165,54 @@
             min-width: 0;
             min-height: 0;
         }
-        /* The complete frame stays uncropped. The lower black area grows only
-           after playback, and very short viewports can scroll to the button. */
+        /* At natural end or Skip, use the paused last frame as an edge-to-edge
+           background. Only the completed state changes; playback remains contain. */
         #gpm-details.gpm-complete {
             height: auto;
             min-height: 100%;
-            display: grid;
-            grid-template-rows: minmax(clamp(210px, 38vh, 320px), 1fr) auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
             padding-top: calc(64px + env(safe-area-inset-top, 0px));
             padding-bottom: env(safe-area-inset-bottom, 0px);
-            overflow: visible;
+            overflow: hidden;
             overflow-anchor: none;
         }
         .gpm-complete .gpm-video-stage {
-            position: relative;
-            inset: auto;
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+        .gpm-complete .gpm-video {
+            object-fit: cover;
+            object-position: center;
+        }
+        /* No blur or opaque text panel: keep the upper image clear and darken
+           only gradually toward the copy for reliable contrast. */
+        #gpm-details.gpm-complete::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: linear-gradient(to bottom,
+                rgba(4, 8, 5, 0) 12%,
+                rgba(4, 8, 5, .18) 35%,
+                rgba(4, 8, 5, .62) 65%,
+                rgba(4, 8, 5, .84) 100%);
         }
         .gpm-end-copy {
             position: relative;
+            z-index: 2;
+            flex: 0 0 auto;
             width: 100%;
             max-width: 540px;
-            justify-self: center;
-            padding: 15px max(21px, env(safe-area-inset-right, 0px)) 18px max(21px, env(safe-area-inset-left, 0px));
-            background: #080908;
+            align-self: center;
+            padding: 18px max(21px, env(safe-area-inset-right, 0px)) 24px max(21px, env(safe-area-inset-left, 0px));
+            background: transparent;
             color: #eee8d8;
             text-align: center;
+            text-shadow: 0 1px 5px #000c, 0 0 12px #0008;
             animation: gpm-reveal .24s ease-out both;
         }
         .gpm-end-copy h2 {
@@ -230,7 +255,7 @@
             padding: 10px 24px;
             border: 1px solid #c0b292;
             color: #eee8d8;
-            background: #15150f;
+            background: #15150fbc;
             text-decoration: none;
             font-size: 11px;
             font-weight: 700;

@@ -42,11 +42,18 @@
         html:is(.ev-tablet-portrait, .ev-tablet-landscape) .dp-card--geoplutos-mobile {
             display: none !important;
         }
+        .mp-main .dp-card--geoplutos-mobile .dp-card-art {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 21700 / 7975;
+            background: #111718 url("static/images/portfolio-geoplutos-v1.png?v=20261230-mobile-banner-v2") center / cover no-repeat;
+        }
         .mp-main .dp-card--geoplutos-mobile .dp-card-art img {
             display: block;
+            position: absolute;
+            inset: 0;
             width: 100%;
-            height: auto;
-            aspect-ratio: 21700 / 7975;
+            height: 100%;
             object-fit: cover;
             object-position: center;
         }
@@ -158,7 +165,7 @@
                     </article>
                     <article class="dp-card dp-card--geoplutos-mobile">
                         <a class="gp-mobile-card-link" href="mobile-project-geoplutos.html" aria-label="Explore GEOPLUTOS">
-                            <div class="dp-card-art"><img src="static/images/portfolio-geoplutos-v1.png" width="2170" height="725" alt="GEOPLUTOS project preview" loading="lazy" decoding="async"></div>
+                            <div class="dp-card-art"><img src="static/images/portfolio-geoplutos-v1.png?v=20261230-mobile-banner-v2" width="2170" height="725" alt="GEOPLUTOS project preview" loading="eager" decoding="auto"></div>
                             <div class="dp-card-copy">
                                 <p class="dp-number">03</p>
                                 <h3 aria-label="GEOPLUTOS&#8482;">GEOPLUTOS<sup>TM</sup></h3>
