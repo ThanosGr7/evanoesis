@@ -41,7 +41,12 @@
             display: block;
         }
         /* Fill the welcome viewport edge-to-edge; playback stays uncropped. */
-        .gpm-hero { object-fit: cover; object-position: center; }
+        .gpm-hero {
+            object-fit: cover;
+            object-position: center;
+            transform: scale(1.12);
+            transform-origin: center;
+        }
         .gpm-video { pointer-events: none; }
         .gpm-release {
             position: absolute;
@@ -261,6 +266,18 @@
             font-weight: 700;
             letter-spacing: .14em;
         }
+        .gpm-end-store { display: none; }
+        .gpm-complete .gpm-end-store {
+            display: block;
+            position: absolute;
+            z-index: 3;
+            right: calc(16px + env(safe-area-inset-right, 0px));
+            bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+            width: 21px;
+            height: 23px;
+            filter: drop-shadow(0 1px 3px #000b);
+            pointer-events: none;
+        }
         @keyframes gpm-reveal {
             from { opacity: 0; }
             to { opacity: 1; }
@@ -297,6 +314,7 @@
         }
     </style>
     <script src="static/js/geoplutos-mobile-v1.js?v=20261230-end-v1" defer></script>
+    <script src="static/js/geoplutos-mobile-return-v1.js?v=20261230-v1" defer></script>
 </head>
 <body>
     <main class="gpm-page" aria-label="GEOPLUTOS project">
@@ -333,6 +351,7 @@
                 <p class="gpm-end-status">IN DEVELOPMENT &#183; COMING IN 2028</p>
                 <a class="gpm-enquire" href="mailto:contact@evanoesis.com?subject=GEOPLUTOS%E2%84%A2%20%E2%80%93%20Expression%20of%20Interest">ENQUIRE</a>
             </div>
+            <svg class="gpm-end-store" viewBox="0 0 40 44" role="img" aria-label="Google Play" focusable="false" xmlns="http://www.w3.org/2000/svg"><path fill="#00D7FE" d="M2 3.5Q0 5 0 8V36Q0 39 2 40.5L22 22Z"/><path fill="#00E676" d="M2 3.5Q4 1 8 3L30 15L22 22Z"/><path fill="#FF3A44" d="M2 40.5Q4 43 8 41L30 29L22 22Z"/><path fill="#FFC400" d="M30 15L37 19Q42 22 37 25L30 29L22 22Z"/></svg>
         </section>
     </main>
 </body>
