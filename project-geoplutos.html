@@ -93,48 +93,85 @@
         .gp-more {
             position: absolute;
             z-index: 3;
-            top: clamp(56px, 10vh, 94px);
+            top: clamp(82px, 15vh, 136px);
             right: clamp(22px, 2.2vw, 36px);
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            padding: 6px 6px 6px 16px;
-            border: 1px solid rgba(255, 255, 255, .6);
+            gap: 8px;
+            padding: 4px 5px 4px 12px;
+            border: 1px solid rgba(255, 255, 255, .30);
             border-radius: 999px;
-            background: rgba(12, 21, 15, .26);
+            background: rgba(8, 19, 29, .38);
             color: #fff;
-            font: 700 clamp(12px, .86vw, 14px)/1.2 Arial, Helvetica, sans-serif;
-            letter-spacing: .075em;
+            font: 700 clamp(11px, .70vw, 12px)/1.2 Arial, Helvetica, sans-serif;
+            letter-spacing: .085em;
             text-transform: uppercase;
             cursor: pointer;
             touch-action: manipulation;
-            text-shadow: 0 1px 4px rgba(0, 0, 0, .8);
+            text-shadow: 0 1px 5px rgba(0, 0, 0, .85);
             transition: background-color .18s ease, border-color .18s ease;
         }
         .gp-more > span { pointer-events: none; }
         .gp-more-circle {
             display: grid;
             place-items: center;
-            width: 35px;
-            height: 35px;
+            width: 26px;
+            height: 26px;
             box-sizing: border-box;
-            border: 1px solid rgba(255, 255, 255, .82);
+            border: 1px solid rgba(255, 255, 255, .86);
             border-radius: 50%;
-            background: rgba(250, 249, 244, .95);
-            color: #202820;
-            font: 400 21px/1 Arial, Helvetica, sans-serif;
+            background: transparent;
+            color: #fff;
+            font: 400 16px/1 Arial, Helvetica, sans-serif;
             letter-spacing: 0;
-            text-shadow: none;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, .65);
             transition: background-color .18s ease;
         }
         .gp-more:hover {
-            background: rgba(15, 24, 19, .65);
-            border-color: rgba(255, 255, 255, .82);
+            background: rgba(8, 19, 29, .65);
+            border-color: rgba(255, 255, 255, .7);
         }
-        .gp-more:hover .gp-more-circle { background: #fff; }
+        .gp-more:hover .gp-more-circle { background: rgba(255, 255, 255, .14); }
         .gp-more:focus-visible {
             outline: 2px solid #fff;
             outline-offset: 3px;
+        }
+        /* Static launch-platform mark, confined to the welcome slide. */
+        .gp-release {
+            position: absolute;
+            z-index: 3;
+            right: clamp(22px, 2.2vw, 36px);
+            bottom: clamp(24px, 4.2vh, 42px);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 7px;
+            padding: 9px 13px;
+            border-radius: 5px;
+            background: rgba(8, 15, 12, .43);
+            color: #fff;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, .9);
+            pointer-events: none;
+        }
+        .gp-release-date {
+            font: 600 clamp(11px, .75vw, 13px)/1.2 Arial, Helvetica, sans-serif;
+            letter-spacing: .13em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .gp-release-platform {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font: 600 clamp(12px, .82vw, 14px)/1.15 Arial, Helvetica, sans-serif;
+            white-space: nowrap;
+        }
+        .gp-release-icon {
+            display: block;
+            width: 20px;
+            height: 22px;
+            flex: 0 0 auto;
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .55));
         }
         .gp-play,
         .gp-video-message {
@@ -328,6 +365,10 @@
                 <span>Discover More</span>
                 <span class="gp-more-circle" aria-hidden="true">&#8594;</span>
             </button>
+            <div class="gp-release">
+                <span class="gp-release-date">Coming in 2028</span>
+                <span class="gp-release-platform"><svg class="gp-release-icon" viewBox="0 0 40 44" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path fill="#00D7FE" d="M2 3.5Q0 5 0 8V36Q0 39 2 40.5L22 22Z"/><path fill="#00E676" d="M2 3.5Q4 1 8 3L30 15L22 22Z"/><path fill="#FF3A44" d="M2 40.5Q4 43 8 41L30 29L22 22Z"/><path fill="#FFC400" d="M30 15L37 19Q42 22 37 25L30 29L22 22Z"/></svg><span>Google Play</span></span>
+            </div>
         </section>
         <section class="gp-slide gp-slide--video" id="gp-details" aria-label="GEOPLUTOS presentation" aria-hidden="true" inert>
             <video class="gp-video" src="static/videos/geoplutos-desktop-v1.mp4" preload="metadata" playsinline aria-label="GEOPLUTOS project video"></video>
