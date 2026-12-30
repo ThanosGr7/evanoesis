@@ -1,11 +1,9 @@
 (() => {
     'use strict';
 
-    // GEOPLUTOS is currently a phone-only addition. Keep existing tablet routing.
-    if (document.documentElement.matches('.ev-tablet-portrait, .ev-tablet-landscape')) {
-        location.replace('mobile.html#projects');
-        return;
-    }
+    // Phones and portrait tablets use this page. The shared router sends
+    // landscape tablets to project-geoplutos.html before this deferred script.
+    if (document.documentElement.matches('.ev-tablet-landscape')) return;
     const page = document.querySelector('.gpm-page');
     const details = document.getElementById('gpm-details');
     const video = details.querySelector('.gpm-video');

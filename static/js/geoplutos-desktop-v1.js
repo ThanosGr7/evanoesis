@@ -1,4 +1,4 @@
-/* GEOPLUTOS desktop only. Same-origin script for the portfolio and detail page. */
+/* GEOPLUTOS desktop and landscape-tablet portfolio and detail page. */
 (() => {
     "use strict";
     const source = document.currentScript;
@@ -16,8 +16,8 @@
         return;
     }
     if (!source || source.dataset.geoplutosPage !== "detail") return;
-    // This project currently has an approved desktop layout only.
-    // Match the existing site's device classification, without modifying its router.
+    // Match the existing site's tablet classification without changing its shared router.
+    // Portrait tablets use the mobile artwork; landscape tablets use this page.
     (() => {
         const mobileUA = /iPhone|iPod|Android.*Mobile|Windows Phone/i.test(navigator.userAgent);
         const mobileHint = navigator.userAgentData && navigator.userAgentData.mobile === true;
@@ -28,8 +28,31 @@
         const tablet = shortEdge >= 600 && (explicitTablet || ipadDesktop ||
             (!mobileUA && coarse && navigator.maxTouchPoints > 1 &&
                 !matchMedia("(any-pointer: fine)").matches));
+        if (tablet) {
+            const orientation = matchMedia("(orientation: portrait)");
+            const root = document.documentElement;
+            let pending;
+            function routeTablet() {
+                const portrait = orientation.matches;
+                root.classList.toggle("ev-tablet-portrait", portrait);
+                root.classList.toggle("ev-tablet-landscape", !portrait);
+                if (!portrait) return;
+                root.classList.add("gp-unsupported");
+                const target = new URL("mobile-project-geoplutos.html", location.href);
+                target.search = location.search;
+                location.replace(target.href);
+            }
+            routeTablet();
+            const changed = () => {
+                clearTimeout(pending);
+                pending = setTimeout(routeTablet, 220);
+            };
+            if (orientation.addEventListener) orientation.addEventListener("change", changed);
+            else orientation.addListener(changed);
+            return;
+        }
         const touchPhone = coarse && shortEdge <= 600;
-        if (tablet || mobileUA || mobileHint || touchPhone) {
+        if (mobileUA || mobileHint || touchPhone) {
             document.documentElement.classList.add("gp-unsupported");
             location.replace("index.html?section=projects");
         }

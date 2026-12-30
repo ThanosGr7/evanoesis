@@ -20,15 +20,15 @@
 <script src="static/js/mobile-production-router.js?v=20261228-tablet-v1" data-desktop-destination="project-code-evryma.html"></script>
 <link rel="stylesheet" href="static/css/tablet-layout-v1.css?v=20261228-tablet-v3">
 <style id="mobile-evryma-project-choice-v1">
-    /* Only the footer selector on phones; keep both tablet layouts intact. */
-    html:is(.ev-tablet-portrait, .ev-tablet-landscape) .mp-evryma .project-side-geoplutos-mobile {
+    /* Phones and portrait tablets: three projects in the existing footer. */
+    html.ev-tablet-landscape .mp-evryma .project-side-geoplutos-mobile {
         display: none !important;
     }
-    html:not(.ev-tablet-portrait):not(.ev-tablet-landscape) .mp-evryma #project-portfolio .project-side-list {
+    html:not(.ev-tablet-landscape) .mp-evryma #project-portfolio .project-side-list {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: clamp(4px, 1.5vw, 8px);
     }
-    html:not(.ev-tablet-portrait):not(.ev-tablet-landscape) .mp-evryma #project-portfolio .project-side-item {
+    html:not(.ev-tablet-landscape) .mp-evryma #project-portfolio .project-side-item {
         min-width: 0;
         height: 46px;
         padding: 6px 3px;
@@ -37,6 +37,13 @@
         white-space: nowrap;
         text-align: center;
         justify-content: center;
+    }
+    html.ev-tablet-portrait .mp-evryma #project-portfolio .project-side-list {
+        gap: 10px;
+    }
+    html.ev-tablet-portrait .mp-evryma #project-portfolio .project-side-item {
+        font-size: clamp(12px, 1.8vw, 15px);
+        min-height: 46px;
     }
 </style>
 </head>

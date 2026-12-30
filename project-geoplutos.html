@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="GEOPLUTOS — Beyond the value of land.">
     <title>GEOPLUTOS&#8482; | EVAN&#216;ESIS</title>
-    <script src="static/js/geoplutos-desktop-v1.js?v=20261230-navigation-v1" data-geoplutos-page="detail"></script>
+    <script src="static/js/geoplutos-desktop-v1.js?v=20261230-tablet-v1" data-geoplutos-page="detail"></script>
     <style>
         html, body {
             margin: 0;
@@ -349,6 +349,66 @@
             .gp-end-status { margin-bottom: 11px; }
             .gp-enquire { min-height: 36px; }
         }
+        /* Landscape-tablet adjustments only. Retain the approved desktop layout. */
+        .gp-tablet-end-store { display: none; }
+        html.ev-tablet-landscape .gp-release {
+            right: auto;
+            left: clamp(22px, 2.2vw, 36px);
+            align-items: flex-start;
+        }
+        html.ev-tablet-landscape .gp-more {
+            min-height: 44px;
+        }
+        html.ev-tablet-landscape .gp-end-overlay {
+            padding-top: 54px;
+            padding-bottom: 20px;
+        }
+        html.ev-tablet-landscape .gp-end-copy {
+            width: min(520px, 62%);
+            min-width: min(100%, 350px);
+            color: #eee8d8;
+        }
+        html.ev-tablet-landscape .gp-end-copy h2 {
+            margin-bottom: 12px;
+            font-size: clamp(23px, 3.8vh, 34px);
+            color: #f3ead4;
+        }
+        html.ev-tablet-landscape .gp-end-description { gap: 8px; }
+        html.ev-tablet-landscape .gp-end-description p {
+            font-size: clamp(13px, 1.8vh, 16px);
+            line-height: 1.38;
+        }
+        html.ev-tablet-landscape .gp-end-slogan {
+            margin: 12px 0 9px;
+            font-size: clamp(19px, 2.7vh, 25px);
+            color: #f1e4c7;
+        }
+        html.ev-tablet-landscape .gp-end-status {
+            margin-bottom: 12px;
+            color: #d3c7ac;
+        }
+        html.ev-tablet-landscape .gp-enquire { min-height: 44px; }
+        html.ev-tablet-landscape .gp-video-complete .gp-tablet-end-store {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            position: absolute;
+            z-index: 4;
+            right: calc(var(--gp-frame-right, 0px) + 18px);
+            bottom: calc(var(--gp-frame-bottom, 0px) + 18px);
+            color: #f3eddf;
+            font: 600 14px/1.15 Arial, Helvetica, sans-serif;
+            white-space: nowrap;
+            text-shadow: 0 1px 4px #000c;
+            pointer-events: none;
+        }
+        html.ev-tablet-landscape .gp-tablet-end-store-icon {
+            display: block;
+            flex: 0 0 auto;
+            width: 23px;
+            height: 25px;
+            filter: drop-shadow(0 1px 3px #000b);
+        }
         @media (prefers-reduced-motion: reduce) {
             .gp-back, .gp-more, .gp-more-circle, .gp-slide, .gp-enquire, .gp-skip,
             .gp-slide--video.gp-video-complete .gp-end-overlay { transition: none; }
@@ -393,6 +453,7 @@
                     <a class="gp-enquire" href="mailto:contact@evanoesis.com?subject=GEOPLUTOS%E2%84%A2%20%E2%80%93%20Expression%20of%20Interest">ENQUIRE</a>
                 </div>
             </div>
+            <span class="gp-tablet-end-store"><svg class="gp-tablet-end-store-icon" viewBox="0 0 40 44" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path fill="#00D7FE" d="M2 3.5Q0 5 0 8V36Q0 39 2 40.5L22 22Z"/><path fill="#00E676" d="M2 3.5Q4 1 8 3L30 15L22 22Z"/><path fill="#FF3A44" d="M2 40.5Q4 43 8 41L30 29L22 22Z"/><path fill="#FFC400" d="M30 15L37 19Q42 22 37 25L30 29L22 22Z"/></svg><span>Google Play</span></span>
         </section>
     </main>
 </body>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="description" content="GEOPLUTOS — Beyond the value of land.">
     <title>GEOPLUTOS™ | EVANØESIS</title>
-    <script src="static/js/mobile-production-router.js?v=20261228-tablet-v1"></script>
+    <script src="static/js/mobile-production-router.js?v=20261228-tablet-v1" data-desktop-destination="project-geoplutos.html"></script>
     <style>
         *, *::before, *::after { box-sizing: border-box; }
         html, body { height: 100%; margin: 0; overflow: hidden; background: #080c09; color: #fff; }
@@ -50,7 +50,7 @@
         .gpm-video { pointer-events: none; }
         .gpm-release {
             position: absolute;
-            top: calc(15px + env(safe-area-inset-top, 0px));
+            bottom: calc(15px + env(safe-area-inset-bottom, 0px));
             left: calc(16px + env(safe-area-inset-left, 0px));
             z-index: 1;
             display: flex;
@@ -59,6 +59,7 @@
             align-items: flex-start;
             color: #fff;
             text-shadow: 0 1px 5px #000, 0 1px 10px #0008;
+            pointer-events: none;
         }
         .gpm-release-date {
             font-size: 11px;
@@ -68,6 +69,16 @@
         }
         .gpm-release-platform { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; }
         .gpm-release-icon { display: block; width: 16px; height: 18px; filter: drop-shadow(0 1px 2px #0008); }
+        /* Keep the bottom-left release mark clear of the centered More button. */
+        @media (max-width: 375px) {
+            .gpm-release {
+                left: calc(10px + env(safe-area-inset-left, 0px));
+                gap: 5px;
+            }
+            .gpm-release-date { font-size: 9px; letter-spacing: .07em; }
+            .gpm-release-platform { font-size: 11px; gap: 4px; }
+            .gpm-release-icon { width: 14px; height: 16px; }
+        }
         .gpm-back, .gpm-nav, .gpm-play {
             color: #fff;
             text-decoration: none;
@@ -268,20 +279,64 @@
         }
         .gpm-end-store { display: none; }
         .gpm-complete .gpm-end-store {
-            display: block;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             position: absolute;
             z-index: 3;
             right: calc(16px + env(safe-area-inset-right, 0px));
             bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+            color: #f3eddf;
+            font: 600 12px/1.15 Arial, Helvetica, sans-serif;
+            white-space: nowrap;
+            text-shadow: 0 1px 4px #000c;
+            pointer-events: none;
+        }
+        .gpm-end-store-icon {
+            display: block;
+            flex: 0 0 auto;
             width: 21px;
             height: 23px;
             filter: drop-shadow(0 1px 3px #000b);
-            pointer-events: none;
+        }
+        /* The complete mark must never overlap the centered Enquire button. */
+        @media (max-width: 420px) {
+            #gpm-details.gpm-complete .gpm-end-copy { padding-bottom: 50px; }
+            .gpm-complete .gpm-end-store {
+                bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+            }
         }
         @keyframes gpm-reveal {
             from { opacity: 0; }
             to { opacity: 1; }
         }
+        /* Portrait tablets have a wider canvas; preserve the complete artwork
+           and video, and enlarge the same ivory text and controls. */
+        html.ev-tablet-portrait .gpm-hero {
+            object-fit: contain;
+            object-position: center;
+            transform: none;
+        }
+        html.ev-tablet-portrait .gpm-complete .gpm-video {
+            object-fit: contain;
+        }
+        html.ev-tablet-portrait .gpm-end-copy {
+            max-width: min(540px, 80%);
+            padding-bottom: 30px;
+        }
+        html.ev-tablet-portrait .gpm-end-copy h2 {
+            font-size: clamp(23px, 3.5vw, 30px);
+        }
+        html.ev-tablet-portrait .gpm-end-description {
+            font-size: clamp(15px, 2.1vw, 18px);
+            line-height: 1.43;
+            gap: 10px;
+        }
+        html.ev-tablet-portrait .gpm-end-slogan { font-size: 21px; }
+        html.ev-tablet-portrait .gpm-end-status { font-size: 12px; }
+        html.ev-tablet-portrait .gpm-enquire { min-height: 46px; font-size: 12px; }
+        html.ev-tablet-portrait .gpm-complete .gpm-end-store { font-size: 14px; gap: 7px; }
+        html.ev-tablet-portrait .gpm-end-store-icon { width: 24px; height: 26px; }
         @media (prefers-reduced-motion: reduce) {
             .gpm-end-copy { animation: none; }
         }
@@ -313,7 +368,7 @@
             outline-offset: 4px;
         }
     </style>
-    <script src="static/js/geoplutos-mobile-v1.js?v=20261230-end-v1" defer></script>
+    <script src="static/js/geoplutos-mobile-v1.js?v=20261230-tablet-v1" defer></script>
     <script src="static/js/geoplutos-mobile-return-v1.js?v=20261230-v1" defer></script>
 </head>
 <body>
@@ -351,7 +406,7 @@
                 <p class="gpm-end-status">IN DEVELOPMENT &#183; COMING IN 2028</p>
                 <a class="gpm-enquire" href="mailto:contact@evanoesis.com?subject=GEOPLUTOS%E2%84%A2%20%E2%80%93%20Expression%20of%20Interest">ENQUIRE</a>
             </div>
-            <svg class="gpm-end-store" viewBox="0 0 40 44" role="img" aria-label="Google Play" focusable="false" xmlns="http://www.w3.org/2000/svg"><path fill="#00D7FE" d="M2 3.5Q0 5 0 8V36Q0 39 2 40.5L22 22Z"/><path fill="#00E676" d="M2 3.5Q4 1 8 3L30 15L22 22Z"/><path fill="#FF3A44" d="M2 40.5Q4 43 8 41L30 29L22 22Z"/><path fill="#FFC400" d="M30 15L37 19Q42 22 37 25L30 29L22 22Z"/></svg>
+            <span class="gpm-end-store"><svg class="gpm-end-store-icon" viewBox="0 0 40 44" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path fill="#00D7FE" d="M2 3.5Q0 5 0 8V36Q0 39 2 40.5L22 22Z"/><path fill="#00E676" d="M2 3.5Q4 1 8 3L30 15L22 22Z"/><path fill="#FF3A44" d="M2 40.5Q4 43 8 41L30 29L22 22Z"/><path fill="#FFC400" d="M30 15L37 19Q42 22 37 25L30 29L22 22Z"/></svg><span>Google Play</span></span>
         </section>
     </main>
 </body>

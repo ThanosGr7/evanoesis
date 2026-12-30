@@ -38,8 +38,8 @@
 <script src="static/js/mobile-production-router.js?v=20261228-tablet-v1" data-desktop-destination="index.html"></script>
 <link rel="stylesheet" href="static/css/tablet-layout-v1.css?v=20261228-tablet-v3">
     <style id="mobile-geoplutos-frame-v1">
-        /* Phone portfolio only; keep the two approved tablet layouts as they are. */
-        html:is(.ev-tablet-portrait, .ev-tablet-landscape) .dp-card--geoplutos-mobile {
+        /* Phones and portrait tablets share the mobile project list. */
+        html.ev-tablet-landscape .dp-card--geoplutos-mobile {
             display: none !important;
         }
         .mp-main .dp-card--geoplutos-mobile .dp-card-art {
@@ -56,6 +56,17 @@
             height: 100%;
             object-fit: cover;
             object-position: center;
+        }
+        /* Match the approved portrait-tablet banner rule: no cropped artwork. */
+        html.ev-tablet-portrait .mp-main .dp-card--geoplutos-mobile .dp-card-art {
+            aspect-ratio: auto;
+            background-size: contain;
+        }
+        html.ev-tablet-portrait .mp-main .dp-card--geoplutos-mobile .dp-card-art img {
+            position: static;
+            height: auto;
+            aspect-ratio: auto;
+            object-fit: contain;
         }
         .mp-main .dp-card--geoplutos-mobile .gp-mobile-card-link {
             display: block;

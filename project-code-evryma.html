@@ -14,9 +14,13 @@
 <link rel="stylesheet" href="static/css/evryma-audience.css?v=20261215093319">
 <link rel="stylesheet" href="static/css/tablet-layout-v1.css?v=20261228-tablet-v4">
     <style id="evryma-geoplutos-desktop-only">
-        html.ev-tablet-landscape .project-side-geoplutos,
         html.ev-tablet-portrait .project-side-geoplutos {
             display: none !important;
+        }
+        /* Offset the added 42px selector row and its existing grid gap, so
+           the approved landscape-tablet audience quote stays in place. */
+        html.ev-tablet-landscape .project-sidebar > .ev-audience-desktop {
+            margin-top: max(28px, calc(clamp(100px, 18vh, 145px) - 42px - 9 * var(--u)));
         }
     </style>
 </head>

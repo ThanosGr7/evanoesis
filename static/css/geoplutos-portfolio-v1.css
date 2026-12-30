@@ -1,10 +1,18 @@
-/* Third portfolio card: desktop only until its other layouts are approved. */
+/* Third portfolio card: desktop and landscape tablets. */
 html:not(.layout-desktop) .dp-card--geoplutos,
-html:is(.ev-tablet-landscape, .ev-tablet-portrait, .layout-mobile) .dp-card--geoplutos {
+html:is(.ev-tablet-portrait, .layout-mobile) .dp-card--geoplutos {
     display: none !important;
 }
 html body.is-projects.dp-preview .dp-card--geoplutos .dp-card-art {
     background: #e5dfd4;
+}
+/* Use the already-published banner as a loading fallback on tablets only. */
+html.ev-tablet-landscape body.is-projects.dp-preview .dp-card--geoplutos .dp-card-art {
+    background: #e5dfd4 url("../images/portfolio-geoplutos-v1.png?v=20261230-tablet-v1") center / cover no-repeat;
+}
+html.ev-tablet-landscape body.is-projects.dp-preview .dp-card--geoplutos .dp-card-copy {
+    /* Keep the longer copy clear of the slanted image edge. */
+    width: 34%;
 }
 /* The desktop portfolio uses one shared type scale for all three cards.
    The extra status spacing is deliberately small to preserve card geometry. */
