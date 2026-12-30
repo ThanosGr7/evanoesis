@@ -37,6 +37,30 @@
 
 <script src="static/js/mobile-production-router.js?v=20261228-tablet-v1" data-desktop-destination="index.html"></script>
 <link rel="stylesheet" href="static/css/tablet-layout-v1.css?v=20261228-tablet-v3">
+    <style id="mobile-geoplutos-frame-v1">
+        /* Phone portfolio only; keep the two approved tablet layouts as they are. */
+        html:is(.ev-tablet-portrait, .ev-tablet-landscape) .dp-card--geoplutos-mobile {
+            display: none !important;
+        }
+        .mp-main .dp-card--geoplutos-mobile .dp-card-art img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 21700 / 7975;
+            object-fit: cover;
+            object-position: center;
+        }
+        .mp-main .dp-card--geoplutos-mobile .gp-mobile-card-link {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+            border-radius: inherit;
+        }
+        .mp-main .dp-card--geoplutos-mobile .gp-mobile-card-link:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 3px;
+        }
+    </style>
 </head>
 
 <body data-page="home">
@@ -131,6 +155,18 @@
                             <p class="dp-status">Research &amp; Concept Design</p>
                             <button type="button" class="dp-explore" data-evanoesis-detail="dracon-rei">Explore <span aria-hidden="true">→</span></button>
                         </div>
+                    </article>
+                    <article class="dp-card dp-card--geoplutos-mobile">
+                        <a class="gp-mobile-card-link" href="mobile-project-geoplutos.html" aria-label="Explore GEOPLUTOS">
+                            <div class="dp-card-art"><img src="static/images/portfolio-geoplutos-v1.png" width="2170" height="725" alt="GEOPLUTOS project preview" loading="lazy" decoding="async"></div>
+                            <div class="dp-card-copy">
+                                <p class="dp-number">03</p>
+                                <h3 aria-label="GEOPLUTOS&#8482;">GEOPLUTOS<sup>TM</sup></h3>
+                                <p class="dp-description">An intelligent agricultural platform empowering landowners to unlock the true value of their land and turn its potential into real-world prosperity.</p>
+                                <p class="dp-status">In Development · Coming in 2028</p>
+                                <span class="dp-explore">Explore <span aria-hidden="true">→</span></span>
+                            </div>
+                        </a>
                     </article>
 
                 </div>

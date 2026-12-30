@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="GEOPLUTOS — Beyond the value of land.">
+    <title>GEOPLUTOS™ | EVANØESIS</title>
+    <script src="static/js/mobile-production-router.js?v=20261228-tablet-v1"></script>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { height: 100%; margin: 0; overflow: hidden; background: #080c09; color: #fff; }
+        body { font-family: Arial, Helvetica, sans-serif; }
+        [hidden] { display: none !important; }
+        .gpm-page {
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden auto;
+            scroll-snap-type: y mandatory;
+            overscroll-behavior-y: contain;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        .gpm-page::-webkit-scrollbar { display: none; }
+        .gpm-slide {
+            position: relative;
+            height: 100%;
+            min-height: 100%;
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+            overflow: hidden;
+            isolation: isolate;
+        }
+        .gpm-welcome { background: #071629; }
+        .gpm-hero, .gpm-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            display: block;
+        }
+        .gpm-video { pointer-events: none; }
+        .gpm-release {
+            position: absolute;
+            top: calc(15px + env(safe-area-inset-top, 0px));
+            left: calc(16px + env(safe-area-inset-left, 0px));
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            align-items: flex-start;
+            color: #fff;
+            text-shadow: 0 1px 5px #000, 0 1px 10px #0008;
+        }
+        .gpm-release-date {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+        .gpm-release-platform { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; }
+        .gpm-release-icon { display: block; width: 16px; height: 18px; filter: drop-shadow(0 1px 2px #0008); }
+        .gpm-back, .gpm-nav, .gpm-play {
+            color: #fff;
+            text-decoration: none;
+            font: inherit;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .gpm-back {
+            position: absolute;
+            top: calc(12px + env(safe-area-inset-top, 0px));
+            right: calc(14px + env(safe-area-inset-right, 0px));
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            border: 1px solid #ffffff99;
+            border-radius: 50%;
+            background: #111b2385;
+            font-size: 23px;
+            line-height: 1;
+        }
+        .gpm-nav {
+            position: absolute;
+            bottom: calc(13px + env(safe-area-inset-bottom, 0px));
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            min-width: 90px;
+            min-height: 60px;
+            padding: 5px 12px 0;
+            align-items: center;
+            flex-direction: column;
+            gap: 5px;
+            font-weight: 700;
+            font-size: 10px;
+            letter-spacing: .13em;
+            text-transform: uppercase;
+            text-shadow: 0 1px 4px #000, 0 0 7px #000;
+        }
+        .gpm-nav-circle {
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            border: 1px solid #ffffffe0;
+            border-radius: 50%;
+            background: #101b2185;
+            font-size: 23px;
+            line-height: 1;
+        }
+        /* Only the second screen: controls use the top letterbox area. */
+        #gpm-details { background: #080908; }
+        .gpm-nav--up {
+            bottom: auto;
+            top: calc(8px + env(safe-area-inset-top, 0px));
+            left: calc(9px + env(safe-area-inset-left, 0px));
+            transform: none;
+            min-width: 62px;
+            padding: 3px 8px 0;
+            color: #eee8d8;
+            z-index: 3;
+        }
+        .gpm-nav--up .gpm-nav-circle { width: 33px; height: 33px; }
+        .gpm-playback {
+            position: absolute;
+            z-index: 3;
+            top: calc(12px + env(safe-area-inset-top, 0px));
+            right: calc(14px + env(safe-area-inset-right, 0px));
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: #f0eadb;
+        }
+        .gpm-countdown {
+            min-width: 49px;
+            padding: 6px 8px;
+            background: #10110edb;
+            border: 1px solid #d6cbb64d;
+            border-radius: 20px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+        .gpm-skip {
+            width: 44px;
+            height: 44px;
+            border: 1px solid #d6cbb6b0;
+            border-radius: 50%;
+            background: #10110edb;
+            color: inherit;
+            font: 600 10px Arial, Helvetica, sans-serif;
+            letter-spacing: .03em;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .gpm-skip:disabled { opacity: .5; cursor: default; }
+        .gpm-video-stage {
+            position: absolute;
+            inset: 0;
+            min-width: 0;
+            min-height: 0;
+        }
+        /* The complete frame stays uncropped. The lower black area grows only
+           after playback, and very short viewports can scroll to the button. */
+        #gpm-details.gpm-complete {
+            height: auto;
+            min-height: 100%;
+            display: grid;
+            grid-template-rows: minmax(clamp(210px, 38vh, 320px), 1fr) auto;
+            padding-top: calc(64px + env(safe-area-inset-top, 0px));
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            overflow: visible;
+            overflow-anchor: none;
+        }
+        .gpm-complete .gpm-video-stage {
+            position: relative;
+            inset: auto;
+        }
+        .gpm-end-copy {
+            position: relative;
+            width: 100%;
+            max-width: 540px;
+            justify-self: center;
+            padding: 15px max(21px, env(safe-area-inset-right, 0px)) 18px max(21px, env(safe-area-inset-left, 0px));
+            background: #080908;
+            color: #eee8d8;
+            text-align: center;
+            animation: gpm-reveal .24s ease-out both;
+        }
+        .gpm-end-copy h2 {
+            margin: 0 0 10px;
+            color: #f3ead4;
+            font-size: clamp(18px, 4.7vw, 23px);
+            line-height: 1.16;
+            letter-spacing: -.025em;
+            font-weight: 700;
+        }
+        .gpm-end-description {
+            display: grid;
+            gap: 8px;
+            text-align: left;
+            font-size: clamp(12.5px, 3.4vw, 15px);
+            line-height: 1.43;
+            font-weight: 400;
+        }
+        .gpm-end-description p { margin: 0; }
+        .gpm-end-slogan {
+            margin: 12px 0 8px;
+            color: #f1e4c7;
+            font-size: clamp(15px, 4.1vw, 18px);
+            line-height: 1.25;
+        }
+        .gpm-end-status {
+            margin: 0 0 12px;
+            color: #d3c7ac;
+            font-size: 10px;
+            font-weight: 600;
+            line-height: 1.35;
+            letter-spacing: .08em;
+        }
+        .gpm-enquire {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 44px;
+            min-width: 136px;
+            padding: 10px 24px;
+            border: 1px solid #c0b292;
+            color: #eee8d8;
+            background: #15150f;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .14em;
+        }
+        @keyframes gpm-reveal {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .gpm-end-copy { animation: none; }
+        }
+        .gpm-status {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: min(80%, 280px);
+            display: grid;
+            gap: 12px;
+            justify-items: center;
+            text-align: center;
+        }
+        .gpm-status p { margin: 0; font-size: 13px; line-height: 1.5; color: #fff; }
+        .gpm-play {
+            min-height: 44px;
+            border: 1px solid #ffffff9e;
+            border-radius: 24px;
+            padding: 10px 24px;
+            background: #13241ee0;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .gpm-back:focus-visible, .gpm-nav:focus-visible, .gpm-play:focus-visible,
+        .gpm-skip:focus-visible, .gpm-enquire:focus-visible {
+            outline: 2px solid #e8d294;
+            outline-offset: 4px;
+        }
+    </style>
+    <script src="static/js/geoplutos-mobile-v1.js?v=20261230-end-v1" defer></script>
+</head>
+<body>
+    <main class="gpm-page" aria-label="GEOPLUTOS project">
+        <section class="gpm-slide gpm-welcome" id="gpm-welcome" aria-label="GEOPLUTOS welcome">
+            <img class="gpm-hero" src="static/images/geoplutos-welcome-mobile-v1.png" width="1536" height="2752" alt="GEOPLUTOS by EVANØESIS. See beyond what you own." fetchpriority="high">
+            <div class="gpm-release">
+                <span class="gpm-release-date">Coming in 2028</span>
+                <span class="gpm-release-platform"><svg class="gpm-release-icon" viewBox="0 0 40 44" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path fill="#00D7FE" d="M2 3.5Q0 5 0 8V36Q0 39 2 40.5L22 22Z"/><path fill="#00E676" d="M2 3.5Q4 1 8 3L30 15L22 22Z"/><path fill="#FF3A44" d="M2 40.5Q4 43 8 41L30 29L22 22Z"/><path fill="#FFC400" d="M30 15L37 19Q42 22 37 25L30 29L22 22Z"/></svg><span>Google Play</span></span>
+            </div>
+            <a class="gpm-back" href="mobile.html#projects" aria-label="Back to projects">&#8592;</a>
+            <a class="gpm-nav" href="#gpm-details" aria-label="Scroll down for more"><span class="gpm-nav-circle" aria-hidden="true">&#8595;</span><span>More</span></a>
+        </section>
+        <section class="gpm-slide" id="gpm-details" aria-label="GEOPLUTOS presentation">
+            <div class="gpm-video-stage">
+                <video class="gpm-video" src="static/videos/geoplutos-mobile-v1.mp4" preload="none" muted playsinline aria-label="GEOPLUTOS project video"></video>
+                <div class="gpm-status">
+                    <button class="gpm-play" type="button" hidden>Play video</button>
+                    <p class="gpm-message" role="status" hidden></p>
+                </div>
+            </div>
+            <a class="gpm-nav gpm-nav--up" href="#gpm-welcome" aria-label="Return to the first page"><span class="gpm-nav-circle" aria-hidden="true">&#8593;</span><span>Back</span></a>
+            <div class="gpm-playback" hidden>
+                <span class="gpm-countdown" role="timer" aria-label="Time remaining">--:--</span>
+                <button class="gpm-skip" type="button" aria-label="Skip video">Skip</button>
+            </div>
+            <div class="gpm-end-copy" hidden>
+                <h2>Beyond the value of land.</h2>
+                <div class="gpm-end-description">
+                    <p>In a changing world, owning land is a privilege whose true value is often overlooked.</p>
+                    <p>Regardless of its size, land represents more than property. It is a source of opportunity, independence and future prosperity.</p>
+                    <p>GEOPLUTOS&#8482; is being developed to empower landowners with a new perspective on what they already own and what it could become.</p>
+                </div>
+                <p class="gpm-end-slogan"><strong>Your land. Your wealth.</strong></p>
+                <p class="gpm-end-status">IN DEVELOPMENT &#183; COMING IN 2028</p>
+                <a class="gpm-enquire" href="mailto:contact@evanoesis.com?subject=GEOPLUTOS%E2%84%A2%20%E2%80%93%20Expression%20of%20Interest">ENQUIRE</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
