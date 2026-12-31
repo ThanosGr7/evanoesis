@@ -409,6 +409,48 @@
             height: 25px;
             filter: drop-shadow(0 1px 3px #000b);
         }
+        /* Desktop-only vertical presentation and minimal bottom-centre navigation. */
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-slide--welcome { transform: translateY(0); }
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-slide--video { transform: translateY(100%); }
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-page.gp-show-video .gp-slide--welcome { transform: translateY(-100%); }
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-page.gp-show-video .gp-slide--video { transform: translateY(0); }
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-more {
+            top: auto;
+            right: auto;
+            bottom: clamp(20px, 3.8vh, 38px);
+            left: 50%;
+            transform: translateX(-50%);
+            flex-direction: column;
+            gap: 7px;
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            color: #fff;
+            font: 600 11px/1.2 Arial, Helvetica, sans-serif;
+            letter-spacing: .10em;
+            white-space: nowrap;
+            text-shadow: 0 1px 5px #000, 0 0 9px #0009;
+        }
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-more:hover {
+            background: transparent;
+            border-color: transparent;
+        }
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-more-circle {
+            width: 42px;
+            height: 42px;
+            margin: 0;
+            transform: rotate(90deg);
+            border-color: rgba(255, 255, 255, .86);
+            background: rgba(8, 19, 29, .42);
+            font-size: 23px;
+            box-shadow: 0 0 8px #0004;
+        }
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-more:hover .gp-more-circle {
+            background: rgba(8, 19, 29, .68);
+            border-color: #fff;
+        }
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-video-back span { transform: rotate(90deg); }
         @media (prefers-reduced-motion: reduce) {
             .gp-back, .gp-more, .gp-more-circle, .gp-slide, .gp-enquire, .gp-skip,
             .gp-slide--video.gp-video-complete .gp-end-overlay { transition: none; }
@@ -456,5 +498,79 @@
             <span class="gp-tablet-end-store"><svg class="gp-tablet-end-store-icon" viewBox="0 0 40 44" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path fill="#00D7FE" d="M2 3.5Q0 5 0 8V36Q0 39 2 40.5L22 22Z"/><path fill="#00E676" d="M2 3.5Q4 1 8 3L30 15L22 22Z"/><path fill="#FF3A44" d="M2 40.5Q4 43 8 41L30 29L22 22Z"/><path fill="#FFC400" d="M30 15L37 19Q42 22 37 25L30 29L22 22Z"/></svg><span>Google Play</span></span>
         </section>
     </main>
+    <script>
+        /* Desktop wheel navigation. Reuse the original controls; playback and
+           tablet routing continue to be handled by the existing script. */
+        (() => {
+            "use strict";
+            const root = document.documentElement;
+            const page = document.querySelector(".gp-page");
+            const more = page.querySelector(".gp-more");
+            const back = page.querySelector(".gp-video-back");
+            const overlay = page.querySelector(".gp-end-overlay");
+            const isDesktop = () => !root.classList.contains("ev-tablet-landscape") &&
+                !root.classList.contains("ev-tablet-portrait") &&
+                !root.classList.contains("gp-unsupported");
+            let lastWheel = -Infinity;
+            let transitionUntil = 0;
+            let total = 0;
+            let handled = false;
+            let nativeScroll = false;
+            const lockTransition = () => {
+                if (isDesktop()) transitionUntil = performance.now() + 560;
+            };
+            more.addEventListener("click", lockTransition);
+            back.addEventListener("click", lockTransition);
+            page.addEventListener("wheel", event => {
+                if (!isDesktop() || event.defaultPrevented || event.ctrlKey || event.shiftKey ||
+                    !event.deltaY || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+                const now = performance.now();
+                // One transition per deliberate wheel/trackpad gesture.
+                if (now - lastWheel > 180) {
+                    total = 0;
+                    handled = false;
+                    nativeScroll = false;
+                }
+                lastWheel = now;
+                if (handled) {
+                    event.preventDefault();
+                    return;
+                }
+                if (nativeScroll) return;
+                // Preserve genuine scrolling inside the final text panel; a
+                // new upward gesture at its top can then return to the welcome.
+                const onOverlay = overlay.contains(event.target) &&
+                    !overlay.hasAttribute("inert");
+                if (onOverlay && overlay.scrollHeight > overlay.clientHeight + 1) {
+                    const canScroll = event.deltaY < 0
+                        ? overlay.scrollTop > 1
+                        : overlay.scrollTop + overlay.clientHeight < overlay.scrollHeight - 1;
+                    if (canScroll) {
+                        nativeScroll = true;
+                        total = 0;
+                        return;
+                    }
+                }
+                const showingVideo = page.classList.contains("gp-show-video");
+                if ((!showingVideo && event.deltaY < 0) || (showingVideo && event.deltaY > 0)) {
+                    total = 0;
+                    return;
+                }
+                event.preventDefault();
+                if (now < transitionUntil) {
+                    handled = true;
+                    return;
+                }
+                const multiplier = event.deltaMode === 1 ? 16
+                    : event.deltaMode === 2 ? page.clientHeight : 1;
+                const delta = event.deltaY * multiplier;
+                if (total && Math.sign(total) !== Math.sign(delta)) total = 0;
+                total += delta;
+                if (Math.abs(total) < 28) return;
+                handled = true;
+                (showingVideo ? back : more).click();
+            }, { passive: false });
+        })();
+    </script>
 </body>
 </html>
