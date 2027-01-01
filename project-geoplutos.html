@@ -517,34 +517,12 @@
                 opacity: 0;
             }
         }
-        /* Tablet landscape: use the same native vertical scroll/snap layout
-           as the portrait page. The two slides remain full-height and in flow. */
-        html.ev-tablet-landscape .gp-page {
-            overflow: hidden auto;
-            scroll-snap-type: y mandatory;
-            overscroll-behavior-y: contain;
-            scrollbar-width: none;
-            -webkit-overflow-scrolling: touch;
-            touch-action: pan-y pinch-zoom;
-        }
-        html.ev-tablet-landscape .gp-page::-webkit-scrollbar { display: none; }
-        html.ev-tablet-landscape .gp-page .gp-slide {
-            position: relative;
-            inset: auto;
-            width: 100%;
-            height: 100%;
-            min-height: 100%;
-            overflow: hidden;
-            overflow: clip;
-            transform: none;
-            transition: none;
-            scroll-snap-align: start;
-            scroll-snap-stop: always;
-        }
-        /* Decorative media must not intercept finger scrolling. The video
-           controls above it and the enquiry link remain fully interactive. */
-        html.ev-tablet-landscape .gp-hero,
-        html.ev-tablet-landscape .gp-video { pointer-events: none; }
+        /* Tablet landscape: match desktop's bottom-centre Discover More and
+           vertical slide direction. Preserve the existing tablet back circles. */
+        html.ev-tablet-landscape .gp-slide--welcome { transform: translateY(0); }
+        html.ev-tablet-landscape .gp-slide--video { transform: translateY(100%); }
+        html.ev-tablet-landscape .gp-page.gp-show-video .gp-slide--welcome { transform: translateY(-100%); }
+        html.ev-tablet-landscape .gp-page.gp-show-video .gp-slide--video { transform: translateY(0); }
         html.ev-tablet-landscape .gp-more {
             top: auto;
             right: auto;
@@ -662,7 +640,7 @@
         </section>
     </main>
     <script>
-        /* Desktop wheel navigation. Reuse the original controls; playback and
+        /* Desktop and landscape-tablet navigation. Reuse the original controls; playback and
            tablet routing continue to be handled by the existing script. */
         (() => {
             "use strict";
@@ -671,8 +649,9 @@
             const more = page.querySelector(".gp-more");
             const back = page.querySelector(".gp-video-back");
             const overlay = page.querySelector(".gp-end-overlay");
-            const isDesktop = () => !root.classList.contains("ev-tablet-landscape") &&
-                !root.classList.contains("ev-tablet-portrait") &&
+            const isLandscapeTablet = () => root.classList.contains("ev-tablet-landscape") &&
+                !root.classList.contains("gp-unsupported");
+            const supportsWheel = () => !root.classList.contains("ev-tablet-portrait") &&
                 !root.classList.contains("gp-unsupported");
             let lastWheel = -Infinity;
             let transitionUntil = 0;
@@ -680,12 +659,12 @@
             let handled = false;
             let nativeScroll = false;
             const lockTransition = () => {
-                if (isDesktop()) transitionUntil = performance.now() + 560;
+                if (supportsWheel()) transitionUntil = performance.now() + 560;
             };
             more.addEventListener("click", lockTransition);
             back.addEventListener("click", lockTransition);
             page.addEventListener("wheel", event => {
-                if (!isDesktop() || event.defaultPrevented || event.ctrlKey || event.shiftKey ||
+                if (!supportsWheel() || event.defaultPrevented || event.ctrlKey || event.shiftKey ||
                     !event.deltaY || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
                 const now = performance.now();
                 // One transition per deliberate wheel/trackpad gesture.
@@ -733,97 +712,63 @@
                 handled = true;
                 (showingVideo ? back : more).click();
             }, { passive: false });
+            // Landscape tablets: deliberate vertical finger swipes navigate
+            // exactly like the existing buttons, without intercepting text scroll.
+            let swipeStart = null;
+            page.addEventListener("touchstart", event => {
+                swipeStart = null;
+                if (!isLandscapeTablet() || event.touches.length !== 1 ||
+                    performance.now() < transitionUntil) return;
+                const target = event.target;
+                if (target.closest && target.closest("a, button, input, select, textarea")) return;
+                const t = event.touches[0];
+                const insideOverlay = overlay.contains(target) && !overlay.hasAttribute("inert");
+                swipeStart = {
+                    id: t.identifier, x: t.clientX, y: t.clientY,
+                    inOverlay: insideOverlay,
+                    scrollTop: overlay.scrollTop,
+                    scrollMax: Math.max(0, overlay.scrollHeight - overlay.clientHeight)
+                };
+            }, { passive: true });
+            page.addEventListener("touchcancel", () => { swipeStart = null; }, { passive: true });
+            // Claim a vertical navigation gesture before browser overscroll can
+            // cancel touchend; respect pinch zoom and native copy scrolling.
+            page.addEventListener("touchmove", event => {
+                if (!swipeStart || !isLandscapeTablet()) return;
+                if (event.touches.length !== 1) { swipeStart = null; return; }
+                const t = event.touches[0];
+                if (t.identifier !== swipeStart.id) { swipeStart = null; return; }
+                const dx = t.clientX - swipeStart.x;
+                const dy = swipeStart.y - t.clientY;
+                if (Math.abs(dy) < 10 || Math.abs(dy) < Math.abs(dx) * 1.3) return;
+                const showingVideo = page.classList.contains("gp-show-video");
+                if ((!showingVideo && dy < 0) || (showingVideo && dy > 0)) return;
+                if (swipeStart.inOverlay &&
+                    (Math.abs(overlay.scrollTop - swipeStart.scrollTop) > 2 ||
+                     (dy < 0 ? swipeStart.scrollTop > 1 : swipeStart.scrollTop < swipeStart.scrollMax - 1))) return;
+                if (event.cancelable) event.preventDefault();
+            }, { passive: false });
+            page.addEventListener("touchend", event => {
+                const start = swipeStart;
+                swipeStart = null;
+                if (!start || !isLandscapeTablet() || event.touches.length ||
+                    performance.now() < transitionUntil) return;
+                const touch = Array.from(event.changedTouches).find(t => t.identifier === start.id);
+                if (!touch) return;
+                const dx = touch.clientX - start.x;
+                const dy = start.y - touch.clientY;
+                if (Math.abs(dy) < 48 || Math.abs(dy) < Math.abs(dx) * 1.3) return;
+                const showingVideo = page.classList.contains("gp-show-video");
+                if ((!showingVideo && dy < 0) || (showingVideo && dy > 0)) return;
+                // If this gesture began while the final copy could scroll in
+                // its direction, leave the entire gesture to the native panel.
+                if (start.inOverlay &&
+                    (Math.abs(overlay.scrollTop - start.scrollTop) > 2 ||
+                     (dy < 0 ? start.scrollTop > 1 : start.scrollTop < start.scrollMax - 1))) return;
+                if (event.cancelable) event.preventDefault();
+                (showingVideo ? back : more).click();
+            }, { passive: false });
         })();
-    </script>
-    <script>
-        /* Landscape tablets: native scrolling determines the active slide;
-           keep the original playback, Skip, Back and More logic intact. */
-        document.addEventListener("DOMContentLoaded", () => {
-            "use strict";
-            const root = document.documentElement;
-            const isLandscapeTablet = () => root.classList.contains("ev-tablet-landscape") &&
-                !root.classList.contains("gp-unsupported");
-            if (!isLandscapeTablet()) return;
-            const page = document.querySelector(".gp-page");
-            const details = document.getElementById("gp-details");
-            const more = page.querySelector(".gp-more");
-            const back = page.querySelector(".gp-video-back");
-            const showingVideo = () => page.classList.contains("gp-show-video");
-            let fromScroll = false;
-            let buttonTarget = null;
-            let settleTimer = null;
-
-            function syncScroll() {
-                if (!isLandscapeTablet()) return;
-                const end = details.offsetTop;
-                if (!end || buttonTarget !== null) return;
-                // Hysteresis avoids repeatedly starting/stopping the video
-                // while a finger moves back and forth near the halfway point.
-                const active = showingVideo();
-                const visible = page.scrollTop >= end * (active ? .4 : .6);
-                if (visible === active) return;
-                fromScroll = true;
-                try {
-                    // Dispatch to the original button listeners, even while the
-                    // destination is inert. Do not start a programmatic scroll.
-                    (visible ? more : back).dispatchEvent(new Event("click"));
-                } finally { fromScroll = false; }
-            }
-
-            function settleButtonScroll() {
-                clearTimeout(settleTimer);
-                settleTimer = null;
-                buttonTarget = null;
-                syncScroll();
-            }
-
-            function waitForScrollToSettle() {
-                clearTimeout(settleTimer);
-                // Fallback for browsers without the scrollend event; also
-                // releases the lock if the smooth button scroll is interrupted.
-                settleTimer = setTimeout(settleButtonScroll, 200);
-            }
-
-            function scrollToSlide(showVideo) {
-                if (!isLandscapeTablet() || fromScroll) return;
-                buttonTarget = showVideo ? details.offsetTop : 0;
-                page.scrollTo({
-                    top: buttonTarget,
-                    behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
-                });
-                waitForScrollToSettle();
-            }
-
-            more.addEventListener("click", () => scrollToSlide(true));
-            back.addEventListener("click", () => scrollToSlide(false));
-            page.addEventListener("scroll", () => {
-                if (!isLandscapeTablet()) return;
-                if (buttonTarget !== null) {
-                    if (Math.abs(page.scrollTop - buttonTarget) <= 1) {
-                        settleButtonScroll();
-                    } else {
-                        waitForScrollToSettle();
-                    }
-                } else {
-                    syncScroll();
-                }
-            }, { passive: true });
-            // A new finger gesture may interrupt a button's smooth scroll.
-            // Observe it passively; never cancel or synthesize touch gestures.
-            page.addEventListener("touchstart", () => {
-                if (buttonTarget !== null) {
-                    clearTimeout(settleTimer);
-                    settleTimer = null;
-                    buttonTarget = null;
-                }
-            }, { passive: true });
-            window.addEventListener("resize", () => {
-                if (buttonTarget !== null) waitForScrollToSettle();
-                else syncScroll();
-            }, { passive: true });
-            window.addEventListener("pageshow", syncScroll);
-            syncScroll();
-        }, { once: true });
     </script>
 </body>
 </html>
