@@ -337,6 +337,21 @@
         html.ev-tablet-portrait .gpm-enquire { min-height: 46px; font-size: 12px; }
         html.ev-tablet-portrait .gpm-complete .gpm-end-store { font-size: 14px; gap: 7px; }
         html.ev-tablet-portrait .gpm-end-store-icon { width: 24px; height: 26px; }
+        /* Landscape-tablet welcome fallback during orientation routing.
+           Phones and portrait tablets retain their existing artwork and fit. */
+        @media (orientation: landscape) {
+            html.ev-tablet-landscape #gpm-welcome,
+            html.ev-tablet-portrait #gpm-welcome {
+                background-image: url("static/images/geoplutos-welcome-desktop-v1.png");
+                background-size: cover;
+                background-position: 50% 22%;
+                background-repeat: no-repeat;
+            }
+            html.ev-tablet-landscape #gpm-welcome .gpm-hero,
+            html.ev-tablet-portrait #gpm-welcome .gpm-hero {
+                opacity: 0;
+            }
+        }
         @media (prefers-reduced-motion: reduce) {
             .gpm-end-copy { animation: none; }
         }

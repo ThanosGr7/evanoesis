@@ -460,7 +460,7 @@
             border: 1.5px solid rgba(255, 255, 255, .92);
             border-radius: 50%;
             background: transparent;
-            color: #fff;
+            color: #101511;
             text-shadow: none;
             box-shadow: 0 1px 5px rgba(0, 0, 0, .35);
         }
@@ -499,10 +499,22 @@
         }
         html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-back:hover,
         html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-more:hover .gp-more-circle {
-            background: transparent;
+            background: #f7f6f1;
             border-color: #fff;
-            color: #fff;
+            color: #101511;
             box-shadow: 0 0 0 1px rgba(255, 255, 255, .25), 0 1px 5px #0005;
+        }
+        /* Tablet landscape welcome only: always fill the viewport with the artwork. */
+        @media (orientation: landscape) {
+            html.ev-tablet-landscape #gp-welcome {
+                background-image: url("static/images/geoplutos-welcome-desktop-v1.png");
+                background-size: cover;
+                background-position: 50% 22%;
+                background-repeat: no-repeat;
+            }
+            html.ev-tablet-landscape #gp-welcome .gp-hero {
+                opacity: 0;
+            }
         }
         @media (prefers-reduced-motion: reduce) {
             .gp-back, .gp-more, .gp-more-circle, .gp-slide, .gp-enquire, .gp-skip,
