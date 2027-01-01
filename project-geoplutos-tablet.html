@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en" class="ev-tablet-landscape">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="GEOPLUTOS by EVANOESIS is an intelligent agricultural platform in development, helping landowners understand their land&#x27;s potential. Planned for 2028.">
+    <title>GEOPLUTOS | Intelligent Agriculture | EVANOESIS</title>
+    <meta name="robots" content="noindex, nofollow">
+    <script>
+      (() => {
+        "use strict";
+        const orientation = matchMedia("(orientation: portrait)");
+        const root = document.documentElement;
+        let pending;
+        function routePortrait() {
+          if (!orientation.matches) return;
+          root.classList.remove("ev-tablet-landscape");
+          root.classList.add("gp-unsupported", "ev-tablet-portrait");
+          const target = new URL("mobile-project-geoplutos.html", location.href);
+          target.search = location.search;
+          location.replace(target.href);
+        }
+        routePortrait();
+        const changed = () => { clearTimeout(pending); pending = setTimeout(routePortrait, 220); };
+        if (orientation.addEventListener) orientation.addEventListener("change", changed);
+        else orientation.addListener(changed);
+      })();
+    </script>
+    <style>
+        html, body {
+            margin: 0;
+            min-height: 100%;
+            background: #080b08;
+            color: #f7f6f1;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        html, body { overflow: hidden; }
+        .gp-unsupported .gp-page { display: none; }
+        .gp-page {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            overflow: clip;
+        }
+        .gp-slide {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            transition: transform .48s cubic-bezier(.22, .72, .24, 1);
+            background: #080b08;
+        }
+        .gp-slide[inert] { pointer-events: none; }
+        .gp-slide--welcome { transform: translateX(0); }
+        .gp-slide--video { transform: translateX(100%); }
+        .gp-page.gp-show-video .gp-slide--welcome { transform: translateX(-100%); }
+        .gp-page.gp-show-video .gp-slide--video { transform: translateX(0); }
+        .gp-hero,
+        .gp-video {
+            position: absolute;
+            inset: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+        }
+        .gp-hero {
+            object-fit: cover;
+            object-position: 50% 22%;
+        }
+        .gp-sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+        .gp-back {
+            position: absolute;
+            z-index: 1;
+            top: clamp(20px, 2vw, 32px);
+            left: clamp(22px, 2.2vw, 36px);
+            display: grid;
+            place-items: center;
+            width: 46px;
+            height: 46px;
+            box-sizing: border-box;
+            border: 1px solid rgba(255, 255, 255, .45);
+            border-radius: 50%;
+            background: rgba(10, 14, 11, .38);
+            color: #fff;
+            text-decoration: none;
+            box-shadow: 0 2px 9px rgba(0, 0, 0, .15);
+            backdrop-filter: blur(7px);
+            -webkit-backdrop-filter: blur(7px);
+            transition: background-color .18s ease, border-color .18s ease;
+        }
+        .gp-back:hover {
+            background: rgba(10, 14, 11, .7);
+            border-color: rgba(255, 255, 255, .9);
+        }
+        .gp-back:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 4px;
+        }
+        .gp-back span { font-size: 23px; line-height: 1; }
+        button.gp-back { padding: 0; cursor: pointer; }
+        .gp-more {
+            position: absolute;
+            z-index: 3;
+            top: clamp(82px, 15vh, 136px);
+            right: clamp(22px, 2.2vw, 36px);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 5px 4px 12px;
+            border: 1px solid rgba(255, 255, 255, .30);
+            border-radius: 999px;
+            background: rgba(8, 19, 29, .38);
+            color: #fff;
+            font: 700 clamp(11px, .70vw, 12px)/1.2 Arial, Helvetica, sans-serif;
+            letter-spacing: .085em;
+            text-transform: uppercase;
+            cursor: pointer;
+            touch-action: manipulation;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, .85);
+            transition: background-color .18s ease, border-color .18s ease;
+        }
+        .gp-more > span { pointer-events: none; }
+        .gp-more-circle {
+            display: grid;
+            place-items: center;
+            width: 26px;
+            height: 26px;
+            box-sizing: border-box;
+            border: 1px solid rgba(255, 255, 255, .86);
+            border-radius: 50%;
+            background: transparent;
+            color: #fff;
+            font: 400 16px/1 Arial, Helvetica, sans-serif;
+            letter-spacing: 0;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, .65);
+            transition: background-color .18s ease;
+        }
+        .gp-more:hover {
+            background: rgba(8, 19, 29, .65);
+            border-color: rgba(255, 255, 255, .7);
+        }
+        .gp-more:hover .gp-more-circle { background: rgba(255, 255, 255, .14); }
+        .gp-more:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 3px;
+        }
+        /* Static launch-platform mark, confined to the welcome slide. */
+        .gp-release {
+            position: absolute;
+            z-index: 3;
+            right: clamp(22px, 2.2vw, 36px);
+            bottom: clamp(24px, 4.2vh, 42px);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 7px;
+            padding: 9px 13px;
+            border-radius: 5px;
+            background: rgba(8, 15, 12, .43);
+            color: #fff;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, .9);
+            pointer-events: none;
+        }
+        .gp-release-date {
+            font: 600 clamp(11px, .75vw, 13px)/1.2 Arial, Helvetica, sans-serif;
+            letter-spacing: .13em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .gp-release-platform {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font: 600 clamp(12px, .82vw, 14px)/1.15 Arial, Helvetica, sans-serif;
+            white-space: nowrap;
+        }
+        .gp-release-icon {
+            display: block;
+            width: 20px;
+            height: 22px;
+            flex: 0 0 auto;
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .55));
+        }
+        .gp-play,
+        .gp-video-message {
+            position: absolute;
+            z-index: 2;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .gp-play {
+            top: 48%;
+            padding: 12px 20px;
+            border: 1px solid rgba(255, 255, 255, .8);
+            border-radius: 3px;
+            background: #f7f6f1;
+            color: #202820;
+            font: 500 13px/1.2 Arial, Helvetica, sans-serif;
+            cursor: pointer;
+        }
+        .gp-video-message {
+            top: 57%;
+            margin: 0;
+            max-width: 80%;
+            padding: 8px 12px;
+            background: rgba(8, 11, 8, .8);
+            text-align: center;
+            font-size: 13px;
+            color: #fff;
+        }
+        .gp-play[hidden], .gp-video-message[hidden] { display: none; }
+
+        /* Keep the video controls and final copy inside the visible video frame. */
+        .gp-video-back { z-index: 4; }
+        .gp-playback {
+            position: absolute;
+            z-index: 4;
+            top: calc(var(--gp-frame-top, 0px) + clamp(16px, 2.2vw, 32px));
+            right: calc(var(--gp-frame-right, 0px) + clamp(16px, 2.2vw, 32px));
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: #fff;
+        }
+        .gp-playback[hidden] { display: none; }
+        .gp-countdown {
+            font: 600 13px/1 Arial, Helvetica, sans-serif;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: .04em;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, .9);
+        }
+        .gp-skip {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            box-sizing: border-box;
+            padding: 0;
+            border: 1px solid rgba(255, 255, 255, .75);
+            border-radius: 50%;
+            color: #fff;
+            background: rgba(10, 15, 12, .40);
+            font: 700 10px/1 Arial, Helvetica, sans-serif;
+            letter-spacing: .055em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background-color .18s ease, border-color .18s ease;
+        }
+        .gp-skip:hover:not(:disabled) {
+            background: rgba(10, 15, 12, .72);
+            border-color: #fff;
+        }
+        .gp-skip:disabled { opacity: .7; cursor: wait; }
+        .gp-skip:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+        /* The frozen background stays completely undimmed and unblurred. */
+        .gp-end-overlay {
+            position: absolute;
+            z-index: 3;
+            top: var(--gp-frame-top, 0px);
+            right: var(--gp-frame-right, 0px);
+            bottom: var(--gp-frame-bottom, 0px);
+            left: var(--gp-frame-left, 0px);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            box-sizing: border-box;
+            padding: clamp(18px, 3.8vh, 36px) clamp(26px, 4.2vw, 72px);
+            overflow: auto;
+            visibility: hidden;
+            opacity: 0;
+            pointer-events: none;
+            background: transparent;
+        }
+        .gp-slide--video.gp-video-complete .gp-end-overlay {
+            visibility: visible;
+            opacity: 1;
+            pointer-events: auto;
+            transition: opacity .65s ease;
+        }
+        .gp-end-copy {
+            box-sizing: border-box;
+            flex: 0 0 auto;
+            width: min(600px, 49%);
+            min-width: min(100%, 390px);
+            margin: auto 0 0;
+            text-align: left;
+            color: #fffdf6;
+            font-family: Arial, Helvetica, sans-serif;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, .88), 0 1px 9px rgba(0, 0, 0, .48);
+        }
+        .gp-end-copy h2 {
+            margin: 0 0 clamp(14px, 2.6vh, 24px);
+            font: 600 clamp(26px, 4.1vh, 42px)/1.13 Arial, Helvetica, sans-serif;
+            letter-spacing: -.025em;
+            color: #fff9e9;
+        }
+        .gp-end-description {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(9px, 1.5vh, 16px);
+            margin: 0;
+            max-width: 100%;
+        }
+        .gp-end-description p {
+            margin: 0;
+            font: 500 clamp(14px, 1.95vh, 17px)/1.47 Arial, Helvetica, sans-serif;
+        }
+        .gp-end-slogan {
+            margin: clamp(14px, 2.3vh, 23px) 0 clamp(10px, 1.6vh, 16px);
+            font: 600 clamp(20px, 2.9vh, 30px)/1.22 Arial, Helvetica, sans-serif;
+            color: #ead49c;
+        }
+        .gp-end-status {
+            margin: 0 0 clamp(13px, 1.9vh, 19px);
+            color: #f1e4c4;
+            font: 500 clamp(10px, 1.4vh, 13px)/1.35 Arial, Helvetica, sans-serif;
+            letter-spacing: .19em;
+        }
+        .gp-enquire {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            min-width: 164px;
+            min-height: 43px;
+            padding: 11px 26px;
+            border: 1px solid rgba(234, 212, 156, .85);
+            border-radius: 2px;
+            background: rgba(10, 15, 12, .32);
+            color: #fff6db;
+            text-decoration: none;
+            font: 600 12px/1.2 Arial, Helvetica, sans-serif;
+            letter-spacing: .18em;
+            text-shadow: none;
+            transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+        }
+        .gp-enquire:hover {
+            background: #ead49c;
+            color: #182017;
+            border-color: #ead49c;
+        }
+        .gp-enquire:focus-visible {
+            outline: 2px solid #fff9e9;
+            outline-offset: 4px;
+        }
+        @media (max-width: 1050px), (max-height: 650px) {
+            .gp-end-copy { width: min(560px, 59%); }
+        }
+        @media (max-height: 540px) {
+            .gp-end-overlay { padding-top: 16px; padding-bottom: 16px; }
+            .gp-end-copy { width: min(520px, 72%); }
+            .gp-end-copy h2 { margin-bottom: 10px; font-size: clamp(22px, 4.9vh, 27px); }
+            .gp-end-description { gap: 8px; }
+            .gp-end-description p { font-size: 13.5px; line-height: 1.36; }
+            .gp-end-slogan { margin: 12px 0 9px; }
+            .gp-end-status { margin-bottom: 11px; }
+            .gp-enquire { min-height: 36px; }
+        }
+        /* Landscape-tablet adjustments only. Retain the approved desktop layout. */
+        .gp-tablet-end-store { display: none; }
+        html.ev-tablet-landscape .gp-release {
+            right: auto;
+            left: clamp(22px, 2.2vw, 36px);
+            align-items: flex-start;
+        }
+        html.ev-tablet-landscape .gp-more {
+            min-height: 44px;
+        }
+        html.ev-tablet-landscape .gp-end-overlay {
+            padding-top: 54px;
+            padding-bottom: 20px;
+        }
+        html.ev-tablet-landscape .gp-end-copy {
+            width: min(520px, 62%);
+            min-width: min(100%, 350px);
+            color: #eee8d8;
+        }
+        html.ev-tablet-landscape .gp-end-copy h2 {
+            margin-bottom: 12px;
+            font-size: clamp(23px, 3.8vh, 34px);
+            color: #f3ead4;
+        }
+        html.ev-tablet-landscape .gp-end-description { gap: 8px; }
+        html.ev-tablet-landscape .gp-end-description p {
+            font-size: clamp(13px, 1.8vh, 16px);
+            line-height: 1.38;
+        }
+        html.ev-tablet-landscape .gp-end-slogan {
+            margin: 12px 0 9px;
+            font-size: clamp(19px, 2.7vh, 25px);
+            color: #f1e4c7;
+        }
+        html.ev-tablet-landscape .gp-end-status {
+            margin-bottom: 12px;
+            color: #d3c7ac;
+        }
+        html.ev-tablet-landscape .gp-enquire { min-height: 44px; }
+        html.ev-tablet-landscape .gp-video-complete .gp-tablet-end-store {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            position: absolute;
+            z-index: 4;
+            right: calc(var(--gp-frame-right, 0px) + 18px);
+            bottom: calc(var(--gp-frame-bottom, 0px) + 18px);
+            color: #f3eddf;
+            font: 600 14px/1.15 Arial, Helvetica, sans-serif;
+            white-space: nowrap;
+            text-shadow: 0 1px 4px #000c;
+            pointer-events: none;
+        }
+        html.ev-tablet-landscape .gp-tablet-end-store-icon {
+            display: block;
+            flex: 0 0 auto;
+            width: 23px;
+            height: 25px;
+            filter: drop-shadow(0 1px 3px #000b);
+        }
+        /* Desktop-only vertical presentation and minimal bottom-centre navigation. */
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-slide--welcome { transform: translateY(0); }
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-slide--video { transform: translateY(100%); }
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-page.gp-show-video .gp-slide--welcome { transform: translateY(-100%); }
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-page.gp-show-video .gp-slide--video { transform: translateY(0); }
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-more {
+            top: auto;
+            right: auto;
+            bottom: clamp(20px, 3.8vh, 38px);
+            left: 50%;
+            transform: translateX(-50%);
+            flex-direction: column;
+            gap: 7px;
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            color: #fff;
+            font: 600 11px/1.2 Arial, Helvetica, sans-serif;
+            letter-spacing: .10em;
+            white-space: nowrap;
+            text-shadow: 0 1px 5px #000, 0 0 9px #0009;
+        }
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-more:hover {
+            background: transparent;
+            border-color: transparent;
+        }
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-more-circle {
+            width: 42px;
+            height: 42px;
+            margin: 0;
+            transform: rotate(90deg);
+            border-color: rgba(255, 255, 255, .86);
+            background: rgba(8, 19, 29, .42);
+            font-size: 23px;
+            box-shadow: 0 0 8px #0004;
+        }
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-more:hover .gp-more-circle {
+            background: rgba(8, 19, 29, .68);
+            border-color: #fff;
+        }
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-video-back span { transform: rotate(90deg); }
+        /* Compact, transparent desktop navigation; optically centred arrows. */
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-back,
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-more-circle {
+            width: 32px;
+            height: 32px;
+            box-sizing: border-box;
+            border: 1.5px solid transparent;
+            border-radius: 50%;
+            background: transparent;
+            color: #101511;
+            text-shadow: none;
+            box-shadow: none;
+        }
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-back {
+            color: #fff;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-more-circle {
+            position: relative;
+            font-size: 0;
+            line-height: 0;
+        }
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-back span {
+            position: relative;
+            display: block;
+            width: 15px;
+            height: 13px;
+            font-size: 0;
+            line-height: 0;
+        }
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-back span::before,
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-more-circle::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 15px;
+            height: 13px;
+            transform: translate(-50%, -50%);
+            background: currentColor;
+            clip-path: polygon(0 42%, 71% 42%, 48% 16%, 57% 5%, 100% 50%, 57% 95%, 48% 84%, 71% 58%, 0 58%);
+            pointer-events: none;
+        }
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-back span::before {
+            transform: translate(-50%, -50%) scaleX(-1);
+        }
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-back:hover,
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-more:hover .gp-more-circle {
+            background: #f7f6f1;
+            border-color: #fff;
+            color: #101511;
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, .25), 0 1px 5px #0005;
+        }
+        /* Tablet landscape welcome only: always fill the viewport with the artwork. */
+        @media (orientation: landscape) {
+            html.ev-tablet-landscape #gp-welcome {
+                background-image: url("static/images/geoplutos-welcome-desktop-v1.png");
+                background-size: cover;
+                background-position: 50% 22%;
+                background-repeat: no-repeat;
+            }
+            html.ev-tablet-landscape #gp-welcome .gp-hero {
+                opacity: 0;
+            }
+        }
+        /* Same native scrolling structure as the working portrait page. */
+        html.ev-tablet-landscape, html.ev-tablet-landscape body { height: 100%; }
+        html.ev-tablet-landscape .gp-page {
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden auto;
+            scroll-snap-type: y mandatory;
+            overscroll-behavior-y: contain;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        html.ev-tablet-landscape .gp-page::-webkit-scrollbar { display: none; }
+        html.ev-tablet-landscape .gp-slide {
+            position: relative;
+            inset: auto;
+            height: 100%;
+            min-height: 100%;
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+            overflow: hidden;
+            isolation: isolate;
+            transform: none;
+            transition: none;
+        }
+        html.ev-tablet-landscape .gp-video { pointer-events: none; }
+        html.ev-tablet-landscape .gp-end-overlay[hidden] { display: none !important; }
+        html.ev-tablet-landscape .gp-more {
+            top: auto;
+            right: auto;
+            bottom: clamp(20px, 3.8vh, 38px);
+            left: 50%;
+            transform: translateX(-50%);
+            flex-direction: column;
+            gap: 7px;
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            color: #fff;
+            font: 600 11px/1.2 Arial, Helvetica, sans-serif;
+            letter-spacing: .10em;
+            white-space: nowrap;
+            text-shadow: 0 1px 5px #000, 0 0 9px #0009;
+        }
+        html.ev-tablet-landscape .gp-more:hover {
+            background: transparent;
+            border-color: transparent;
+        }
+        html.ev-tablet-landscape .gp-more-circle {
+            position: relative;
+            width: 32px;
+            height: 32px;
+            box-sizing: border-box;
+            margin: 0;
+            transform: rotate(90deg);
+            border: 1.5px solid transparent;
+            border-radius: 50%;
+            background: transparent;
+            color: #101511;
+            font-size: 0;
+            line-height: 0;
+            text-shadow: none;
+            box-shadow: none;
+        }
+        html.ev-tablet-landscape .gp-more:hover .gp-more-circle {
+            background: #f7f6f1;
+            border-color: #fff;
+            color: #101511;
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, .25), 0 1px 5px #0005;
+        }
+        html.ev-tablet-landscape .gp-back span {
+            position: relative;
+            display: block;
+            width: 15px;
+            height: 13px;
+            font-size: 0;
+            line-height: 0;
+        }
+        html.ev-tablet-landscape .gp-back span::before,
+        html.ev-tablet-landscape .gp-more-circle::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 15px;
+            height: 13px;
+            transform: translate(-50%, -50%);
+            background: currentColor;
+            clip-path: polygon(0 42%, 71% 42%, 48% 16%, 57% 5%, 100% 50%, 57% 95%, 48% 84%, 71% 58%, 0 58%);
+            pointer-events: none;
+        }
+        html.ev-tablet-landscape .gp-back span::before {
+            transform: translate(-50%, -50%) scaleX(-1);
+        }
+        html.ev-tablet-landscape .gp-video-back span { transform: rotate(90deg); }
+        @media (prefers-reduced-motion: reduce) {
+            .gp-back, .gp-more, .gp-more-circle, .gp-slide, .gp-enquire, .gp-skip,
+            .gp-slide--video.gp-video-complete .gp-end-overlay { transition: none; }
+        }
+    </style>
+    <script src="static/js/geoplutos-return-v1.js?v=20261230-v1" defer></script>
+</head>
+<body>
+    <main class="gp-page" aria-labelledby="gp-title">
+        <h1 class="gp-sr-only" id="gp-title">GEOPLUTOS&#8482; — Beyond the value of land.</h1>
+        <section class="gp-slide gp-slide--welcome" id="gp-welcome" aria-labelledby="gp-title">
+            <img class="gp-hero" src="static/images/geoplutos-welcome-desktop-v1.png" alt="GEOPLUTOS project artwork" decoding="async">
+            <a class="gp-back" href="index.html?section=projects" aria-label="Back to Projects" title="Back to Projects"><span aria-hidden="true">&#8592;</span></a>
+            <button type="button" class="gp-more" aria-controls="gp-details">
+                <span>Discover More</span>
+                <span class="gp-more-circle" aria-hidden="true">&#8594;</span>
+            </button>
+            <div class="gp-release">
+                <span class="gp-release-date">Coming in 2028</span>
+                <span class="gp-release-platform"><svg class="gp-release-icon" viewBox="0 0 40 44" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path fill="#00D7FE" d="M2 3.5Q0 5 0 8V36Q0 39 2 40.5L22 22Z"/><path fill="#00E676" d="M2 3.5Q4 1 8 3L30 15L22 22Z"/><path fill="#FF3A44" d="M2 40.5Q4 43 8 41L30 29L22 22Z"/><path fill="#FFC400" d="M30 15L37 19Q42 22 37 25L30 29L22 22Z"/></svg><span>Google Play</span></span>
+            </div>
+        </section>
+        <section class="gp-slide gp-slide--video" id="gp-details" aria-label="GEOPLUTOS presentation">
+            <video class="gp-video" data-src="static/videos/geoplutos-tablet-landscape-v2.mp4" preload="none" muted playsinline poster="static/images/geoplutos-tablet-landscape-poster-v2.jpg" aria-label="GEOPLUTOS project video"></video>
+            <button type="button" class="gp-back gp-video-back" aria-label="Back to GEOPLUTOS welcome" title="Back to first page"><span aria-hidden="true">&#8592;</span></button>
+            <div class="gp-playback" hidden>
+                <span class="gp-countdown" role="timer" aria-label="Time remaining">--:--</span>
+                <button type="button" class="gp-skip" aria-label="Skip video">Skip</button>
+            </div>
+            <button type="button" class="gp-play" hidden>Play video</button>
+            <p class="gp-video-message" role="status" hidden></p>
+            <div class="gp-end-overlay" aria-hidden="true" inert hidden>
+                <div class="gp-end-copy">
+                    <h2>Beyond the value of land.</h2>
+                    <div class="gp-end-description">
+                        <p>In a changing world, owning land is a privilege whose true value is often overlooked.</p>
+                        <p>Regardless of its size, land represents more than property. It is a source of opportunity, independence and future prosperity.</p>
+                        <p>GEOPLUTOS&#8482; is being developed to empower landowners with a new perspective on what they already own and what it could become.</p>
+                    </div>
+                    <p class="gp-end-slogan"><strong>Your land. Your wealth.</strong></p>
+                    <p class="gp-end-status">IN DEVELOPMENT &#183; COMING IN 2028</p>
+                    <a class="gp-enquire" href="mailto:contact@evanoesis.com?subject=GEOPLUTOS%E2%84%A2%20%E2%80%93%20Expression%20of%20Interest">ENQUIRE</a>
+                </div>
+            </div>
+            <span class="gp-tablet-end-store"><svg class="gp-tablet-end-store-icon" viewBox="0 0 40 44" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path fill="#00D7FE" d="M2 3.5Q0 5 0 8V36Q0 39 2 40.5L22 22Z"/><path fill="#00E676" d="M2 3.5Q4 1 8 3L30 15L22 22Z"/><path fill="#FF3A44" d="M2 40.5Q4 43 8 41L30 29L22 22Z"/><path fill="#FFC400" d="M30 15L37 19Q42 22 37 25L30 29L22 22Z"/></svg><span>Google Play</span></span>
+        </section>
+    </main>
+    <script>
+(() => {
+    'use strict';
+
+    // Isolated landscape test: use the portrait native-scroll controller.
+    if (!document.documentElement.classList.contains('ev-tablet-landscape')) return;
+    const page = document.querySelector('.gp-page');
+    const details = document.getElementById('gp-details');
+    const video = details.querySelector('.gp-video');
+    const playButton = details.querySelector('.gp-play');
+    const message = details.querySelector('.gp-video-message');
+    const playback = details.querySelector('.gp-playback');
+    const countdown = details.querySelector('.gp-countdown');
+    const skip = details.querySelector('.gp-skip');
+    const endCopy = details.querySelector('.gp-end-overlay');
+    const originalVideoSrc = new URL(video.dataset.src, location.href).href;
+    let active = false;
+    let attempt = 0;
+    let pending = false;
+    let finished = false;
+    let rewindOnVisit = false;
+    let skipPending = false;
+    let skipSeeking = false;
+    let skipTarget = null;
+    let skipDownload = null;
+    let localVideoUrl = null;
+    let skipTimer = null;
+    let mediaReady = false;
+    let preparing = null;
+
+    function prepareVideo() {
+        if (mediaReady || preparing) return;
+        preparing = fetch(originalVideoSrc, { cache: 'default' })
+            .then(response => {
+                if (!response.ok) throw new Error('Video download failed');
+                return response.blob();
+            })
+            .then(blob => {
+                if (!blob.size) throw new Error('Empty video');
+                localVideoUrl = URL.createObjectURL(blob);
+                video.src = localVideoUrl;
+                video.preload = 'auto';
+                mediaReady = true;
+                video.load();
+                if (active && !document.hidden) {
+                    if (skipPending) seekFinalFrame();
+                    else play();
+                }
+            })
+            .catch(() => {
+                cancelSkip();
+                if (!active) return;
+                message.textContent = 'Unable to load the video. Tap Play video to retry.';
+                message.hidden = false;
+                playButton.hidden = false;
+                updateCountdown();
+            })
+            .finally(() => { preparing = null; });
+    }
+
+
+    function updateVideoFrame() {
+        const w = details.clientWidth;
+        const h = details.clientHeight;
+        if (!w || !h || !video.videoWidth || !video.videoHeight) return;
+        const scale = Math.min(w / video.videoWidth, h / video.videoHeight);
+        const x = Math.max(0, (w - video.videoWidth * scale) / 2);
+        const y = Math.max(0, (h - video.videoHeight * scale) / 2);
+        details.style.setProperty("--gp-frame-left", x + "px");
+        details.style.setProperty("--gp-frame-right", x + "px");
+        details.style.setProperty("--gp-frame-top", y + "px");
+        details.style.setProperty("--gp-frame-bottom", y + "px");
+    }
+
+    function hideFeedback() {
+        playButton.hidden = true;
+        message.hidden = true;
+    }
+
+    function updateCountdown() {
+        playback.hidden = !active || finished || Boolean(video.error);
+        skip.disabled = skipPending;
+        const d = video.duration;
+        if (!Number.isFinite(d) || d <= 0) {
+            countdown.textContent = '--:--';
+            return;
+        }
+        const remaining = Math.max(0, Math.ceil(d - video.currentTime));
+        countdown.textContent = String(Math.floor(remaining / 60)).padStart(2, '0') +
+            ':' + String(remaining % 60).padStart(2, '0');
+    }
+
+    function cancelSkip() {
+        skipPending = false;
+        skipSeeking = false;
+        skipTarget = null;
+        if (skipDownload) {
+            skipDownload.abort();
+            skipDownload = null;
+        }
+        clearTimeout(skipTimer);
+        skipTimer = null;
+    }
+
+    function unavailable() {
+        cancelSkip();
+        hideFeedback();
+        updateCountdown();
+        if (!active) return;
+        message.textContent = 'The project video is not available yet.';
+        message.hidden = false;
+    }
+
+    function revealEnd() {
+        if (finished) return;
+        ++attempt;
+        cancelSkip();
+        video.pause();
+        finished = true;
+        rewindOnVisit = false;
+        hideFeedback();
+        details.classList.add('gp-video-complete');
+        endCopy.hidden = false;
+        endCopy.removeAttribute('inert');
+        endCopy.removeAttribute('aria-hidden');
+        updateVideoFrame();
+        updateCountdown();
+    }
+
+    function resetEnd() {
+        endCopy.hidden = true;
+        endCopy.setAttribute('inert', '');
+        endCopy.setAttribute('aria-hidden', 'true');
+        details.classList.remove('gp-video-complete');
+        finished = false;
+        rewindOnVisit = false;
+        video.currentTime = 0;
+        updateCountdown();
+    }
+
+    function play() {
+        if (!active || document.hidden || skipPending) return;
+        if (!mediaReady) {
+            message.textContent = 'Preparing video…';
+            message.hidden = false;
+            playButton.hidden = true;
+            updateCountdown();
+            prepareVideo();
+            return;
+        }
+        if (video.error) {
+            unavailable();
+            return;
+        }
+        hideFeedback();
+        if (finished) {
+            if (!rewindOnVisit) return;
+            resetEnd();
+        }
+        updateCountdown();
+        const token = ++attempt;
+        video.muted = true;
+        Promise.resolve(video.play()).then(() => {
+            if (token !== attempt || !active || document.hidden || skipPending || finished) return;
+            hideFeedback();
+        }).catch(() => {
+            if (token !== attempt || !active || document.hidden || skipPending || finished) return;
+            if (video.error) unavailable();
+            else playButton.hidden = false;
+        });
+    }
+
+    function failSkip() {
+        cancelSkip();
+        updateCountdown();
+        if (!active || finished) return;
+        playButton.hidden = false;
+        message.textContent = 'Unable to skip. Play the video to continue.';
+        message.hidden = false;
+    }
+
+    function finishSkipIfReady() {
+        if (!skipPending || !active || video.seeking || video.readyState < 2 ||
+            skipTarget === null || Math.abs(video.currentTime - skipTarget) > 0.06) return false;
+        revealEnd();
+        return true;
+    }
+
+    function makeSeekable() {
+        // Only fall back to a local, seekable copy when the host cannot serve ranges.
+        if (!skipPending || !active || skipDownload) return;
+        if (localVideoUrl) { failSkip(); return; }
+        const controller = new AbortController();
+        skipDownload = controller;
+        const stillCurrent = () => skipPending && active && !controller.signal.aborted;
+        fetch(originalVideoSrc, { signal: controller.signal })
+            .then(response => {
+                if (!response.ok) throw new Error('Video download failed');
+                return response.blob();
+            })
+            .then(blob => {
+                if (!stillCurrent()) return;
+                if (!blob.size) throw new Error('Empty video');
+                localVideoUrl = URL.createObjectURL(blob);
+                skipSeeking = false;
+                skipTarget = null;
+                video.src = localVideoUrl;
+                video.preload = 'auto';
+                video.load();
+            })
+            .catch(() => { if (stillCurrent()) failSkip(); })
+            .finally(() => { if (skipDownload === controller) skipDownload = null; });
+    }
+
+    function seekFinalFrame() {
+        if (!skipPending || !active || finished || skipSeeking) return;
+        const d = video.duration;
+        if (!Number.isFinite(d) || d <= 0) return;
+        skipTarget = Math.max(0, d - 0.001);
+        const ranges = video.seekable;
+        let seekable = false;
+        for (let i = 0; i < ranges.length; ++i) {
+            if (ranges.start(i) <= skipTarget && ranges.end(i) >= skipTarget) {
+                seekable = true;
+                break;
+            }
+        }
+        if (!seekable) { makeSeekable(); return; }
+        try {
+            skipSeeking = true;
+            video.currentTime = skipTarget;
+            if (!video.seeking && finishSkipIfReady()) return;
+        } catch (_) {
+            skipSeeking = false;
+            makeSeekable();
+        }
+    }
+
+    function requestSkip() {
+        if (!active || finished || skipPending || video.error) return;
+        ++attempt;
+        skipPending = true;
+        video.pause();
+        playButton.hidden = true;
+        message.textContent = 'Skipping video…';
+        message.hidden = false;
+        updateCountdown();
+        // Handle a tap before metadata is ready, without requiring a second tap.
+        skipTimer = setTimeout(() => { if (skipPending) failSkip(); }, 60000);
+        if (!mediaReady) { prepareVideo(); return; }
+        if (video.readyState === 0) {
+            video.preload = 'metadata';
+            video.load();
+        } else seekFinalFrame();
+    }
+
+    function sync() {
+        pending = false;
+        const panel = details.getBoundingClientRect();
+        const viewport = page.getBoundingClientRect();
+        const overlap = Math.max(0, Math.min(panel.bottom, viewport.bottom) -
+            Math.max(panel.top, viewport.top));
+        if (!document.hidden && finished && overlap <= viewport.height * 0.05) {
+            rewindOnVisit = true;
+        }
+        const visible = !document.hidden && overlap >= viewport.height * 0.6;
+        if (visible === active) return;
+        active = visible;
+        if (active) play();
+        else {
+            ++attempt;
+            cancelSkip();
+            video.pause();
+            hideFeedback();
+            updateCountdown();
+        }
+    }
+
+    function scheduleSync() {
+        if (!pending) {
+            pending = true;
+            requestAnimationFrame(sync);
+        }
+    }
+
+    // Exactly the portrait navigation: both slides are scrollable sections;
+    // a button invokes native smooth scrolling, never a synthetic click.
+    const welcome = document.getElementById('gp-welcome');
+    [[page.querySelector('.gp-more'), details],
+     [page.querySelector('.gp-video-back'), welcome]].forEach(([button, target]) => {
+        button.addEventListener('click', event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            target.scrollIntoView({
+                block: 'start',
+                behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+            });
+            scheduleSync();
+        });
+    });
+
+    playButton.addEventListener('click', play);
+    skip.addEventListener('click', requestSkip);
+    video.addEventListener('error', unavailable);
+    video.addEventListener('ended', () => { if (active) revealEnd(); });
+    video.addEventListener('loadedmetadata', () => {
+        updateVideoFrame();
+        updateCountdown();
+        if (skipPending) seekFinalFrame();
+    });
+    video.addEventListener('durationchange', updateCountdown);
+    video.addEventListener('timeupdate', () => {
+        updateCountdown();
+        if (skipPending) finishSkipIfReady();
+    });
+    video.addEventListener('seeked', () => {
+        if (!skipPending) return;
+        skipSeeking = false;
+        if (!finishSkipIfReady() && video.readyState >= 2 &&
+            skipTarget !== null && Math.abs(video.currentTime - skipTarget) > 0.06) makeSeekable();
+    });
+    ['loadeddata', 'canplay'].forEach(event => video.addEventListener(event, () => {
+        if (skipPending && !finishSkipIfReady() && !skipSeeking) seekFinalFrame();
+    }));
+    page.addEventListener('scroll', scheduleSync, { passive: true });
+    window.addEventListener('resize', () => { updateVideoFrame(); scheduleSync(); }, { passive: true });
+    video.addEventListener('resize', updateVideoFrame);
+    document.addEventListener('visibilitychange', sync);
+    window.addEventListener('pagehide', event => {
+        active = false;
+        ++attempt;
+        cancelSkip();
+        video.pause();
+        hideFeedback();
+        updateCountdown();
+        if (!event.persisted && localVideoUrl) URL.revokeObjectURL(localVideoUrl);
+    });
+    window.addEventListener('pageshow', scheduleSync);
+    scheduleSync();
+    prepareVideo();
+})();
+
+    </script>
+</body>
+</html>
