@@ -383,6 +383,36 @@
                 opacity: 0;
             }
         }
+        /* Full-bleed tablet portrait welcome. Use the artwork itself as a
+           cover background so its sizing cannot depend on the img element. */
+        @media (orientation: portrait) {
+            html.ev-tablet-portrait #gpm-welcome,
+            html.ev-tablet-landscape #gpm-welcome {
+                width: 100%;
+                background-image: url("static/images/geoplutos-welcome-mobile-v1.png?v=20270101-tablet-portrait-fill");
+                background-size: cover;
+                background-position: center center;
+                background-repeat: no-repeat;
+            }
+            html.ev-tablet-portrait #gpm-welcome .gpm-hero,
+            html.ev-tablet-landscape #gpm-welcome .gpm-hero {
+                opacity: 0;
+            }
+        }
+        /* Fallback for large portrait touch viewports during initial routing.
+           Ordinary phone widths and the second screen are unaffected. */
+        @media (orientation: portrait) and (min-width: 600px) and (pointer: coarse) {
+            #gpm-welcome {
+                width: 100%;
+                background-image: url("static/images/geoplutos-welcome-mobile-v1.png?v=20270101-tablet-portrait-fill");
+                background-size: cover;
+                background-position: center center;
+                background-repeat: no-repeat;
+            }
+            #gpm-welcome .gpm-hero {
+                opacity: 0;
+            }
+        }
         @media (prefers-reduced-motion: reduce) {
             .gpm-end-copy { animation: none; }
         }
