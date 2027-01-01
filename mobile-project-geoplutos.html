@@ -310,10 +310,10 @@
             from { opacity: 0; }
             to { opacity: 1; }
         }
-        /* Portrait tablets have a wider canvas; preserve the complete artwork
-           and video, and enlarge the same ivory text and controls. */
+        /* Portrait-tablet welcome fills the screen without side bars.
+           Preserve the existing video fit and the same ivory text and controls. */
         html.ev-tablet-portrait .gpm-hero {
-            object-fit: contain;
+            object-fit: cover;
             object-position: center;
             transform: none;
         }
@@ -337,6 +337,37 @@
         html.ev-tablet-portrait .gpm-enquire { min-height: 46px; font-size: 12px; }
         html.ev-tablet-portrait .gpm-complete .gpm-end-store { font-size: 14px; gap: 7px; }
         html.ev-tablet-portrait .gpm-end-store-icon { width: 24px; height: 26px; }
+        /* Centre the tablet arrows without changing their circular touch controls. */
+        html.ev-tablet-portrait .gpm-back,
+        html.ev-tablet-portrait .gpm-nav-circle {
+            font-size: 0;
+            line-height: 0;
+        }
+        html.ev-tablet-portrait .gpm-nav-circle {
+            position: relative;
+            text-shadow: none;
+        }
+        html.ev-tablet-portrait .gpm-back::before,
+        html.ev-tablet-portrait .gpm-nav-circle::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 15px;
+            height: 13px;
+            background: currentColor;
+            clip-path: polygon(0 42%, 71% 42%, 48% 16%, 57% 5%, 100% 50%, 57% 95%, 48% 84%, 71% 58%, 0 58%);
+            pointer-events: none;
+        }
+        html.ev-tablet-portrait .gpm-back::before {
+            transform: translate(-50%, -50%) scaleX(-1);
+        }
+        html.ev-tablet-portrait .gpm-nav-circle::before {
+            transform: translate(-50%, -50%) rotate(90deg);
+        }
+        html.ev-tablet-portrait .gpm-nav--up .gpm-nav-circle::before {
+            transform: translate(-50%, -50%) rotate(-90deg);
+        }
         /* Landscape-tablet welcome fallback during orientation routing.
            Phones and portrait tablets retain their existing artwork and fit. */
         @media (orientation: landscape) {

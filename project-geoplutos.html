@@ -517,6 +517,81 @@
                 opacity: 0;
             }
         }
+        /* Tablet landscape: match desktop's bottom-centre Discover More and
+           vertical slide direction. Preserve the existing tablet back circles. */
+        html.ev-tablet-landscape .gp-slide--welcome { transform: translateY(0); }
+        html.ev-tablet-landscape .gp-slide--video { transform: translateY(100%); }
+        html.ev-tablet-landscape .gp-page.gp-show-video .gp-slide--welcome { transform: translateY(-100%); }
+        html.ev-tablet-landscape .gp-page.gp-show-video .gp-slide--video { transform: translateY(0); }
+        html.ev-tablet-landscape .gp-more {
+            top: auto;
+            right: auto;
+            bottom: clamp(20px, 3.8vh, 38px);
+            left: 50%;
+            transform: translateX(-50%);
+            flex-direction: column;
+            gap: 7px;
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            color: #fff;
+            font: 600 11px/1.2 Arial, Helvetica, sans-serif;
+            letter-spacing: .10em;
+            white-space: nowrap;
+            text-shadow: 0 1px 5px #000, 0 0 9px #0009;
+        }
+        html.ev-tablet-landscape .gp-more:hover {
+            background: transparent;
+            border-color: transparent;
+        }
+        html.ev-tablet-landscape .gp-more-circle {
+            position: relative;
+            width: 32px;
+            height: 32px;
+            box-sizing: border-box;
+            margin: 0;
+            transform: rotate(90deg);
+            border: 1.5px solid transparent;
+            border-radius: 50%;
+            background: transparent;
+            color: #101511;
+            font-size: 0;
+            line-height: 0;
+            text-shadow: none;
+            box-shadow: none;
+        }
+        html.ev-tablet-landscape .gp-more:hover .gp-more-circle {
+            background: #f7f6f1;
+            border-color: #fff;
+            color: #101511;
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, .25), 0 1px 5px #0005;
+        }
+        html.ev-tablet-landscape .gp-back span {
+            position: relative;
+            display: block;
+            width: 15px;
+            height: 13px;
+            font-size: 0;
+            line-height: 0;
+        }
+        html.ev-tablet-landscape .gp-back span::before,
+        html.ev-tablet-landscape .gp-more-circle::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 15px;
+            height: 13px;
+            transform: translate(-50%, -50%);
+            background: currentColor;
+            clip-path: polygon(0 42%, 71% 42%, 48% 16%, 57% 5%, 100% 50%, 57% 95%, 48% 84%, 71% 58%, 0 58%);
+            pointer-events: none;
+        }
+        html.ev-tablet-landscape .gp-back span::before {
+            transform: translate(-50%, -50%) scaleX(-1);
+        }
+        html.ev-tablet-landscape .gp-video-back span { transform: rotate(90deg); }
         @media (prefers-reduced-motion: reduce) {
             .gp-back, .gp-more, .gp-more-circle, .gp-slide, .gp-enquire, .gp-skip,
             .gp-slide--video.gp-video-complete .gp-end-overlay { transition: none; }
