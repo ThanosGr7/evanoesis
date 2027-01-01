@@ -221,9 +221,12 @@
         if (!host) return;
         const control = document.createElement('div');
         Object.assign(control.style, {
-            position: 'absolute', right: mobileHeader ? 'max(5vw, calc((100vw - 850px)/2 + 5vw))' : '0',
-            top: mobileHeader ? '15px' : 'calc(100% + 6px)',
-            zIndex: '61', margin: '0', padding: '0', width: 'max-content'
+            position: mobileHeader ? 'absolute' : 'relative',
+            right: mobileHeader ? 'max(5vw, calc((100vw - 850px)/2 + 5vw))' : 'auto',
+            top: mobileHeader ? '15px' : 'auto',
+            zIndex: '61', margin: '0', padding: '0', width: 'max-content',
+            flex: '0 0 auto', alignSelf: 'center',
+            marginLeft: mobileHeader ? '0' : 'calc(-1.65 * var(--ev-u, 10px))'
         });
         host.append(control);
         picker = mountLanguagePicker(control,Object.keys(languageNames).filter(valid),
@@ -232,6 +235,29 @@
     function initialize() {
         if (root.classList.contains('gp-unsupported')) return;
         addPicker();
+        const localeStyle = document.createElement('style');
+        localeStyle.id = 'ev-greek-layout-v3';
+        localeStyle.textContent = `
+            /* Greek words should wrap at word boundaries, not across the circular buttons. */
+            html[lang="el"] .gp-skip, html[lang="el"] .gpm-skip {
+                font-size: 10px !important; letter-spacing: 0 !important;
+                text-transform: none !important;
+                width: 58px !important; height: 58px !important; padding: 0 !important;
+            }
+            html[lang="el"] .ev-audience-mobile {width: 43% !important;}
+            @media (min-width: 981px) and (orientation: landscape) {
+                html[lang="el"]:not(.ev-tablet-landscape) #dracon-info .dv7-vision h2 span {
+                    letter-spacing: .12em;
+                }
+                html[lang="el"]:not(.ev-tablet-landscape) #dracon-info .dv7-disclaimer {
+                    pointer-events: none;
+                }
+                html[lang="el"]:not(.layout-mobile) body.is-projects.dp-preview #dp-title {
+                    font-size: calc(3.30 * var(--dp-u));
+                }
+            }
+        `;
+        document.head.append(localeStyle);
         apply(preferred());
         // Restore the preference when the browser returns to a cached project page.
         window.addEventListener('pageshow', () => {
