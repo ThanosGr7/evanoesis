@@ -451,6 +451,32 @@
             border-color: #fff;
         }
         html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-video-back span { transform: rotate(90deg); }
+        /* Compact solid desktop navigation buttons; keep all existing positions. */
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-back,
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-more-circle {
+            width: 34px;
+            height: 34px;
+            border: 1px solid rgba(255, 255, 255, .95);
+            border-radius: 50%;
+            background: #f7f6f1;
+            color: #172019;
+            text-shadow: none;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, .35);
+        }
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-back {
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-back span,
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-more-circle {
+            font: 700 20px/1 Arial, Helvetica, sans-serif;
+        }
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-back:hover,
+        html:not(.ev-tablet-landscape):not(.ev-tablet-portrait):not(.gp-unsupported) .gp-more:hover .gp-more-circle {
+            background: #fff;
+            border-color: #fff;
+            color: #101511;
+        }
         @media (prefers-reduced-motion: reduce) {
             .gp-back, .gp-more, .gp-more-circle, .gp-slide, .gp-enquire, .gp-skip,
             .gp-slide--video.gp-video-complete .gp-end-overlay { transition: none; }
