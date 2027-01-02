@@ -118,8 +118,11 @@
                 font:inherit;letter-spacing:inherit;background:transparent;cursor:pointer;text-align:left;
                 -webkit-tap-highlight-color:transparent;}
             button:focus-visible {outline:2px solid #ac9253;outline-offset:2px;}
-            .trigger {display:flex;align-items:center;justify-content:center;gap:6px;min-height:30px;
-                padding:5px 7px;background:var(--lp-bg);border:1px solid var(--lp-line);border-radius:5px;}
+            .trigger {display:flex;align-items:center;justify-content:center;gap:4px;min-height:27px;
+                padding:2px 3px;background:transparent;border:0;border-radius:0;font-size:10px;font-weight:800;}
+            .trigger .flag {width:15px;height:10px;}
+            .trigger .code {min-width:0;}
+            .trigger .caret {width:5px;height:5px;border-right-width:1.5px;border-bottom-width:1.5px;opacity:1;}
             .flag {display:block;width:17px;height:12px;object-fit:fill;border-radius:1px;flex:none;}
             .code {display:block;white-space:nowrap;min-width:23px;}
             .caret {width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;
@@ -132,7 +135,7 @@
             .option {display:flex;align-items:center;width:100%;gap:6px;padding:7px 5px;
                 min-height:32px;white-space:nowrap;border-radius:3px;}
             .option[aria-checked="true"] {background:var(--lp-over);}
-            @media (hover:hover) {.option:hover,.trigger:hover {background:var(--lp-over);}}
+            @media (hover:hover) {.option:hover {background:var(--lp-over);}.trigger:hover .code {text-decoration:underline;text-underline-offset:3px;}}
             @media (pointer:coarse) {.option {min-height:38px;}.trigger {min-height:32px;}}
         `;
         shadow.append(style);

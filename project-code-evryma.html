@@ -23,6 +23,26 @@
             margin-top: max(28px, calc(clamp(100px, 18vh, 145px) - 42px - 9 * var(--u)));
         }
     </style>
+    <style id="evryma-legal-links-v1">
+        .project-panel > .evryma-legal-links {
+            position: relative; z-index: 1;
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+            gap: 5px 14px; margin: 0 12px 12px; padding: 6px 10px;
+            background: rgba(15, 17, 15, .84); border-radius: 6px;
+            color: #e4d7ba; font-size: clamp(12px, .75vw, 14px); line-height: 1.4;
+        }
+        .evryma-legal-links a { color: inherit; text-decoration: underline; text-underline-offset: 3px; white-space: normal; }
+        .evryma-legal-links a:hover { color: #fff; }
+        @media (min-width:1200px) {
+            html:not(.ev-tablet-landscape) .project-panel > .evryma-legal-links {
+                position: absolute; top: calc(100% + 6px); left: 0; right: 0; margin: 0;
+            }
+            html:not(.ev-tablet-landscape) main.project-stage {
+                min-height: max(100vh, calc(735 * var(--u)), calc(681 * var(--u) + var(--extra-y) + clamp(10px, 2vh, 22px) + 60px));
+            }
+        }
+        html.ev-tablet-landscape .project-panel > .evryma-legal-links { margin: 0 12px 12px; }
+    </style>
 </head>
 <body>
     <main class="project-stage">
@@ -115,6 +135,12 @@
 </div>
                 </div>
             </div>
+            <nav class="evryma-legal-links" aria-label="Legal information">
+                <a href="/privacy-policy">Privacy Policy</a>
+                <a href="/terms-of-use">Terms of Use</a>
+                <a href="/purchase-terms">Purchase Terms</a>
+                <a href="/account-deletion">Account &amp; Data Deletion</a>
+            </nav>
         </section>
             
 
@@ -179,7 +205,7 @@
   <div class="ev-info-body"><p id="ev-notes-status" role="status">Loading release notes…</p><div id="ev-notes-content"></div></div>
 </dialog>
 <script src="static/js/project-code-evryma-overview.js?v=20261201181535" defer></script>
-    <script defer src="static/js/evanoesis-i18n-el-v1.js?v=20270101-v3"></script>
-    <script defer src="static/js/evanoesis-i18n-v1.js?v=20270101-v3"></script>
+    <script defer src="static/js/evanoesis-i18n-el-v1.js?v=20270102-v4"></script>
+    <script defer src="static/js/evanoesis-i18n-v1.js?v=20270102-v4"></script>
 </body>
 </html>
