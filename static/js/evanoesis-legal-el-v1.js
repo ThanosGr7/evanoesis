@@ -805,6 +805,9 @@
   "Deletion could not be completed. No account was confirmed deleted. Please try again or contact contact@evanoesis.com.": "Η διαγραφή δεν ήταν δυνατόν να ολοκληρωθεί. Δεν επιβεβαιώθηκε η διαγραφή κανενός λογαριασμού. Δοκιμάστε ξανά ή επικοινωνήστε στη διεύθυνση contact@evanoesis.com.",
   "Secure account deletion could not initialize. No account action can be taken. Reload the page or contact contact@evanoesis.com.": "Δεν ήταν δυνατή η εκκίνηση της ασφαλούς διαδικασίας διαγραφής λογαριασμού. Δεν μπορεί να πραγματοποιηθεί καμία ενέργεια στον λογαριασμό. Φορτώστε ξανά τη σελίδα ή επικοινωνήστε στη διεύθυνση contact@evanoesis.com."
 });
+    const legalDictionaries = Object.freeze(Object.assign({}, window.EVANOESIS_LEGAL_TRANSLATIONS || {}, {el: dictionary}));
+    const availableLocales = ['en','el','de','fr','it'].filter(locale => locale === 'en' || Object.hasOwn(legalDictionaries, locale));
+    const validLocale = locale => availableLocales.includes(locale);
     const preferenceKey = 'evanoesis.locale.v1';
     const root = document.documentElement;
     const sourceTitle = document.title;
@@ -814,7 +817,10 @@
     function mountLanguagePicker(host, available, onChange, attribute) {
         const languages = {
             en: {code: 'EN', name: 'English', flag: 'data:image/png;base64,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'},
-            el: {code: 'EL', name: 'Ελληνικά', flag: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAkCAIAAABNOV4aAAABw0lEQVR42u1XO07DQBB9E++u8jMhcVquwAnSpKHgENT0lEAFlJyFBlHQpMkJOEd+5K91nKFwMMYJieTImxUw2sIare2nt/PmzZJ78YRYEMFfcN1Vb49nx0UJYDD1T69eOyMtBTHDfIh9XiayHqK/YKshEsFzFdkJMaxXr6zad81KUTJne+Ii8XWi1dqSDJ9zOdTKys2LzFlM1FPIUCIZZUJFr/YEhuQt6q5KQgzYK6s4Z56rQJAOfUEMuFZS/YkOAuaMpU39iU7mGEQ4Ksjwx8wYznxm4BMHMwgYzv3zh3ZvoiPoWbEY9uft4qhs2uM41J/obvYtPQfrQwymfuqDrpYUA1kfNJ1cPm+US/u+WSlIAO8zv3HT6o71ulxerhtHeZm1XERnpNebDhgRMczojnR8jFjtAaolI31RClqfDBJJKShcEUQA0iFDtbheRhyjMJ7h79Qul+iNdbDkzA0wxTvMEA4N537jtmVijEjh0VH0xtrEQafwaNMjbQqPNhxpPNo0RP6BmXiaDgRuh6IPC2uXR1sWSY+2cdLpGultv31e9MrK9lrc0Bdtg8gHcYw/cHf574v73l1shJi4ptgI0XpB4wP36f0OGTONwgAAAABJRU5ErkJggg=='}
+            el: {code: 'EL', name: 'Ελληνικά', flag: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAkCAIAAABNOV4aAAABw0lEQVR42u1XO07DQBB9E++u8jMhcVquwAnSpKHgENT0lEAFlJyFBlHQpMkJOEd+5K91nKFwMMYJieTImxUw2sIare2nt/PmzZJ78YRYEMFfcN1Vb49nx0UJYDD1T69eOyMtBTHDfIh9XiayHqK/YKshEsFzFdkJMaxXr6zad81KUTJne+Ii8XWi1dqSDJ9zOdTKys2LzFlM1FPIUCIZZUJFr/YEhuQt6q5KQgzYK6s4Z56rQJAOfUEMuFZS/YkOAuaMpU39iU7mGEQ4Ksjwx8wYznxm4BMHMwgYzv3zh3ZvoiPoWbEY9uft4qhs2uM41J/obvYtPQfrQwymfuqDrpYUA1kfNJ1cPm+US/u+WSlIAO8zv3HT6o71ulxerhtHeZm1XERnpNebDhgRMczojnR8jFjtAaolI31RClqfDBJJKShcEUQA0iFDtbheRhyjMJ7h79Qul+iNdbDkzA0wxTvMEA4N537jtmVijEjh0VH0xtrEQafwaNMjbQqPNhxpPNo0RP6BmXiaDgRuh6IPC2uXR1sWSY+2cdLpGultv31e9MrK9lrc0Bdtg8gHcYw/cHf574v73l1shJi4ptgI0XpB4wP36f0OGTONwgAAAABJRU5ErkJggg=='},
+            de: {code: 'DE', name: 'Deutsch', flag: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAkCAIAAABNOV4aAAAAR0lEQVR4nO3QQQ0AIAzAwA3/0mYBLSBhnyaDpKegaYQkSXpR7umC1poO6JlIMJFgIsFEgomEPDWd0PngookEEwkmEkwkmEi4YGwC13DoejwAAAAASUVORK5CYII='},
+            fr: {code: 'FR', name: 'Français', flag: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAkCAIAAABNOV4aAAAAVUlEQVR4nO3OwQ0AEBTAUKziZgQj2cd2ZrACM/hpnPruTZpTnendWSNQ7dYDVQk0n7lIcJHgIsFFgosEFwkuElwkuEhwkeAiwUWCiwQXCS4SXCS4SLgHywSXE4ELWgAAAABJRU5ErkJggg=='},
+            it: {code: 'IT', name: 'Italiano', flag: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAkCAIAAABNOV4aAAAAVklEQVR4nO3OQREAEBQAUeQRQAJtlNFGCpHI4M+O0777zmxOs6d3Z6xAtWsLVCXQfOYiwUWCiwQXCS4SXCS4SHCR4CLBRYKLBBcJLhJcJLhIcJHgIuECVP8EeCh6z6kAAAAASUVORK5CYII='}
         };
         host.setAttribute(attribute, '');
         host.setAttribute('translate', 'no');
@@ -922,7 +928,7 @@
         function render(locale) {
             selected = languages[locale] ? locale : 'en';
             const item = languages[selected];
-            const title = selected === 'el' ? 'Γλώσσα ιστοτόπου' : 'Website language';
+            const title = ({en:'Website language',el:'Γλώσσα ιστοτόπου',de:'Sprache der Website',fr:'Langue du site',it:'Lingua del sito'})[selected] || 'Website language';
             code.textContent = item.code;
             trigger.lang = selected; trigger.setAttribute('aria-label',title + ': ' + item.name);
             trigger.title = title; menu.setAttribute('aria-label',title);
@@ -946,19 +952,20 @@
     if (header.classList.contains('topbar')) control.setAttribute('data-ev-dark-picker','');
     holder.append(control);
     header.after(holder);
-    const picker = mountLanguagePicker(control,['en','el'],locale => apply(locale,true),'data-ev-legal-language-picker');
+    const picker = mountLanguagePicker(control,availableLocales,locale => apply(locale,true),'data-ev-legal-language-picker');
 
     let current = 'en', observer = null;
-    const has = key => Object.prototype.hasOwnProperty.call(dictionary, key);
+    const has = (dict,key) => !!dict && Object.prototype.hasOwnProperty.call(dict,key);
     const normalized = value => value.replace(/\s+/gu, ' ').trim();
     function preferred() {
-        try { return localStorage.getItem(preferenceKey) === 'el' ? 'el' : 'en'; }
+        try { const locale = localStorage.getItem(preferenceKey); return validLocale(locale) ? locale : 'en'; }
         catch (_) { return 'en'; }
     }
     function translated(value) {
         const key = normalized(value);
-        if (!key || !has(key)) return value;
-        return (value.match(/^\s*/u) || [''])[0] + dictionary[key] + (value.match(/\s*$/u) || [''])[0];
+        const dict = legalDictionaries[current];
+        if (!key || !has(dict,key)) return value;
+        return (value.match(/^\s*/u) || [''])[0] + dict[key] + (value.match(/\s*$/u) || [''])[0];
     }
     function updateText(node) {
         const host = node.parentElement;
@@ -966,7 +973,7 @@
         const value = node.nodeValue;
         const previous = textState.get(node);
         const original = previous && value === previous.applied ? previous.original : value;
-        const next = current === 'el' ? translated(original) : original;
+        const next = current !== 'en' ? translated(original) : original;
         if (next !== original) textState.set(node, {original, applied: next});
         else textState.delete(node);
         if (value !== next) node.nodeValue = next;
@@ -989,14 +996,14 @@
             const value = passwordEye.getAttribute(attribute);
             const previous = states.get(attribute);
             const original = previous && previous.applied === value ? previous.original : value;
-            const next = current === 'el' ? translated(original) : original;
+            const next = current !== 'en' ? translated(original) : original;
             if (next !== original) states.set(attribute,{original,applied:next});
             else states.delete(attribute);
             if (next !== value) passwordEye.setAttribute(attribute,next);
         }
     }
     function apply(language, save = false) {
-        if (language !== 'el' && language !== 'en') return;
+        if (!validLocale(language)) return;
         if (observer) { observer.disconnect(); observer = null; }
         const previous = current;
         current = language;
@@ -1005,13 +1012,13 @@
             try { localStorage.setItem(preferenceKey,current); } catch (_) {}
         }
         // Never translate default English. Returning to English restores each exact source node.
-        if (current === 'el' || previous !== 'en') {
+        if (current !== 'en' || previous !== 'en') {
             root.lang = current;
-            document.title = current === 'el' ? translated(sourceTitle) : sourceTitle;
+            document.title = current !== 'en' ? translated(sourceTitle) : sourceTitle;
             translateTree(document.body);
             updateEye();
         }
-        if (current !== 'el' || !deletionStatus) return;
+        if (current === 'en' || !deletionStatus) return;
         // Observe ONLY human-readable deletion status/button text and eye labels.
         // Never touch form values, submit handlers, validation, disabled flags, Firebase or requests.
         observer = new MutationObserver(() => {
